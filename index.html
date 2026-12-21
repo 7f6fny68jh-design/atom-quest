@@ -60,6 +60,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
 .unit{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
 .unit h3{margin:0 0 2px;font-size:18px;display:flex;gap:10px;align-items:center;line-height:1.25}
+.unit h3 em.tier{font-style:normal;font-size:12px;font-weight:900;padding:2px 8px;border-radius:999px;margin-left:2px;letter-spacing:.05em}.unit h3 em.core{background:var(--or);color:#fff}.unit h3 em.light{background:var(--line);color:var(--sub)}
 .unit h3 span{flex:none;background:var(--ink);color:var(--bg);font-family:"Dela Gothic One";font-weight:400;min-width:34px;height:30px;display:grid;place-items:center;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);font-size:15px}
 .lv{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px;text-align:left;padding:10px 14px;border-radius:12px;background:light-dark(#f4f7fc,#1d2740);border:2px solid transparent;border-left:8px solid var(--c)}
 .lv .t{font-weight:900;font-size:17px;line-height:1.3}
@@ -532,8 +533,14 @@ function regen(r){const L=lvById(r.lv);if(r.seed!=null&&L){const p=gen(L,r.seed)
  return null}
 const unitFirst=i=>i===0||LV[i-1].u!==LV[i].u||LV[i-1].gr!==LV[i].gr;
 const stOf=i=>((S.lv[LV[i].id]||{}).stars||0);
-const PF=5,pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=PF;
-const pfH=n=>{n=Math.min(n,PF);return '★'.repeat(n)+'<i>'+'★'.repeat(PF-n)+'</i>'};
+const PF=5;
+/* 受験コース: 単元ごとの重み（core=計算・数・式の土台 / light=最低限でよい単元） */
+const CORE_U=new Set(['いくつと いくつ','たしざん（1）','ひきざん（1）','たしざん（2）','ひきざん（2）','3つの かずの けいさん','たしざんの ひっさん','ひきざんの ひっさん','3けたに なる ひっさん','けいさんの くふう','かけざん（1）','かけざん（2）','ぶんすう','たしざんと ひきざんの ひっさん','かけざんの きまり','わりざん','あまりの ある わりざん','かけざんの ひっさん（1）','かけざんの ひっさん（2）','□を つかった しき','しょうすう']);
+const LIGHT_U=new Set(['なんばんめ','かたち','とけい（1）','とけい（2）','かさの たんい','はこの かたち','ひょうと グラフ','じこくと じかん','ぼうグラフ']);
+const exam=()=>S.set.course==='exam',tierOf=l=>!exam()?'mid':CORE_U.has(l.u)?'core':LIGHT_U.has(l.u)?'light':'mid';
+const pfNeed=l=>({core:8,mid:5,light:1})[tierOf(l)];
+const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
+const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
 const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||(LV[i].gr===S.set.grade&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
 const revCount=()=>Object.keys(S.rev).length;
 const starsH=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
@@ -563,7 +570,7 @@ function home(){
   <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
- `<div class="units">${units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':'まえの テーマで ぜんもん せいかい 5かい'}</small>`}</span></button>`}).join('')}</section>`).join('')}</div>`}
+ `<div class="units">${units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>`).join('')}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>カード ずかん<small>${got} / ${EC.length} まい ゲット</small></span></button>
@@ -660,7 +667,7 @@ function mark(){
  const sec=Math.round((D.t1-D.t0)/1000);D.sec=sec;D.newClear=false;
  if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
-  if(ok===n){const b=s.pf||0;s.pf=b+1;D.newClear=b<PF&&s.pf===PF}}
+  if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}}
  S.hist.unshift({d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
  const L=D.lv==='note'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
  const okS=`<svg class="mk" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="23" pathLength="1"/></svg>`,ngS=`<svg class="mk" viewBox="0 0 60 60"><path d="M12 30L24 46L50 10" pathLength="1"/></svg>`;
@@ -680,9 +687,9 @@ function result(){
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
  show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
- ${L?`<p class="bigst">${pfH(s.pf||0)}</p>`:''}
+ ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
  ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}
- <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=PF?'この テーマは マスター ずみ！':`ぜんもん せいかい あと ${PF-(s.pf||0)}かいで つぎの テーマ`}</p>
+ <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
  <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):`<button class="pri" data-go="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`}<button class="sec" data-act="home">ホームへ</button></div></div>`);
 }
 function reward(k){
@@ -720,15 +727,15 @@ function parent(){
  let streak=0;for(let i=0;i<400;i++){if(byDay[dkey(now-i*day)])streak++;else if(i>0)break}
  const mx=Math.max(1,...days.map(d=>d.n));
  const rows=LV.map((l,i)=>{const hs=H.filter(h=>h.lv===l.id),s=S.lv[l.id]||{};if(!hs.length&&!s.plays)return null;const n=hs.reduce((a,h)=>a+h.n,0),ok=hs.reduce((a,h)=>a+h.ok,0);
-  return `<tr><td>${l.gr}年</td><td>${esc(l.u)}<small>${esc(l.t)}</small></td><td>${s.pf?`${Math.min(s.pf,PF)}/${PF}`:'—'}</td><td>${s.plays||hs.length}</td><td>${n?Math.round(ok/n*100)+'%':'—'}</td><td>${s.time?fmtMin(s.time):'—'}<small>目安 ${fmtMin(l.sec*S.set.per)}</small></td></tr>`}).filter(Boolean);
- const cov=GR.map(g=>{const ls=LV.filter(l=>l.gr===g),us=[...new Set(ls.map(l=>l.u))],done=us.filter(u=>ls.filter(l=>l.u===u).every(l=>((S.lv[l.id]||{}).pf||0)>=PF)).length,tried=us.filter(u=>ls.some(l=>(S.lv[l.id]||{}).plays)).length;return `<div class="cov"><b>${g}年</b><span class="cb"><i style="width:${done/us.length*100}%"></i><i class="t" style="width:${(tried-done)/us.length*100}%"></i></span><span>${done} / ${us.length} 単元 マスター</span></div>`}).join('');
+  return `<tr><td>${l.gr}年</td><td>${esc(l.u)}<small>${esc(l.t)}</small></td><td>${s.pf?`${Math.min(s.pf,pfNeed(l))}/${pfNeed(l)}`:'—'}</td><td>${s.plays||hs.length}</td><td>${n?Math.round(ok/n*100)+'%':'—'}</td><td>${s.time?fmtMin(s.time):'—'}<small>目安 ${fmtMin(l.sec*S.set.per)}</small></td></tr>`}).filter(Boolean);
+ const cov=GR.map(g=>{const ls=LV.filter(l=>l.gr===g),us=[...new Set(ls.map(l=>l.u))],done=us.filter(u=>ls.filter(l=>l.u===u).every(l=>((S.lv[l.id]||{}).pf||0)>=pfNeed(l))).length,tried=us.filter(u=>ls.some(l=>(S.lv[l.id]||{}).plays)).length;return `<div class="cov"><b>${g}年</b><span class="cb"><i style="width:${done/us.length*100}%"></i><i class="t" style="width:${(tried-done)/us.length*100}%"></i></span><span>${done} / ${us.length} 単元 マスター</span></div>`}).join('');
  const weak=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0)).slice(0,12);
  show('parent',`<h2>学習の記録</h2>
  <p class="note">最終の記録：${S.upd?(d=>`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date(S.upd)):'まだありません'}　この記録は、このタブレットの中に保存されています。</p>
  <div class="kpis"><div><b>${wk.sets}</b><span>この7日のセット数</span></div><div><b>${wk.n?Math.round(wk.ok/wk.n*100):0}<small>%</small></b><span>この7日の正答率（1回目）</span></div><div><b>${fmtMin(wk.sec)}</b><span>この7日の取り組み時間</span></div><div><b>${streak}<small>日</small></b><span>連続で取り組んだ日数</span></div></div>
  <h3>この2週間（解いた問題数）</h3>
  <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>
- <h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで全問正解5回を達成した単元、薄い色＝取り組み中の単元。</p>
+ <h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで全問正解の回数（学校準拠は5回、受験コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p>
  <h3>単元別の状況</h3>
  ${rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>学年</th><th>単元・ステージ</th><th>全問正解</th><th>回数</th><th>正答率</th><th>最速タイム</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p class="note">まだ記録がありません。</p>'}
  <h3>苦手な問題（まちがいノート ${revCount()}問）</h3>
@@ -739,6 +746,7 @@ function parent(){
  <h2>設定</h2>
  <div class="set">
   <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}</select></label>
+  <label>コース（受験コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>受験コース</option></select></label>
   <label>ごほうび げんそカード（クリアでカードを1枚）<input type="checkbox" id="sRew" ${S.set.reward?'checked':''}></label>
   <label>すべてのステージを選べるようにする<input type="checkbox" id="sAll" ${S.set.all?'checked':''}></label>
   <label>最初の入力方法<select id="sIn"><option value="pen" ${S.set.input==='pen'?'selected':''}>手書き（タッチペン・指）</option><option value="key" ${S.set.input==='key'?'selected':''}>ボタン</option></select></label>
@@ -747,6 +755,7 @@ function parent(){
  <p class="note">構成：学習指導要領の内容に沿って、学年ごとに一般的な教科書の順で単元を並べています（教科書会社によって順番は少し異なります）。各単元のステージは、1セット9割以上正解で合格（★）、★3つで次のステージが開きます。まちがえた問題は次のセットに混ぜて出題し、別のセットで2回続けて正解すると「まちがいノート」から卒業します。タッチペンを使うと、ペン以外のタッチ（手のひらなど）は無視します。</p>
  <p class="note">保存先：${dbDoc?'このClaudeアカウント（同じアカウントでログインすれば、保護者のスマホなど別の端末からも記録を確認できます）':'この端末のブラウザ'}</p>`);
  $('#sGr').onchange=e=>{S.set.grade=+e.target.value;homeGr=null;save()};
+ $('#sCo').onchange=e=>{S.set.course=e.target.value;save()};
  $('#sRew').onchange=e=>{S.set.reward=e.target.checked;save()};
  $('#sAll').onchange=e=>{S.set.all=e.target.checked;save()};
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
