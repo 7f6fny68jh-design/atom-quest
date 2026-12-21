@@ -249,6 +249,9 @@ h3.ph{margin:10px 0 0}
 .opk{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
 .opk button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:22px;font-weight:900;cursor:pointer}
 .opk button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
+.mimg.tr img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.mimg.tr.big{aspect-ratio:4/3}
 </style>
 </head>
 <body>
@@ -483,7 +486,9 @@ function mBase(c){if(BASE[c.s])return BASE[c.s];const r=mb(hsh(c.s)),w=[1+r(),1+
 const mOf=c=>S.mon[c.s]||null;
 function mStat(c,lv){const b=mBase(c),f=1+(lv-1)*.09;return [Math.floor(b[0]*3*f)+10,Math.floor(b[1]*f),Math.floor(b[2]*f),Math.floor(b[3]*f)]}
 const xpNeed=lv=>8*lv+lv*lv;
-const monImg=(c,cls='')=>`<img class="mimg ${cls}" src="img/m/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}" loading="lazy">`;
+/* new transparent art (img/n); others use the art cropped from the card (img/m) */
+const NEWART=new Set(['He','Li','Be','B','C','N','O','F','Ne','Na']);
+const monImg=(c,cls='')=>NEWART.has(c.s)?`<span class="mimg tr r${c.r} ${cls}"><img src="img/n/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}" loading="lazy"></span>`:`<img class="mimg ${cls}" src="img/m/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}" loading="lazy">`;
 const ecBy=sym=>EC.find(c=>c.s===sym);
 function addXP(sym,x){const m=S.mon[sym];if(!m)return null;const from=m.lv;m.xp+=x;while(m.lv<MX&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++}if(m.lv>=MX)m.xp=0;return {s:sym,from,to:m.lv,x}}
 function join(sym){if(!S.mon[sym]){S.mon[sym]={lv:1,xp:0};if(S.party.length<3)S.party.push(sym);return true}return false}
@@ -836,7 +841,7 @@ function result(){
 }
 function reward(k){
  const pks=[];for(let j=0;j<k;j++)pks.push(drawEC(pks));
- const got=pks.map(pk=>{const c=EC[pk];S.ec[c.s]=(S.ec[c.s]||0)+1;S.ecLast=c.s;const isNew=join(c.s),up=isNew?null:addXP(c.s,15*c.r);new Image().src=`img/m/${c.s.toLowerCase()}.webp`;return {c,isNew,up}});save();
+ const got=pks.map(pk=>{const c=EC[pk];S.ec[c.s]=(S.ec[c.s]||0)+1;S.ecLast=c.s;const isNew=join(c.s),up=isNew?null:addXP(c.s,15*c.r);new Image().src=`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`;return {c,isNew,up}});save();
  show('reward',`<div class="rew"><div class="stage" id="stage"><div class="egg">${CAPS}</div></div><h2 id="rt">${k>1?'パーフェクト！ カプセル 2こ ゲット！':'カプセルを ゲット！'}</h2><p id="rp">なにが でるかな…</p><div class="acts center" id="ra" hidden><button class="pri" data-act="after">つづける</button><button class="sec" data-act="zukan">ずかんを みる</button></div></div>`);
  setTimeout(()=>{if(view!=='reward')return;const st=$('#stage');st.classList.add('cardstage');st.innerHTML=`<div class="flip${k>1?' duo':''}">${got.map(g=>`<button class="mjoin r${g.c.r}" data-mon="${EC.indexOf(g.c)}">${monImg(g.c,'big')}<span class="rr">${'★'.repeat(g.c.r)}</span></button>`).join('')}</div>`;
   tone(k>1?[784,988,1175,1568,2093]:[784,988,1175,1568]);$('#rt').textContent=got.map(g=>g.c.m).join(' と ')+(got.some(g=>g.isNew)?' が なかまに なった！':' が パワーアップ！');
