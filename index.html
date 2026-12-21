@@ -207,6 +207,36 @@ li[style] .mk *{animation-delay:inherit}
 @media (max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.hero .ht{padding:0}.hero:before{width:100%;height:46%;left:0;top:0;transform:none}.hero .row{justify-content:center}.hero .pic svg{width:170px}.hero .pic img{width:150px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.mk *{stroke-dashoffset:0}}
 @media (display-mode: standalone){body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}}
+
+.mimg{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:300/150;object-fit:cover}
+.r1{--rc:#94a3b8}.r2{--rc:#22c55e}.r3{--rc:#3b82f6}.r4{--rc:#a855f7}.r5{--rc:#f59e0b}
+.pstrip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:min(720px,100%);margin:6px 0}
+.pm{display:grid;gap:4px;padding:8px;border-radius:14px;border:3px solid var(--rc,#334155);background:#0b1430;color:#fff;font:inherit;cursor:pointer;text-align:left}
+.pm b{font-size:15px;line-height:1.2}.pm .lvl{font-weight:900;font-size:14px}.pm .lvl em{font-style:normal;color:#111827;background:var(--yl);border-radius:6px;padding:0 6px;margin-left:4px;animation:pop .6s ease-out}
+.pm small{color:#c7d2fe;font-size:12px}
+.xb{display:block;height:8px;border-radius:99px;background:rgba(148,163,184,.35);overflow:hidden}.xb i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}.xb.big{height:12px;max-width:420px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.zk .mt{display:grid;gap:4px;padding:8px;border-radius:14px;border:3px solid var(--rc,var(--line));background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.zk .mt b{font-size:15px;line-height:1.2}.zk .mt small{color:var(--sub);font-size:12px}
+.zk .mt.inp{box-shadow:0 0 0 3px var(--or)}
+.zk .mt.lock{place-items:center;aspect-ratio:300/150;min-height:120px;background:var(--line);border-color:transparent;cursor:default}
+.zk .mt.lock .q{font-family:"Dela Gothic One";font-size:40px;color:var(--sub)}
+.zk{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important}
+h3.ph{margin:10px 0 0}
+#app>.pstrip{margin:8px 0 4px}
+.mv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start;background:#0f1a3d;color:#fff;border-radius:18px;padding:22px}
+@media (max-width:760px){.mv{grid-template-columns:1fr}}
+.mvpic{position:relative;border:4px solid var(--rc);border-radius:16px;overflow:hidden}
+.mvpic .mimg{border-radius:0}.mvpic .rr,.mjoin .rr{position:absolute;right:8px;top:6px;color:var(--yl);font-size:18px;text-shadow:0 2px 0 #000}
+.mv h2{margin:2px 0 6px;font-size:clamp(28px,4vw,40px)}.mv .kick{margin:0;color:#c7d2fe;font-size:14px}
+.lvbig{margin:0 0 6px;font-weight:900}.lvbig b{font-family:"Dela Gothic One";font-size:34px;margin:0 6px 0 2px}.lvbig small{color:#c7d2fe;font-weight:700}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;margin:16px 0;align-items:center}.stats dt{font-weight:900}.stats dd{margin:0;display:flex;gap:10px;align-items:center}.stats dd b{min-width:42px;text-align:right;font-family:"Dela Gothic One"}
+.sb{flex:1;height:10px;border-radius:99px;background:rgba(148,163,184,.3);overflow:hidden}.sb i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--yl))}
+.mv .acts{display:flex;gap:10px;flex-wrap:wrap}
+.mjoin{position:relative;display:block;padding:0;border:4px solid var(--rc);border-radius:16px;overflow:hidden;background:none;cursor:pointer;width:min(380px,80vw)}.mjoin .mimg{border-radius:0}
+.duo .mjoin{width:min(280px,42vw)}
+.hm{position:relative;display:block;padding:0;border:5px solid var(--rc);border-radius:16px;overflow:hidden;background:none;cursor:pointer;width:min(340px,100%);box-shadow:6px 8px 0 rgba(0,0,0,.25)}.hm .mimg{border-radius:0}
+.hm .hl{position:absolute;left:0;right:0;bottom:0;background:rgba(3,6,26,.72);color:#fff;font-weight:900;padding:4px 10px;font-size:15px;text-align:left}
 </style>
 </head>
 <body>
@@ -412,6 +442,38 @@ function drawEC(taken){const tiers=[1,2,3,4,5].filter(r=>EC.some(c=>c.r===r));le
  for(const t of tiers){x-=RATE[t];if(x<0){r=t;break}}
  const all=EC.map((c,i)=>i).filter(i=>EC[i].r===r&&!taken.includes(i)),un=all.filter(i=>!S.ec[EC[i].s]),pool=un.length?un:all;
  return pool[Math.floor(Math.random()*pool.length)]}
+
+/* ---------- monsters: stats, levels, party ---------- */
+const MX=50,NOBLE=new Set(['He','Ne','Ar','Kr','Xe','Rn','Og']),STK=['HP','こうげき','まもり','すばやさ'];
+const hsh=t=>{let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const BASE={};
+function mBase(c){if(BASE[c.s])return BASE[c.s];const r=mb(hsh(c.s)),w=[1+r(),1+r(),1+r(),1+r()],n=c.n;
+ if(NOBLE.has(c.s))w[3]+=1.2;else if(n<=10)w[3]+=.6;
+ if(n>=57)w[0]+=.6,w[1]+=.5;
+ if((n>=21&&n<=30)||(n>=39&&n<=48)||(n>=72&&n<=80))w[2]+=.7;
+ const tot=36+c.r*10,sw=w.reduce((a,b)=>a+b);return BASE[c.s]=w.map(v=>Math.max(4,Math.round(tot*v/sw)))}
+const mOf=c=>S.mon[c.s]||null;
+function mStat(c,lv){const b=mBase(c),f=1+(lv-1)*.09;return [Math.floor(b[0]*3*f)+10,Math.floor(b[1]*f),Math.floor(b[2]*f),Math.floor(b[3]*f)]}
+const xpNeed=lv=>8*lv+lv*lv;
+const monImg=(c,cls='')=>`<img class="mimg ${cls}" src="img/m/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}" loading="lazy">`;
+const ecBy=sym=>EC.find(c=>c.s===sym);
+function addXP(sym,x){const m=S.mon[sym];if(!m)return null;const from=m.lv;m.xp+=x;while(m.lv<MX&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++}if(m.lv>=MX)m.xp=0;return {s:sym,from,to:m.lv,x}}
+function join(sym){if(!S.mon[sym]){S.mon[sym]={lv:1,xp:0};if(S.party.length<3)S.party.push(sym);return true}return false}
+function gainXP(ok,n){const x=ok*3+(ok===n?10:0);return S.party.map(sym=>addXP(sym,x)).filter(Boolean)}
+const xpBar=m=>m.lv>=MX?100:Math.round(m.xp/xpNeed(m.lv)*100);
+function partyStrip(log){const ps=S.party.map(ecBy).filter(Boolean);if(!ps.length)return '';
+ return `<div class="pstrip">${ps.map(c=>{const m=mOf(c),g=(log||[]).find(l=>l.s===c.s);return `<button class="pm" data-mon="${EC.indexOf(c)}">${monImg(c)}<b>${esc(c.m)}</b><span class="lvl">Lv.${m.lv}${g&&g.to>g.from?' <em>レベルアップ！</em>':''}</span><span class="xb"><i style="width:${xpBar(m)}%"></i></span>${g?`<small>+${g.x} けいけんち</small>`:''}</button>`}).join('')}</div>`}
+function monTile(i){const c=EC[i],m=mOf(c),no='No.'+String(c.n).padStart(3,'0');
+ if(!m)return `<div class="mt lock"><span class="q">?</span><small>${no}・R${c.r}</small></div>`;
+ return `<button class="mt r${c.r}${S.party.includes(c.s)?' inp':''}" data-mon="${i}">${monImg(c)}<b>${esc(c.m)}</b><small>${c.s}・Lv.${m.lv}</small></button>`}
+function monView(i){const c=EC[i],m=mOf(c);if(!m)return zukan();const st=mStat(c,m.lv),mx=[400,130,130,130],inP=S.party.includes(c.s);
+ show('monview',`<div class="mv"><div class="mvpic r${c.r}">${monImg(c,'big')}<span class="rr">${'★'.repeat(c.r)}</span></div>
+ <div class="mvt"><p class="kick">No.${String(c.n).padStart(3,'0')}・${esc(c.e)}（${c.s}）・${esc(c.a)}</p><h2>${esc(c.m)}</h2>
+ <p class="lvbig">Lv.<b>${m.lv}</b>${m.lv<MX?`<small>つぎの レベルまで ${xpNeed(m.lv)-m.xp}</small>`:'<small>さいだい レベル！</small>'}</p><div class="xb big"><i style="width:${xpBar(m)}%"></i></div>
+ <dl class="stats">${st.map((v,k)=>`<dt>${STK[k]}</dt><dd><b>${v}</b><span class="sb"><i style="width:${Math.min(100,v/mx[k]*100)}%"></i></span></dd>`).join('')}</dl>
+ <div class="acts">${inP?`<button class="sec" data-pt="${i}">パーティから はずす</button>`:`<button class="pri" data-pt="${i}" ${S.party.length>=3?'data-full="1"':''}>パーティに いれる</button>`}<button class="sec" data-ec="${i}">カードを みる</button><button class="sec" data-act="zukan">もどる</button></div>
+ ${!inP&&S.party.length>=3?'<p class="note">パーティは 3びきまで。いれると いちばん さいごの なかまと こうたいするよ。</p>':''}</div></div>`)}
+function togglePt(i){const c=EC[i];if(S.party.includes(c.s)){if(S.party.length>1)S.party=S.party.filter(x=>x!==c.s)}else{if(S.party.length>=3)S.party.pop();S.party.push(c.s)}save();monView(i)}
 function ecard(i,big){const c=EC[i],k=S.ec[c.s]||0,no='No.'+String(c.n).padStart(3,'0');
  if(!k)return `<div class="ec back${big?' big':''}"><span class="cno">${no}</span><span class="cq">?</span><span class="cno">R${c.r}・まだ いないよ</span></div>`;
  return `<button class="ec${big?' big':''}" data-ec="${i}">${ecImg(c,!big)}${k>1?`<span class="cx">×${k}</span>`:''}</button>`}
@@ -513,9 +575,12 @@ function tone(fs){try{AC=AC||new (window.AudioContext||window.webkitAudioContext
 
 /* ---------- storage ---------- */
 const KEY='sansu-drill-v1';
-const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],set:{per:20,reward:true,all:false,input:'pen',grade:2}});
+const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],mon:{},party:[],set:{per:20,reward:true,all:false,input:'pen',grade:2}});
 const norm=j=>{const d=def();const s=Object.assign(d,j);s.set=Object.assign(def().set,j.set||{});s.ec=s.ec||{};s.set.per=20;
  if(!s.ecm){let n=Object.values(s.col||{}).filter(Boolean).length;const pool=EC.filter(c=>!s.ec[c.s]);while(n-->0&&pool.length){const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];s.ec[c.s]=1;s.ecLast=c.s}s.ecm=1}
+ s.mon=s.mon||{};s.party=(s.party||[]).filter(x=>s.mon[x]);
+ if(!s.monm){for(const c of EC){const k=s.ec[c.s]||0;if(k&&!s.mon[c.s]){s.mon[c.s]={lv:1,xp:0};let x=(k-1)*15*c.r;const m=s.mon[c.s];while(x>0&&m.lv<MX){const need=8*m.lv+m.lv*m.lv-m.xp;if(x>=need){x-=need;m.lv++;m.xp=0}else{m.xp+=x;x=0}}}}s.monm=1}
+ if(!s.party.length){const ks=Object.keys(s.mon);if(s.ecLast&&s.mon[s.ecLast])ks.unshift(s.ecLast);s.party=[...new Set(ks)].slice(0,3)}
  return s};
 let S=(()=>{try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&j.v===1)return norm(j)}catch(e){}return norm({})})();
 let dbDoc=null,dbReady=false,writing=false,again=false;
@@ -563,9 +628,9 @@ function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!unlocked(i))return
 function home(){
  const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot();
  if(homeGr===null)homeGr=Math.min(3,Math.max(1,S.set.grade));
- const hc=EC.find(c=>c.s===S.ecLast&&S.ec[c.s]);
+ const hc=ecBy(S.party[0]||'');
  show('home',`${LOGO}
- <section class="hero"><div class="pic">${hc?ecImg(hc):art(CH[12])}</div>
+ <section class="hero"><div class="pic">${hc&&mOf(hc)?`<button class="hm r${hc.r}" data-mon="${EC.indexOf(hc)}">${monImg(hc,'big')}<span class="hl">${esc(hc.m)} Lv.${mOf(hc).lv}</span></button>`:art(CH[12])}</div>
   <div class="ht"><p class="kick">つぎの ミッション</p><h2>${esc(L.u)}<br><span>${esc(L.t)}</span></h2><p>${L.gr}ねんせい ・ ${S.set.per}もん ・ ${rc?`まちがいノート ${rc}もん たいき中`:'まちがい ゼロ！'}</p>
   <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
@@ -573,7 +638,7 @@ function home(){
  `<div class="units">${units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>`).join('')}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
-  <button data-act="zukan">${ICON.card}<span>カード ずかん<small>${got} / ${EC.length} まい ゲット</small></span></button>
+  <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
   <button data-act="gate">${ICON.gear}<span>おうちのかたへ<small>がくしゅうの きろく・せってい</small></span></button>
  </div>`);
 }
@@ -668,7 +733,7 @@ function mark(){
  if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
   if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}}
- S.hist.unshift({d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
+ D.xp=gainXP(ok,n);S.hist.unshift({d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
  const L=D.lv==='note'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
  const okS=`<svg class="mk" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="23" pathLength="1"/></svg>`,ngS=`<svg class="mk" viewBox="0 0 60 60"><path d="M12 30L24 46L50 10" pathLength="1"/></svg>`;
  const wide=its.some(it=>!it.big||it.a.length>1);
@@ -687,6 +752,7 @@ function result(){
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
  show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
+ ${partyStrip(D.xp)}
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
  ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}
  <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
@@ -694,17 +760,17 @@ function result(){
 }
 function reward(k){
  const pks=[];for(let j=0;j<k;j++)pks.push(drawEC(pks));
- const got=pks.map(pk=>{const c=EC[pk],isNew=!S.ec[c.s];S.ec[c.s]=(S.ec[c.s]||0)+1;S.ecLast=c.s;new Image().src=`img/${c.s.toLowerCase()}.webp`;return {c,isNew}});save();
+ const got=pks.map(pk=>{const c=EC[pk];S.ec[c.s]=(S.ec[c.s]||0)+1;S.ecLast=c.s;const isNew=join(c.s),up=isNew?null:addXP(c.s,15*c.r);new Image().src=`img/m/${c.s.toLowerCase()}.webp`;return {c,isNew,up}});save();
  show('reward',`<div class="rew"><div class="stage" id="stage"><div class="egg">${CAPS}</div></div><h2 id="rt">${k>1?'パーフェクト！ カプセル 2こ ゲット！':'カプセルを ゲット！'}</h2><p id="rp">なにが でるかな…</p><div class="acts center" id="ra" hidden><button class="pri" data-act="after">つづける</button><button class="sec" data-act="zukan">ずかんを みる</button></div></div>`);
- setTimeout(()=>{if(view!=='reward')return;const st=$('#stage');st.classList.add('cardstage');st.innerHTML=`<div class="flip${k>1?' duo':''}">${pks.map(pk=>ecard(pk,true)).join('')}</div>`;
-  tone(k>1?[784,988,1175,1568,2093]:[784,988,1175,1568]);$('#rt').textContent=got.map(g=>g.c.m).join(' と ')+' を ゲット！';
-  $('#rp').textContent=got.map(g=>(g.c.r>=4?`★R${g.c.r}★ `:'')+(g.isNew?`あたらしい なかま！ ${g.c.e}（${g.c.s}）`:`${g.c.m}は ${S.ec[g.c.s]}まいめ`)).join('　');$('#ra').hidden=false},1700);
+ setTimeout(()=>{if(view!=='reward')return;const st=$('#stage');st.classList.add('cardstage');st.innerHTML=`<div class="flip${k>1?' duo':''}">${got.map(g=>`<button class="mjoin r${g.c.r}" data-mon="${EC.indexOf(g.c)}">${monImg(g.c,'big')}<span class="rr">${'★'.repeat(g.c.r)}</span></button>`).join('')}</div>`;
+  tone(k>1?[784,988,1175,1568,2093]:[784,988,1175,1568]);$('#rt').textContent=got.map(g=>g.c.m).join(' と ')+(got.some(g=>g.isNew)?' が なかまに なった！':' が パワーアップ！');
+  $('#rp').textContent=got.map(g=>(g.c.r>=4?`★R${g.c.r}★ `:'')+(g.isNew?`あたらしい なかま！ ${g.c.e}（${g.c.s}）${S.party.includes(g.c.s)?'・パーティに はいったよ':''}`:`${g.c.m} +${g.up?g.up.x:0} けいけんち${g.up&&g.up.to>g.up.from?`・Lv.${g.up.to}に アップ！`:''}`)).join('　');$('#ra').hidden=false},1700);
 }
 
 /* ---------- other screens ---------- */
 function zukan(){const got=ecGot();
- show('zukan',`<h2>げんそ カード ずかん　${got} / ${EC.length}</h2><p class="note">まちがいなおしまで やると カードが 1まい、ぜんもん せいかいなら 2まい もらえるよ。カードを おすと おおきく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div><div class="zk">${EC.map((c,i)=>ecard(i)).join('')}</div>`)}
-function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
+ show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2><h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div><div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
+function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
 function note(){const rs=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0));
@@ -769,6 +835,8 @@ app.addEventListener('click',e=>{
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
  if(b.dataset.card!==undefined){cardView(+b.dataset.card);return}
  if(b.dataset.ec!==undefined){ecView(+b.dataset.ec);return}
+ if(b.dataset.mon!==undefined){monView(+b.dataset.mon);return}
+ if(b.dataset.pt!==undefined){togglePt(+b.dataset.pt);return}
  if(b.dataset.k!==undefined){key(b.dataset.k);return}
  if(b.dataset.b!==undefined){if(inMode==='pen'&&strokes.length&&!cur)rec();act=+b.dataset.b;clearPad();paint();return}
  const a=b.dataset.act;
