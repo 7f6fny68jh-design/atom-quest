@@ -460,6 +460,19 @@ html{background:#2346c0}
 /* 未習の用語のふりがな */
 ruby{ruby-position:over;ruby-align:center;-webkit-ruby-position:before}
 rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opacity:.92}
+.zt{display:inline-flex;align-items:center;gap:2px;padding:1px 8px 1px 5px;border-radius:999px;background:var(--zc);color:#fff;font-weight:900;font-size:12px;line-height:1.5;white-space:nowrap;vertical-align:middle}
+.zt svg{width:1.15em;height:1.15em;fill:#fff}
+.zk .mt small .zt{margin-left:6px}.pm .lvl .zt{margin-right:6px}
+.zr{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:10px 0 14px;font-weight:800;font-size:14px}.zr>span{color:var(--sub)}
+.zline{margin:2px 0 8px;font-weight:900;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.zline small{font-weight:700;color:var(--sub)}
+.tfoe{display:flex;gap:14px;align-items:center;margin:6px 0 12px;padding:10px 14px;border-radius:16px;background:#0f1a3d;color:#fff;max-width:560px}
+.tfoe img{width:104px;height:104px;object-fit:contain;flex:none;transition:transform .8s,opacity .8s,filter .8s}.tfoe.big img{width:140px;height:140px}
+.tfoe>div{display:grid;gap:5px;flex:1;min-width:0}.tfoe b{font-size:19px;line-height:1.25}.tfoe b small{margin-left:.5em;padding:0 .45em;border-radius:6px;background:#ffffff1f;font-size:.74em;color:#dfe6ff}
+.tfoe .tfk{margin:0;font-size:12px;font-weight:900;color:#ffc400}.tfoe .zt{justify-self:start}
+.tfoe .bt-bar{display:block;height:12px;border-radius:6px;background:#3a466f;overflow:hidden}.tfoe .bt-bar i{display:block;height:100%;background:#ff4d6a;border-radius:6px;transition:width 1.2s .5s}
+.tfoe.down img{transform:scale(.4) rotate(20deg);opacity:.15;filter:brightness(3);transition-delay:1.6s}
+.tbat .tfoe{text-align:left}.tbat{display:grid;justify-items:center;gap:6px;margin:0 auto 8px}.tbat .tfoe{width:min(560px,100%)}.tbm{margin:0;font-weight:900;font-size:17px}.tbm .zg{font-style:normal;color:#ff5a1f}
+.tcard:has(.tci){grid-template-columns:auto minmax(0,1fr)}.tcard .tci{grid-row:1/4;width:84px;height:84px;object-fit:contain}.tcard:has(.tci)>:not(.tci){grid-column:2}.tcard:has(.tci)>b{justify-self:start}.tcard.lock .tci{filter:grayscale(1) brightness(.4)}
 </style>
 </head>
 <body>
@@ -939,6 +952,13 @@ const ecImg=(c,lazy)=>{const d=CD[c.s],t=CTOP[c.s],g=curGr(),bt=S.set.battle!==f
  return `<span class="ecx" data-nokj style="aspect-ratio:320/${c.h}">${img}${np?`<span class="enp" style="left:${(np[0]+1)/3.2}%;top:${(np[1]+1)/c.h*100}%;width:${(np[2]-np[0]-2)/3.2}%;height:${(np[3]-np[1]-2)/c.h*100}%;font-size:${Math.min((np[3]-np[1])*.66,(np[2]-np[0]-16)/nl*1.08)/3.2}cqw">${esc(c.m)}</span>`:''}<span class="ecp${bt?'':' nb'}" style="top:${(t-6)/c.h*100}%"><b class="en">${enm(c,g)}</b><span class="em">${T(d[0])}</span>${bt?[[d[1],d[2]],[d[3],d[4]]].map(([n,f])=>`<span class="es"><span>${T(n)}</span><i class="fx ${ecFx(f)}">${T(f)}</i></span>`).join('')+`<span class="eb"><span>${T('{基本|きほん}{攻撃|こうげき}{力|りょく}')}</span><b>${d[5]}</b></span>`:''}<i class="er r${c.r}">R${c.r}</i></span></span>`};
 /* rarity: pick a rarity first, then a card of that rarity (cards not yet owned first) */
 const RATE={1:35,2:25,3:20,4:13,5:7};
+/* ---------- ぞくせい（3すくみ）：ほのお は しぜん に、しぜん は みず に、みず は ほのお に つよい ----------
+   ゆうりな あいてには ダメージ 1.25ばい、ふりな あいてには 0.8ばい（せいかいした かずの ほうが ずっと だいじ） */
+const ZK={f:{n:'ほのお',c:'#e8452c',i:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 3 3 5 1-3 0-7 1-10z"/>'},n:{n:'しぜん',c:'#1f9d45',i:'<path d="M20 3C9 3 4 8 4 15c0 2 .5 4 1.5 5.5L4 22h2l1.2-1.5C8.6 21.4 10 22 12 22c6 0 9-7 8-19zM8 18c2-5 5-8 9-10-3 3-6 6-9 10z"/>'},w:{n:'みず',c:'#2f74e0',i:'<path d="M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13z"/>'}};
+const ZBEAT={f:'n',n:'w',w:'f'},ZOF={};for(const [k,v] of Object.entries({f:'Li O F Ne Na Mg P S Fe Rb Sr Y Cd Cs La Ce Pm Sm Ho W Re Au Fr Ra Pu Am Cf Fm Rf Hs Rg Og Th Po Mc K Mn Cm Sc',w:'H Al Si Cl Ar Co Cu Br Rh In Sn I Ba Eu Gd Ta Os Ir Pt Hg Tl Pb Ac Rn Np No Db Sg Bh Fl Ts Kr Ga B Zn Dy Hf Pd Xe U',n:'He Be C N Ca Ti V Cr Ni Ge As Se Zr Nb Tc Ru Ag Sb Te Pr Nd Tb Tm Yb Lu Bi At Pa Bk Es Md Lr Mt Ds Cn Nh Lv Er Mo'}))for(const x of v.split(' '))ZOF[x]=k;
+const zOf=c=>ZOF[c.s]||'n',zMul=(a,d)=>!a||!d?1:ZBEAT[a]===d?1.25:ZBEAT[d]===a?.8:1;
+const zTag=k=>ZK[k]?`<span class="zt" style="--zc:${ZK[k].c}" data-nokj><svg viewBox="0 0 24 24" aria-hidden="true">${ZK[k].i}</svg>${ZK[k].n}</span>`:'';
+const zRule=()=>`<p class="zr">${['f','n','w'].map(k=>zTag(k)+' は '+zTag(ZBEAT[k])+' に つよい').join('<span>・</span>')}</p>`;
 function drawEC(taken){const tiers=[1,2,3,4,5].filter(r=>EC.some(c=>c.r===r));let x=Math.random()*tiers.reduce((a,r)=>a+RATE[r],0),r=tiers[tiers.length-1];
  for(const t of tiers){x-=RATE[t];if(x<0){r=t;break}}
  const all=EC.map((c,i)=>i).filter(i=>EC[i].r===r&&!taken.includes(i)),un=all.filter(i=>!S.ec[EC[i].s]),pool=un.length?un:all;
@@ -967,13 +987,14 @@ function join(sym){if(!S.mon[sym]){S.mon[sym]={lv:1,xp:0};if(S.party.length<3)S.
 function gainXP(ok,n){const x=ok*3+(ok===n?10:0);return S.party.map(sym=>addXP(sym,x)).filter(Boolean)}
 const xpBar=m=>m.lv>=MX?100:Math.round(m.xp/xpNeed(m.lv)*100);
 function partyStrip(log){const ps=S.party.map(ecBy).filter(Boolean);if(!ps.length)return '';
- return `<div class="pstrip">${ps.map(c=>{const m=mOf(c),g=(log||[]).find(l=>l.s===c.s);return `<button class="pm" data-mon="${EC.indexOf(c)}">${monImg(c)}<b>${esc(c.m)}</b><span class="lvl">Lv.${m.lv}${g&&g.to>g.from?' <em>レベルアップ！</em>':''}</span><span class="xb"><i style="width:${xpBar(m)}%"></i></span>${g?`<small>+${g.x} けいけんち</small>`:''}</button>`}).join('')}</div>`}
+ return `<div class="pstrip">${ps.map(c=>{const m=mOf(c),g=(log||[]).find(l=>l.s===c.s);return `<button class="pm" data-mon="${EC.indexOf(c)}">${monImg(c)}<b>${esc(c.m)}</b><span class="lvl">${S.set.battle===false?'':zTag(zOf(c))}Lv.${m.lv}${g&&g.to>g.from?' <em>レベルアップ！</em>':''}</span><span class="xb"><i style="width:${xpBar(m)}%"></i></span>${g?`<small>+${g.x} けいけんち</small>`:''}</button>`}).join('')}</div>`}
 function monTile(i){const c=EC[i],m=mOf(c),no='No.'+String(c.n).padStart(3,'0');
  if(!m)return `<div class="mt lock"><span class="q">?</span><small>${no}・R${c.r}</small></div>`;
- return `<button class="mt r${c.r}${S.party.includes(c.s)?' inp':''}" data-mon="${i}">${monImg(c)}<b>${esc(c.m)}</b><small>${c.s}・Lv.${m.lv}</small></button>`}
+ return `<button class="mt r${c.r}${S.party.includes(c.s)?' inp':''}" data-mon="${i}">${monImg(c)}<b>${esc(c.m)}</b><small>${c.s}・Lv.${m.lv}${S.set.battle===false?'':zTag(zOf(c))}</small></button>`}
 function monView(i){const c=EC[i],m=mOf(c);if(!m)return zukan();const st=mStat(c,m.lv),mx=[400,130,130,130],inP=S.party.includes(c.s);
  show('monview',`<div class="mv"><div class="mvpic r${c.r}">${monImg(c,'big')}<span class="rr">${'★'.repeat(c.r)}</span></div>
  <div class="mvt"><p class="kick" data-nokj>No.${String(c.n).padStart(3,'0')}・${enm(c,curGr())}（${c.s}）・${esc(c.a)}</p><h2>${esc(c.m)}</h2>
+ ${S.set.battle===false?'':`<p class="zline">ぞくせい ${zTag(zOf(c))}<small>${zTag(ZBEAT[zOf(c)])}に つよい・${zTag(Object.keys(ZBEAT).find(k=>ZBEAT[k]===zOf(c)))}に よわい</small></p>`}
  ${ED[c.s]?(g=>`<div class="edesc"><p class="edh" data-nokj>${enm(c,g)}の ${g>=4?'特ちょう':'とくちょう'}</p><p>${esc(edT(ED[c.s],g))}</p></div>`)(homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))):''}
  <p class="lvbig">Lv.<b>${m.lv}</b>${m.lv<MX?`<small>つぎの レベルまで ${xpNeed(m.lv)-m.xp}</small>`:'<small>さいだい レベル！</small>'}</p><div class="xb big"><i style="width:${xpBar(m)}%"></i></div>
  ${S.set.battle===false?'':`<dl class="stats">${st.map((v,k)=>`<dt>${STK[k]}</dt><dd><b>${v}</b><span class="sb"><i style="width:${Math.min(100,v/mx[k]*100)}%"></i></span></dd>`).join('')}</dl>`}
@@ -1116,34 +1137,68 @@ const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
 const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
 const played=i=>((S.lv[LV[i].id]||{}).plays||0)>0;
 const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||played(i)||(LV[i].gr===S.set.grade&&!testBlock(i)&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
-/* ---------- 中間テスト・期末テスト ---------- */
+/* ---------- 学期末テスト・学年末テスト ----------
+   1学期・2学期・3学期の区切りは、一般的な教科書の配当（4〜7月／9〜12月／1〜3月）に合わせて TERM に たんげんの数で書く。
+   学期末テストは その学期の たんげんごとに 10もん。学年末テストは 学期ごとに 10もんで、1年分の たんげんから まんべんなく出す。 */
 const TQ=10;
-function tests(gr){const us=units(gr),h=Math.ceil(us.length/2);return [{id:'g'+gr+'m',gr,kind:'中間テスト',us:us.slice(0,h).map(u=>u.n),after:h-1},{id:'g'+gr+'e',gr,kind:'期末テスト',us:us.slice(h).map(u=>u.n),after:us.length-1}]}
-const testById=id=>{const g=+id[1];return (tests(g)||[]).find(t=>t.id===id)};
+const TERM={1:[4,10],2:[5,12],3:[6,12],4:[5,11],5:[6,12],6:[4,9]};
+const TK=['1学期末テスト','2学期末テスト','3学期末テスト','学年末テスト'],TKK=['1がっきまつ テスト','2がっきまつ テスト','3がっきまつ テスト','がくねんまつ テスト'];
+const tkind=(gr,k)=>(gr<=3?TKK:TK)[k];
+function termUnits(gr){const all=[];LV.forEach(l=>{if(l.gr===gr&&all[all.length-1]!==l.u)all.push(l.u)});const [a,b]=TERM[gr]||[Math.ceil(all.length/3),Math.ceil(all.length*2/3)];return [all.slice(0,a),all.slice(a,b),all.slice(b)]}
+const termOf=(gr,u)=>termUnits(gr).findIndex(a=>a.includes(u));
+function tests(gr){const us=units(gr),V=us.map(u=>u.n),T=termUnits(gr).map(a=>a.filter(u=>V.includes(u))),r=[];
+ T.forEach((a,k)=>{if(a.length)r.push({id:`g${gr}t${k+1}`,gr,k:k+1,kind:tkind(gr,k),us:a,sec:Object.fromEntries(a.map(u=>[u,[u]])),after:V.indexOf(a[a.length-1])})});
+ const ys=T.map((a,k)=>[gr<=3?`${k+1}がっきの まとめ`:`${k+1}学期の まとめ`,a]).filter(x=>x[1].length);
+ if(ys.length)r.push({id:`g${gr}y`,gr,k:4,kind:tkind(gr,3),year:1,us:ys.map(x=>x[0]),sec:Object.fromEntries(ys),after:V.length-1});return r}
+const testById=id=>{const g=+id[1];return tests(g).find(t=>t.id===id)};
 const tOf=id=>S.tst[id]||(S.tst[id]={sec:{}});
 const uStages=(gr,u)=>LV.map((l,i)=>l.gr===gr&&l.u===u?i:-1).filter(i=>i>=0);
-const tAvail=t=>S.set.all||t.gr<S.set.grade||t.us.every(u=>uStages(t.gr,u).every(mastered));
+const sStages=(t,k)=>(t.sec[k]||[]).flatMap(u=>uStages(t.gr,u));
+const secOfU=(t,u)=>t.us.find(k=>t.sec[k].includes(u));
+const tAvail=t=>S.set.all||t.gr<S.set.grade||t.us.every(k=>sStages(t,k).every(mastered));
 const tDone=t=>{const T=S.tst[t.id];return !!(T&&T.pass)};
 const secSt=(t,u)=>{const sc=((S.tst[t.id]||{}).sec||{})[u];if(!sc)return 'todo';if(sc.ok)return 'ok';return (sc.rv||0)>=S.set.trep?'retry':'rev'};
-function testBlock(i){const l=LV[i];if(S.set.all||l.gr!==S.set.grade)return false;const t=tests(l.gr)[0];if(t.us.includes(l.u))return false;const T=S.tst[t.id]||{};return !(T.pass||T.grand)}
-function tMigrate(){if(S.tstm)return;const g=S.set.grade,t=tests(g)[0];if(LV.some((l,i)=>l.gr===g&&!t.us.includes(l.u)&&played(i)))tOf(t.id).grand=true;S.tstm=1;save()}
+/* 2学期の ステージは 1学期末テスト、3学期の ステージは 2学期末テストに ごうかく（または とばし）で ひらく */
+function testBlock(i){const l=LV[i];if(S.set.all||l.gr!==S.set.grade)return false;const k=termOf(l.gr,l.u);if(k<1)return false;const T=S.tst[`g${l.gr}t${k}`]||{};return !(T.pass||T.grand)}
+/* いまの すすみぐあいを かえない：これまでの しくみ（中間テストまでは 前半の たんげんが ひらく）で ひらいていた ステージや、もう あそんだ ステージが
+   先の学期に あるなら、その前の テストは とばせる（grand）ことにする。はじめて つかう人には ふつうに テストの くぎりが はたらく */
+function tMigrate(){if(S.tstm>=2)return;const g=S.set.grade,old=S.tstm||Object.keys(S.lv||{}).length||Object.keys(S.tst||{}).length;
+ if(old&&GR.includes(g)){const us=units(g).map(u=>u.n),h=Math.ceil(us.length/2),O=S.tst['g'+g+'m']||{},oG=O.pass||O.grand||LV.some((l,i)=>l.gr===g&&us.indexOf(l.u)>=h&&played(i)),open=u=>us.indexOf(u)<h||oG;
+  for(let k=1;k<=2;k++){const later=LV.some((l,i)=>l.gr===g&&termOf(g,l.u)>=k&&(played(i)||open(l.u))),ls=LV.map((l,i)=>l.gr===g&&termOf(g,l.u)===k-1?i:-1).filter(i=>i>=0),last=ls[ls.length-1];
+   if(later||(last!=null&&(mastered(last)||stOf(last)>=3)))tOf(`g${g}t${k}`).grand=true}}
+ S.tstm=2;save()}
 function nextTest(){for(const t of tests(S.set.grade)){if(tDone(t))continue;const T=S.tst[t.id]||{};if(T.grand)continue;if(tAvail(t))return t;return null}return null}
-function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const u of t.us)if(secSt(t,u)==='rev'||secSt(t,u)==='retry')r.add(u);return r}
+function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const k of t.us)if(secSt(t,k)==='rev'||secSt(t,k)==='retry')t.sec[k].forEach(u=>r.add(u));return r}
+/* テストの あいて：学期末は 上位、学年末は ボス。学年ごとに ちがう。ごうかく したあと もういちど うけると、べつの あいてが でる */
+const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02','e03','e08'];
+function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%BOSSES.length]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
+const tFoe=t=>battle&&S.set.battle!==false&&battle.ene?battle.ene(tFoeId(t)):null;
+function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}<small data-nokj>${battle.city(f.k,f.y)}</small></b>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
- const mN=t.us.filter(u=>uStages(t.gr,u).every(mastered)).length;
- const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}たんげん マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
- return `<button class="tcard${done?' done':''}${av?'':' lock'}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}><span class="tk">${t.kind}</span><span class="tn">${t.us.length}たんげん・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
-function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;const T=S.tst[t.id]||{};const done=tDone(t);
- show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2><p class="note">こうもくごとに ${TQ}もん。ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。</p>
- ${done?'<p class="msg">ごうかく！ つぎの たんげんに すすめるよ</p>':''}
- <ul class="tsecs">${t.us.map(u=>{const st=secSt(t,u),sc=(T.sec||{})[u]||{},ls=uStages(t.gr,u),ok=tAvail(t)||T.grand;
+ const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
+ const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
+ return `<button class="tcard${done?' done':''}${av?'':' lock'}${t.year?' year':''}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}>${f?`<img class="tci" src="${f.img}" alt="">`:''}<span class="tk">${t.kind}</span><span class="tn">${t.year?'1ねんぶんの まとめ・':''}${t.us.length}こうもく・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
+function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;const T=S.tst[t.id]||{};const done=tDone(t),f=tFoe(t),okN=t.us.filter(u=>secSt(t,u)==='ok').length;
+ show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2>${f?foeBox(f,done&&!T.again?0:1-okN/t.us.length,1):''}<p class="note">${t.year?`1ねんかんの まとめ。がっきごとに ${TQ}もん、その がっきの どの たんげんからも でるよ。`:`こうもくごとに ${TQ}もん。`}ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。${f?' ごうかくした こうもくの ぶんだけ、あいてに ダメージ！':''}</p>
+ ${done?`<p class="msg">ごうかく！${t.k<3?' つぎの がっきの たんげんに すすめるよ':''} なんどでも うけなおせるよ</p>`:''}
+ <ul class="tsecs">${t.us.map(u=>{const st=secSt(t,u),sc=(T.sec||{})[u]||{},ls=sStages(t,u),ok=tAvail(t)||T.grand;
   const low=ls.slice().sort((a,b)=>pfOf(a)-pfOf(b))[0];
-  return `<li class="ts ${st}"><span class="tu">${esc(u)}${sc.best!=null?`<small>さいこう ${sc.best} / ${TQ}</small>`:''}</span>${st==='ok'?'<b class="tok">ごうかく</b>':st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
+  return `<li class="ts ${st}"><span class="tu">${esc(u)}${t.year?`<small>${t.sec[u].length}たんげん</small>`:''}${sc.best!=null?`<small>さいこう ${sc.best} / ${TQ}</small>`:''}</span>${st==='ok'?`<span class="tact"><b class="tok">ごうかく</b><button class="sec" data-tid="${t.id}" data-tu="${esc(u)}">もういちど</button></span>`:st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
  <div class="acts"><button class="sec" data-act="home">ホームへ</button></div></div>`)}
-function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;const ls=uStages(t.gr,u);if(!ls.length)return;
- S.sid++;const items=[],keys=new Set();let k=0,tries=0;
- while(items.length<TQ&&tries++<400){const L=LV[ls[k%ls.length]];const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p);k++}
- shuffleArr(items);save();D={lv:'test',test:{id,u,kind:t.kind},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
+function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;const by=t.sec[u].map(x=>uStages(t.gr,x)).filter(a=>a.length);if(!by.length)return;
+ S.sid++;const items=[],keys=new Set();let k=0,tries=0;const o=Math.floor(Math.random()*by.length);
+ while(items.length<TQ&&tries++<400){const a=by[(k+o)%by.length],L=LV[a[Math.floor(Math.random()*a.length)]];const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p);k++}
+ shuffleArr(items);save();const T=tOf(id);D={lv:'test',test:{id,u,kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
+/* テストの バトル：ごうかくした こうもくの ぶんだけ HPが へる。ごうかくは 点数だけで きまり、ぞくせいでは かわらない。
+   ぞくせいが ゆうりな なかまには けいけんちの ボーナス（ふりなら すこし へる） */
+function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const f=battle.ene(D.test.fid);if(!f)return;
+ const n=t.us.length,okA=t.us.filter(k=>secSt(t,k)==='ok').length,b=D.test.again||D.test.wasOk?1:1-D.test.okB/n,a=D.test.again||D.test.wasOk?(D.secOk?0:Math.max(.08,1-ok/need)):1-okA/n;
+ const pm=S.party.map(ecBy).filter(Boolean),best=pm.map(c=>zMul(zOf(c),f.z)),hi=Math.max(...best,1),lo=Math.min(...best,1);
+ let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${esc(f.n)}を たおした！`:`${esc(f.n)}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
+  for(const c of pm){const x=Math.round(10*zMul(zOf(c),f.z)),r=addXP(c.s,x),e=(D.xp||[]).find(l=>l.s===c.s);if(e&&r){e.to=r.to;e.x+=x}}
+  if(D.test.again){const T=tOf(t.id);T.again=(T.again||0)+1}}
+ else msg=`${esc(f.n)}は まだ げんき！ ${lo<1&&hi<=1?'ぞくせいも ふりだった。':''}ふくしゅう してから もういちど ちょうせん しよう`;
+ D.tb={f,b,a,msg}}
 const revCount=()=>Object.keys(S.rev).length;
 const starsH=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function units(gr){const us=[];LV.forEach((l,i)=>{if(l.gr!==gr||!vis(l))return;let u=us[us.length-1];if(!u||u.n!==l.u){u={n:l.u,ls:[]};us.push(u)}u.ls.push(i)});return us}
@@ -1780,8 +1835,8 @@ function mark(){
  else if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);if(D.sko)s.sko=(s.sko||0)+D.sko;
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
   if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}
-  if(ok>=need)for(const t of tests(L.gr)){if(!t.us.includes(L.u))continue;const sc=((S.tst[t.id]||{}).sec||{})[L.u];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
- D.xp=gainXP(ok,n);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
+  if(ok>=need)for(const t of tests(L.gr)){const key=secOfU(t,L.u);if(!key)continue;const sc=((S.tst[t.id]||{}).sec||{})[key];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
+ D.xp=gainXP(ok,n);if(D.lv==='test')testFoeAfter(ok,need);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
  const L=D.lv==='note'||D.lv==='test'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
  const okS=`<svg class="mk" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="23" pathLength="1"/></svg>`,ngS=`<svg class="mk" viewBox="0 0 60 60"><path d="M12 30L24 46L50 10" pathLength="1"/></svg>`;
  const wide=its.some(it=>!it.big||it.a.length>1);
@@ -1797,7 +1852,8 @@ function mark(){
 }
 function finish(){if(D.lv==='test'){if(D.testPass&&S.set.reward)return reward(2);return result()}if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
 function result(){
- if(D.lv==='test'){const t=testById(D.test.id);show('result',`<div class="rew"><div class="stage">${art(CH[D.secOk?12:0])}</div><h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?'つぎの たんげんに すすめるよ':`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);return}
+ if(D.lv==='test'){const t=testById(D.test.id),F=D.tb;show('result',`<div class="rew">${F?`<div class="tbat">${foeBox(F.f,F.b)}<p class="tbm">${F.msg}</p></div>`:`<div class="stage">${art(CH[D.secOk?12:0])}</div>`}<h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?(t.k<3?'つぎの がっきの たんげんに すすめるよ':'よく がんばったね！'):`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);
+  if(F)requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=document.querySelector('.tbat .bt-bar i');if(i)i.style.width=Math.round(F.a*100)+'%';if(F.a<=0){const m=document.querySelector('.tbat .tfoe');m&&m.classList.add('down')}}));return}
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
  show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
@@ -1818,7 +1874,7 @@ function reward(k){
 
 /* ---------- other screens ---------- */
 function zukan(){const got=ecGot();
- show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2><h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div><div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
+ show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2><h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div>${S.set.battle===false?'':zRule()}<div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
@@ -1901,7 +1957,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({esc,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
