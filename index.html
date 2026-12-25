@@ -1291,11 +1291,15 @@ const KDL0=`年生/ねんせい
 本引ける/本ひける
 縦が/たてが
 縦の/たての
-縦 × 横/たて × 横`.split('\n');
+縦 × 横/たて × 横
+文章問題/ぶんしょうもんだい
+どうし
+図を/ずを
+きゅうに`.split('\n');
 const KDL=KDL0.map(l=>{const r=l[0]==='!';const fs=(r?l.slice(1):l).split('/');fs.ruby=r;return fs});
 const isK=c=>/[\u4e00-\u9fff]/.test(c);
 function kanjiOK(w,g){for(const ch of w)if(isK(ch)&&!(KJG[ch]<=g))return false;return true}
-const KF={};for(const fs of KDL)for(const f of fs){if(!fs.ruby&&[...f].some(isK)&&[...f].length<2)continue;if(!KF[f])KF[f]=fs}
+const KF={};for(const fs of KDL)for(const f of fs){const k=[...f].some(isK);if(!fs.ruby&&k&&[...f].length<2)continue;if(fs.ruby&&!k&&[...f].length<4)continue;if(!KF[f])KF[f]=fs}
 const KNUM={'じはん':'時半','じ':'時','こ':'個','まい':'枚','ふん':'分','ぷん':'分','びょう':'秒','ほん':'本','ぼん':'本','ぽん':'本','にん':'人','えん':'円','ばんめ':'番目','まん':'万','かい':'回','ど':'度','ばい':'倍','ねん':'年','がつ':'月','にち':'日','じかん':'時間','ふんかん':'分間','ぷんかん':'分間','だい':'台','さつ':'冊','ねんせい':'年生','わり':'割'};
 const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const KRE=new RegExp('(?<=[0-9□])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?![あいうえおかきくけこさしすせそたちつてなぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
@@ -1316,7 +1320,7 @@ function J(t,g){g=g||kjGr;
  if(g>=3)t=t.replace(KSP,'').replace(KSR,'');
  return t}
 function kjAudit(g,t){const o=[];for(const ch of t)if(isK(ch)&&!(KJG[ch]<=g))o.push(ch);return o}
-function jWalk(n){if(n.nodeType===3){let t=J(n.data);if(t===n.data)return;
+function jWalk(n){if(n.nodeType===3){const pre=n.previousSibling&&n.previousSibling.nodeType===1&&/^[ぁ-ん]/.test(n.data)?'□':'';let t=J(pre+n.data).slice(pre.length);if(t===n.data)return;
   if(t.includes('\u0001')){const pe=n.parentNode;if(!pe||pe.closest&&pe.closest('svg')){n.data=t.replace(/\u0001[^\u0002]*\u0002([^\u0003]*)\u0003/g,'$1');return}
    const fr=document.createDocumentFragment();t.split(/(\u0001[^\u0003]*\u0003)/).forEach(x=>{if(!x)return;if(x[0]==='\u0001'){const [b,r]=x.slice(1,-1).split('\u0002'),e=document.createElement('ruby');e.setAttribute('data-nokj','');e.append(b);const rt=document.createElement('rt');rt.textContent=r;e.append(rt);fr.append(e)}else fr.append(x)});
    pe.replaceChild(fr,n);return}
