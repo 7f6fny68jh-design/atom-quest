@@ -1057,7 +1057,7 @@ function parent(){
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
  const bMsg=(t,ok)=>{$('#bRow').hidden=false;$('#bMsg').textContent=t;$('#bOk').hidden=!ok};let bPend=null;
  if(bDone){bMsg('もどしました。');bDone=false}
- $('#bOut').onclick=async()=>{const txt=JSON.stringify({app:'elementia',at:Date.now(),data:S}),d=new Date(),nm=`elementia-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;let done=false;
+ $('#bOut').onclick=async()=>{if(self.claude&&self.claude.use){bMsg('Claude版の記録は Claudeアカウントに保存されているので、書き出しは いりません。');return}const txt=JSON.stringify({app:'elementia',at:Date.now(),data:S}),d=new Date(),nm=`elementia-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;let done=false;
   try{const f=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}}catch(e){if(e&&e.name==='AbortError')return}
   if(!done){try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);done=true}catch(e){}}
   bMsg(done?'書き出しました。「ファイル」アプリなどに保存しておいてください。':'この画面では書き出せませんでした。')};
