@@ -658,7 +658,7 @@ function areaF(kind,a,b,c){const st=`fill="#dbe5ff" stroke="${INK}" stroke-width
  else if(kind==='trap')s=`<path d="M25 125L225 125L170 30L80 30Z" ${st}/><line x1="80" y1="30" x2="80" y2="125" ${dash}/>`+T(125,22,a+'cm')+T(125,148,b+'cm')+T(100,82,c+'cm');
  else if(kind==='rho')s=`<path d="M125 18L215 78L125 138L35 78Z" ${st}/><line x1="35" y1="78" x2="215" y2="78" ${dash}/><line x1="125" y1="18" x2="125" y2="138" ${dash}/>`+T(170,72,a+'cm')+T(142,112,b+'cm');
  return svg(260,160,s)}
-function boxD(a,b,c){return svg(240,170,`<path d="M30 70L150 70L150 150L30 150Z" fill="#dbe5ff" stroke="${INK}" stroke-width="3"/><path d="M30 70L80 30L200 30L150 70Z" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/><path d="M150 70L200 30L200 110L150 150Z" fill="#b9c9f5" stroke="${INK}" stroke-width="3"/><text x="90" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">${a}cm</text><text x="196" y="140" font-size="15" font-weight="800" fill="${INK}">${b}cm</text><text x="6" y="115" font-size="15" font-weight="800" fill="${INK}">${c}cm</text>`)}
+function boxD(a,b,c){return svg(264,170,`<g transform="translate(24 0)"><path d="M30 70L150 70L150 150L30 150Z" fill="#dbe5ff" stroke="${INK}" stroke-width="3"/><path d="M30 70L80 30L200 30L150 70Z" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/><path d="M150 70L200 30L200 110L150 150Z" fill="#b9c9f5" stroke="${INK}" stroke-width="3"/><text x="90" y="166" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">${a}cm</text><text x="196" y="140" font-size="15" font-weight="800" fill="${INK}">${b}cm</text><text x="6" y="115" font-size="15" font-weight="800" fill="${INK}" text-anchor="end" dx="18">${c}cm</text></g>`)}
 const NAMES4=['ゆうと','さくら','はると','あおい','そうた','ひなた'];
 /* ---------- curriculum: grade → unit → levels ---------- */
 const G={かず:'#0ea5e9',たしざん:'#ff5a1f',ひきざん:'#16a34a',かけざん:'#7c3aed',わりざん:'#e11d48',とけい:'#f59e0b',たんい:'#0891b2',ずけい:'#2563eb',グラフ:'#9333ea',ぶんすう:'#db2777',わりあい:'#0d9488',しき:'#4f46e5'};
@@ -1497,7 +1497,7 @@ const KG={
 '2|ながさの たんい':['1cmは 10mm。ものさしの こまかい めもり 1つが 1mmだよ。','はしを 0に あわせて、cmと mmを わけて よもう。','れい：3cm 4mm = 34mm'],
 '2|1000までの かず':['100が いくつ、10が いくつ、1が いくつで かずが できて いるよ。','百のくらい・十のくらい・一のくらいに わけて かんがえよう。','れい：100が 3こ、10が 4こ、1が 2こで 342'],
 '2|かさの たんい':['かさの たんいは L・dL・mL。1L = 10dL、1L = 1000mL だよ。','おおきい たんいと ちいさい たんいを そろえてから けいさんしよう。','れい：2L 3dL = 23dL'],
-'2|じこくと じかん':['「じこく」は とけいの さす とき、「じかん」は その あいだの ながさだよ。','1じかん = 60ぷん。とけいの はりを うごかす つもりで かんがえよう。','れい：3じ 40ぷんの 30ぷん あとは 4じ 10ぷん'],
+'2|じこくと じかん':['「じこく」は とけいの さす とき、「じかん」は その あいだの ながさだよ。','1じかん = 60ぷん。とけいの はりを うごかす つもりで かんがえよう。','れい：3じ 10ぷんの 30ぷん あとは 3じ 40ぷん'],
 '2|けいさんの くふう':['たす じゅんばんを かえても こたえは おなじだよ。','10に なる くみあわせを さきに たすと、けいさんが らくに なるよ。','れい：28 + 7 + 3 → 28 + 10 = 38'],
 '2|3けたに なる ひっさん':['こたえが 100を こえても、ひっさんの やりかたは おなじだよ。','十のくらいで 10を こえたら、百のくらいに 1を くりあげよう。','れい：76 + 58 = 134'],
 '2|さんかくけいと しかくけい':['3本の まっすぐな せんで かこんだ かたちが さんかくけい、4本なら しかくけい。','かどが きっちり まがって いる かどを ちょっかくと いうよ。','ちょうほうけいは かどが ぜんぶ ちょっかくだよ。'],
