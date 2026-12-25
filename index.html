@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="アトムクエスト">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="claude:search" content="Atom Quest, a Japanese elementary arithmetic drill app with an anime-style title logo, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, and a press-and-hold parent page shows progress charts and weak problems.">
+<meta name="claude:search" content="Atom Quest, a Japanese elementary arithmetic drill app with an anime-style title logo, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -257,6 +257,7 @@ h3.ph{margin:10px 0 0}
 <body>
 <header><div class="in"><h1>アトム<b>・クエスト</b></h1><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
+<script src="battle.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -672,11 +673,13 @@ function home(){
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
+  ${battle?`<button data-act="battle">${ICON.battle}<span>バトル<small>ステージ ${((S.bt||{}).st||0)+1}・もんだいを といて こうげき！</small></span></button>`:''}
   <button data-act="gate">${ICON.gear}<span>おうちのかたへ<small>がくしゅうの きろく・せってい</small></span></button>
  </div>`);
 }
 const ICON={note:`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height="48" rx="4" fill="#fff" stroke="#111827" stroke-width="3"/><path d="M18 20h24M18 30h24M18 40h14" stroke="#cbd5e1" stroke-width="3"/><path d="M20 26l6 7 14-16" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/></svg>`,
  card:`<svg viewBox="0 0 60 60"><rect x="12" y="6" width="34" height="46" rx="4" fill="#1f3fd6" stroke="#111827" stroke-width="3" transform="rotate(-10 29 29)"/><rect x="16" y="8" width="34" height="46" rx="4" fill="#ffc400" stroke="#111827" stroke-width="3"/><path d="M35 18L27 31H33L30 44L40 28H34Z" fill="#111827"/></svg>`,
+ battle:`<svg viewBox="0 0 60 60"><path d="M30 3l7 14 15-6-5 15 11 9-14 5 1 15-14-7-12 9-1-15-15-4 11-10-6-14 15 4z" fill="#ff5a1f" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><path d="M34 16L22 33h8l-4 13 14-18h-8z" fill="#ffc400" stroke="#111827" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
  gear:`<svg viewBox="0 0 60 60"><path d="M30 6l5 6 8-2 2 8 8 3-3 8 5 6-7 4v8l-8 1-3 8-8-3-7 5-4-7-8-1 1-8-6-6 6-6-1-8 8-1 4-7z" fill="#94a3b8" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="31" r="8" fill="#fff" stroke="#111827" stroke-width="3"/></svg>`};
 
 /* ---------- drill ---------- */
@@ -909,6 +912,9 @@ function parent(){
  let armed=false;$('#sReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='本当に消す（もう一度押す）';e.target.style.color='var(--red)';return}const keep=S.set;S=def();S.set=keep;save();home()};
 }
 
+/* ---------- battle (battle.js) ---------- */
+const battle=self.AtomBattle?self.AtomBattle({esc,show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -935,6 +941,7 @@ app.addEventListener('click',e=>{
  else if(a==='note')note();
  else if(a==='noteGo')startSet('note');
  else if(a==='zukan')zukan();
+ else if(a==='battle'){if(battle)battle.open()}
  else if(a==='gate')gate();
  else if(a==='home')home();
 });
