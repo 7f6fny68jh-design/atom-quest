@@ -412,6 +412,13 @@ html{background:#2346c0}
 .wm .wr:before,.wm .wr:after{max-width:80px}
 .hwm small{font-size:15px!important;font-weight:900}
 .hwm .lgh{height:32px}
+.kgb{margin-left:auto;min-height:32px;padding:2px 12px;font-size:12px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid var(--edge);color:#fff;flex:none}
+.kg{max-width:760px;margin:10px auto;background:linear-gradient(180deg,#fff,#f6f8fd);color:#111827;border-radius:24px;padding:24px clamp(18px,4vw,36px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);color-scheme:light}
+.kg .kgk{margin:0;color:#1f3fd6;font-weight:900;font-size:14px}.kg h2{margin:4px 0 14px;font-size:clamp(26px,4vw,36px);color:#111827}
+.kg ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.kg li{font-size:19px;font-weight:700;line-height:1.6;padding-left:30px;position:relative}
+.kg li:before{content:"";position:absolute;left:4px;top:.55em;width:14px;height:14px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px #fff3c4}
+.kg li.kgex{background:#eef3ff;border-radius:14px;padding:10px 14px 10px 40px;color:#1f3fd6}.kg li.kgex:before{left:14px;top:1.05em;background:#1f3fd6;box-shadow:none}
+.kg .acts{margin-top:20px}.kg .sec{color:#1f3fd6;border-color:#c9d6ff}
 </style>
 </head>
 <body>
@@ -477,6 +484,67 @@ function raF(kind){const g=`<rect x="0" y="0" width="220" height="150" fill="#ff
 function circF(v,dia){return svg(200,170,`<circle cx="100" cy="85" r="72" fill="#dbe5ff" stroke="${INK}" stroke-width="3"/><circle cx="100" cy="85" r="4" fill="${INK}"/>`+(dia?`<line x1="28" y1="85" x2="172" y2="85" stroke="#ff5a1f" stroke-width="4"/><text x="100" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="${INK}">${v}cm</text>`:`<line x1="100" y1="85" x2="172" y2="85" stroke="#ff5a1f" stroke-width="4"/><text x="136" y="76" text-anchor="middle" font-size="18" font-weight="800" fill="${INK}">${v}cm</text>`))}
 const clockAns=(t)=>{t=((t%720)+720)%720;let h=Math.floor(t/60),m=t%60;return[h===0?12:h,m]};
 
+/* ---------- 図形の図（1〜6年） ---------- */
+const GS=`fill="#dbe5ff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"`;
+const GT=(x,y,t,o='')=>`<text x="${N1(x)}" y="${N1(y)}" text-anchor="middle" font-size="16" font-weight="800" fill="${INK}" ${o}>${t}</text>`;
+const GQ=(x,y)=>GT(x,y,'？','fill="#ff5a1f" font-size="20"');
+const dg=a=>a*Math.PI/180;
+function arcP(cx,cy,r,a0,a1){const x0=cx+r*Math.cos(dg(a0)),y0=cy-r*Math.sin(dg(a0)),x1=cx+r*Math.cos(dg(a1)),y1=cy-r*Math.sin(dg(a1)),lg=Math.abs(a1-a0)>180?1:0;return `<path d="M${N1(x0)} ${N1(y0)}A${r} ${r} 0 ${lg} 0 ${N1(x1)} ${N1(y1)}" fill="none" stroke="#ff5a1f" stroke-width="2.5"/>`}
+const ray=(cx,cy,a,l)=>`<line x1="${cx}" y1="${cy}" x2="${N1(cx+l*Math.cos(dg(a)))}" y2="${N1(cy-l*Math.sin(dg(a)))}" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>`;
+const lab=(cx,cy,a,r,t)=>t==='?'?GQ(cx+r*Math.cos(dg(a)),cy-r*Math.sin(dg(a))+6):GT(cx+r*Math.cos(dg(a)),cy-r*Math.sin(dg(a))+6,t);
+/* 角：一直線から a を引く／1回転・一直線／180より大きい角／2つの角の和・差 */
+function angF(kind,a,b){const cx=160,cy=120;let s='';
+ if(kind==='line'){s=`<line x1="20" y1="${cy}" x2="300" y2="${cy}" stroke="${INK}" stroke-width="3"/>`+ray(cx,cy,a,120)+arcP(cx,cy,34,0,a)+arcP(cx,cy,50,a,180)+lab(cx,cy,a/2,56,a+'°')+lab(cx,cy,(a+180)/2,72,'?')}
+ else if(kind==='straight'){s=`<line x1="20" y1="${cy}" x2="300" y2="${cy}" stroke="${INK}" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="4" fill="${INK}"/>`+arcP(cx,cy,44,0,180)+lab(cx,cy,90,64,'?')}
+ else if(kind==='full'){s=ray(cx,cy,0,130)+`<circle cx="${cx}" cy="${cy}" r="4" fill="${INK}"/>`+arcP(cx,cy,40,2,358)+lab(cx,cy,135,62,'?')}
+ else if(kind==='over'){const y=110;s=`<line x1="${cx}" y1="${y}" x2="30" y2="${y}" stroke="${INK}" stroke-width="2" stroke-dasharray="6 5"/>`+ray(cx,y,0,130)+ray(cx,y,a,95)+arcP(cx,y,34,0,a)+lab(cx,y,a/2,54,a+'°')+arcP(cx,y,66,180,a)+lab(cx,y,(180+a)/2,88,'?');return svg(320,215,s)}
+ else if(kind==='sum'){s=ray(cx-80,cy+30,0,250)+ray(cx-80,cy+30,a,170)+ray(cx-80,cy+30,a+b,170)+arcP(cx-80,cy+30,46,0,a)+arcP(cx-80,cy+30,46,a,a+b)+lab(cx-80,cy+30,a/2,70,a+'°')+lab(cx-80,cy+30,a+b/2,70,b+'°')+arcP(cx-80,cy+30,100,0,a+b)+lab(cx-80,cy+30,(a+b)/2,120,'?')}
+ else if(kind==='diff'){s=ray(cx-80,cy+30,0,250)+ray(cx-80,cy+30,b,170)+ray(cx-80,cy+30,a,170)+arcP(cx-80,cy+30,46,0,b)+lab(cx-80,cy+30,b/2,70,b+'°')+arcP(cx-80,cy+30,100,0,a)+lab(cx-80,cy+30,a/2,122,a+'°')+arcP(cx-80,cy+30,52,b,a)+lab(cx-80,cy+30,(a+b)/2,76,'?')}
+ return svg(320,170,s)}
+/* 三角形を2つの角から描く */
+function triAngF(A,B,showC=true,labA,labB){const L=220,C=180-A-B,b=L*Math.sin(dg(B))/Math.sin(dg(C));const P0=[0,0],P1=[L,0],P2=[b*Math.cos(dg(A)),b*Math.sin(dg(A))];
+ const pts=[P0,P1,P2],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),mnx=Math.min(...xs),mxx=Math.max(...xs),mxy=Math.max(...ys),sc=Math.min(1,250/(mxx-mnx),150/mxy),ox=20-mnx*sc+(260-(mxx-mnx)*sc)/2,oy=mxy*sc+20;
+ const T=p=>[ox+p[0]*sc,oy-p[1]*sc],[a,b2,c]=pts.map(T);
+ let s=`<path d="M${a.map(N1).join(' ')}L${b2.map(N1).join(' ')}L${c.map(N1).join(' ')}Z" ${GS}/>`;
+ s+=arcP(a[0],a[1],26,0,A)+lab(a[0],a[1],A/2,44,labA||A+'°')+arcP(b2[0],b2[1],26,180-B,180)+lab(b2[0],b2[1],180-B/2,44,labB||B+'°');
+ if(showC){const d=Math.atan2(-(a[1]-c[1]),a[0]-c[0])*180/Math.PI,e=Math.atan2(-(b2[1]-c[1]),b2[0]-c[0])*180/Math.PI;s+=arcP(c[0],c[1],24,Math.min(d,e)+0,Math.max(d,e))+lab(c[0],c[1],(d+e)/2,42,'?')}
+ return svg(300,oy+30,s)}
+function isoF(t){const B=(180-t)/2;const L=220,h=L/2*Math.tan(dg(B));const sc=Math.min(1,150/h),w=L*sc,H=h*sc,x0=150-w/2,y0=H+30;
+ const a=[x0,y0],b=[x0+w,y0],c=[150,y0-H];let s=`<path d="M${a.map(N1).join(' ')}L${b.map(N1).join(' ')}L${c.map(N1).join(' ')}Z" ${GS}/>`;
+ s+=`<path d="M${N1((a[0]+c[0])/2-6)} ${N1((a[1]+c[1])/2-4)}l10 6M${N1((b[0]+c[0])/2-4)} ${N1((b[1]+c[1])/2+2)}l10 -6" stroke="${INK}" stroke-width="2.5"/>`;
+ s+=arcP(c[0],c[1],22,270-t/2,270+t/2)+GT(c[0],c[1]+52,t+'°')+arcP(a[0],a[1],26,0,B)+lab(a[0],a[1],B/2,46,'?');return svg(300,y0+24,s)}
+function quadF(x,y,z){const pts=[[40,140],[260,150],[230,40],[90,30]],[A,B,C,D]=pts;let s=`<path d="M${pts.map(p=>p.join(' ')).join('L')}Z" ${GS}/>`;
+ s+=GT(A[0]+28,A[1]-14,x+'°')+GT(B[0]-30,B[1]-14,y+'°')+GT(C[0]-28,C[1]+28,z+'°')+GQ(D[0]+22,D[1]+30);return svg(300,170,s)}
+function polyF(n,center){const cx=150,cy=95,r=78,P=[];for(let i=0;i<n;i++){const a=-90+360*i/n;P.push([cx+r*Math.cos(dg(a)),cy+r*Math.sin(dg(a))])}
+ let s=`<path d="M${P.map(p=>p.map(N1).join(' ')).join('L')}Z" ${GS}/>`;
+ if(center){s+=`<line x1="${cx}" y1="${cy}" x2="${N1(P[0][0])}" y2="${N1(P[0][1])}" stroke="${INK}" stroke-width="2.5"/><line x1="${cx}" y1="${cy}" x2="${N1(P[1][0])}" y2="${N1(P[1][1])}" stroke="${INK}" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${INK}"/>`+arcP(cx,cy,20,90-360/n,90).replace(/M([\d.]+) ([\d.]+)/,(m,a,b)=>m)+GQ(cx+30*Math.cos(dg(-90+180/n)),cy+30*Math.sin(dg(-90+180/n))+6)}
+ return svg(300,190,s)}
+function triSideF(kind,a,b){const st=GS;let s;
+ if(kind==='eq'){s=`<path d="M50 150L250 150L150 ${N1(150-173)}Z" ${st}/>`.replace(`${N1(150-173)}`,'-23');s=`<path d="M60 160L240 160L150 4Z" ${st}/>`+GT(150,184,a+'cm')+`<path d="M98 82l9 5M202 82l-9 5M150 154v12" stroke="${INK}" stroke-width="2.5"/>`}
+ else if(kind==='eqp'){s=`<path d="M60 160L240 160L150 4Z" ${st}/>`+GT(150,128,'まわり '+a+'cm')+GQ(150,186)+`<path d="M98 82l9 5M202 82l-9 5M150 154v12" stroke="${INK}" stroke-width="2.5"/>`}
+ else{s=`<path d="M85 160L215 160L150 14Z" ${st}/>`+GT(90,86,a+'cm')+GT(210,86,a+'cm')+GT(150,184,b+'cm')+`<path d="M113 86l9 4M187 86l-9 4" stroke="${INK}" stroke-width="2.5"/>`}
+ return svg(300,194,s)}
+function cubeF(a,lab=true){return svg(220,190,`<path d="M30 70L130 70L130 170L30 170Z" fill="#dbe5ff" stroke="${INK}" stroke-width="3"/><path d="M30 70L75 30L175 30L130 70Z" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/><path d="M130 70L175 30L175 130L130 170Z" fill="#b9c9f5" stroke="${INK}" stroke-width="3"/>`+(lab?GT(80,188,a+'cm'):''))}
+function sqF(a){return svg(220,190,`<rect x="40" y="20" width="140" height="140" ${GS}/>`+GT(110,182,a+'cm')+`<path d="M40 148h12v12M168 20v12h12" fill="none" stroke="#ff5a1f" stroke-width="2"/>`)}
+function rectAreaF(a,S){return svg(260,160,`<rect x="40" y="25" width="170" height="95" ${GS}/>`+GT(125,80,'面積 '+S+'cm²')+GT(20,78,a+'cm')+GQ(125,144))}
+function circleF(mode,v){const c=`<circle cx="110" cy="95" r="72" ${GS}/><circle cx="110" cy="95" r="3.5" fill="${INK}"/>`;let s=c;
+ if(mode==='d')s+=`<line x1="38" y1="95" x2="182" y2="95" stroke="#ff5a1f" stroke-width="3.5"/>`+GT(110,86,v+'cm');
+ else if(mode==='r')s+=`<line x1="110" y1="95" x2="182" y2="95" stroke="#ff5a1f" stroke-width="3.5"/>`+GT(146,86,v+'cm');
+ else if(mode==='c')s+=`<line x1="38" y1="95" x2="182" y2="95" stroke="#ff5a1f" stroke-width="3.5" stroke-dasharray="7 5"/>`+GQ(110,86)+GT(110,190,'円周 '+v+'cm');
+ return svg(220,mode==='c'?200:180,s)}
+function semiF(r){return svg(220,120,`<path d="M30 100A80 80 0 0 1 190 100Z" ${GS}/><line x1="110" y1="100" x2="190" y2="100" stroke="#ff5a1f" stroke-width="3.5"/><circle cx="110" cy="100" r="3.5" fill="${INK}"/>`+GT(150,118,r+'cm'))}
+function ballsF(n,d){let s=`<rect x="10" y="20" width="${n*56+8}" height="64" rx="4" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/>`;for(let i=0;i<n;i++)s+=`<circle cx="${42+i*56}" cy="52" r="28" fill="#ffd27a" stroke="${INK}" stroke-width="2.5"/>`;s+=GT(42,48,d+'cm','font-size="13"')+`<path d="M10 100H${n*56+18}" stroke="#ff5a1f" stroke-width="2.5"/>`+GQ(n*28+14,124);return svg(n*56+30,132,s)}
+function prismF(n,lab){const cx=110,ry=26,rx=70,top=40,h=110,P=[];for(let i=0;i<n;i++){const a=dg(90+360*i/n);P.push([cx+rx*Math.cos(a),top+ry*Math.sin(a)])}
+ const B=P.map(p=>[p[0],p[1]+h]);let s=`<path d="M${B.map(p=>p.map(N1).join(' ')).join('L')}Z" fill="#b9c9f5" stroke="${INK}" stroke-width="2.5"/>`;
+ P.forEach((p,i)=>s+=`<line x1="${N1(p[0])}" y1="${N1(p[1])}" x2="${N1(B[i][0])}" y2="${N1(B[i][1])}" stroke="${INK}" stroke-width="2.5"/>`);
+ s+=`<path d="M${P.map(p=>p.map(N1).join(' ')).join('L')}Z" fill="#f2f5ff" fill-opacity=".9" stroke="${INK}" stroke-width="3"/>`;if(lab)s+=lab;return svg(220,190,s)}
+function cylF(r,h){return svg(220,200,`<path d="M40 40V150A70 22 0 0 0 180 150V40" fill="#b9c9f5" stroke="${INK}" stroke-width="3"/><ellipse cx="110" cy="40" rx="70" ry="22" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/><line x1="110" y1="40" x2="180" y2="40" stroke="#ff5a1f" stroke-width="3"/>`+(r!=null?GT(146,34,r+'cm'):'')+(h!=null?GT(204,100,h+'cm'):''))}
+function baseAreaF(S,h){return prismF(4,GT(110,46,S+'cm²','font-size="14"')+GT(200,110,h+'cm'))}
+function triPrismF(a,b,h){return svg(240,200,`<path d="M30 160L150 160L60 90Z" fill="#dbe5ff" stroke="${INK}" stroke-width="3"/><path d="M60 90L120 40L210 110L150 160Z" fill="#b9c9f5" stroke="${INK}" stroke-width="2.5"/><path d="M60 90L120 40" stroke="${INK}" stroke-width="2.5"/><line x1="60" y1="90" x2="60" y2="160" stroke="#ff5a1f" stroke-width="2" stroke-dasharray="5 4"/>`+GT(90,182,a+'cm')+GT(44,130,b+'cm')+GT(200,150,h+'cm'))}
+function symShapeF(k){const st=GS;const m={正方形:`<rect x="70" y="20" width="140" height="140" ${st}/>`,長方形:`<rect x="40" y="40" width="200" height="110" ${st}/>`,正三角形:`<path d="M60 160L220 160L140 21Z" ${st}/>`,ひし形:`<path d="M140 10L230 90L140 170L50 90Z" ${st}/>`,正六角形:polyF(6,false),二等辺三角形:`<path d="M90 165L190 165L140 15Z" ${st}/>`,正五角形:polyF(5,false),平行四辺形:`<path d="M40 150L190 150L240 40L90 40Z" ${st}/>`}[k];return m.startsWith('<svg')?m:svg(280,180,m)}
+function simF(l,k){const Ls=150/k,y=160,p=(x0,L)=>[[x0,y],[x0+L,y],[x0+L*0.3,y-L*0.75]];const A=p(20,Ls),B=p(50+Ls,150);
+ const d=q=>`M${q.map(v=>v.map(N1).join(' ')).join('L')}Z`;return svg(230+Ls,200,`<path d="${d(A)}" ${GS}/>`+GT(20+Ls/2,182,l+'cm')+`<path d="${d(B)}" fill="#ffe7c2" stroke="${INK}" stroke-width="3"/>`+GQ(125+Ls,184))}
+function mapF(c,sc){return svg(300,110,`<rect x="4" y="4" width="292" height="80" rx="10" fill="#eaf6e8" stroke="${INK}" stroke-width="2"/><circle cx="40" cy="44" r="7" fill="#ff5a1f"/><circle cx="260" cy="44" r="7" fill="#1f5bff"/><line x1="40" y1="44" x2="260" y2="44" stroke="${INK}" stroke-width="2.5" stroke-dasharray="7 5"/>`+GT(150,36,c+'cm')+GT(150,104,'縮尺 1 : '+sc,'font-size="14"'))}
 /* ---------- 4〜6年用の道具 ---------- */
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
 const rd=x=>Math.round(x*1e6)/1e6,ds=x=>String(rd(x));
@@ -527,7 +595,7 @@ const LV=[
  {id:'c3',gr:2,u:'じこくと じかん',g:'とけい',t:'〜ふん あと・まえ',ex:'20ぷん あとは？',sec:14,f:()=>{const h=R(1,11),m=R(0,11)*5,d=pick([10,15,20,30,40]),af=R(0,1);return one(()=>P('□じ □ふん',clockAns(h*60+m+(af?d:-d)),{q:`この とけいの ${d}ぷん ${af?'あと':'まえ'}の じこくは？`,fig:clockF(h,m)}),()=>pick([P('1じかん = □ふん',60),P('1にち = □じかん',24),P('ごぜんは □じかん',12)]),()=>{const a=R(7,11),b=R(1,5);return P('□じかん',12-a+b,{q:`ごぜん ${a}じ から ごご ${b}じ まで なんじかん？`})})}},
  {id:'a7',gr:2,u:'けいさんの くふう',g:'たしざん',t:'3つの かず・( )',ex:'28 + (7 + 3)',sec:9,f:()=>{const a=R(11,79),b=R(1,9);return one(()=>P(`${a} + ${b} + ${10-b} = □`,a+10),()=>P(`${a} + (${b} + ${10-b}) = □`,a+10),()=>{const c=R(2,8)*10-b;return P(`${b} + ${c} + ${a} = □`,a+b+c)})}},
  {id:'a8',gr:2,u:'3けたに なる ひっさん',g:'たしざん',t:'100を こえる たしざん・ひきざん',ex:'76 + 58／135 − 48',sec:10,f:()=>one(()=>{const a=R(50,99);return add(a,R(101-a,99))},()=>{const a=R(101,198);return sub(a,R(a-99,99))})},
- {id:'f2',gr:2,u:'さんかくけいと しかくけい',g:'ずけい',t:'かたちと ちょっかく',ex:'ちょっかくは □こ',sec:12,f:()=>one(()=>{const {fig,cnt}=shapesF(['さんかく','しかく','まる']);const t=pick(Object.keys(cnt).filter(k=>k!=='まる').concat(['さんかく']));return P('□こ',cnt[t]||0,{q:`${t==='さんかく'?'さんかくけい':'しかくけい'}は いくつ？`,fig})},()=>{const k=pick(['ちょうほうけい','せいほうけい','ちょっかくさんかくけい','さんかくけい']);return P('□こ',{ちょうほうけい:4,せいほうけい:4,ちょっかくさんかくけい:1,さんかくけい:0}[k],{q:`この ${k}に ちょっかくは いくつ？`,fig:raF(k)})},()=>pick([P('さんかくけいの へんは □ほん',3),P('しかくけいの ちょうてんは □こ',4),P('ちょうほうけいの へんは □ほん',4)]))},
+ {id:'f2',gr:2,u:'さんかくけいと しかくけい',g:'ずけい',t:'かたちと ちょっかく',ex:'ちょっかくは □こ',sec:12,f:()=>one(()=>{const {fig,cnt}=shapesF(['さんかく','しかく','まる']);const t=pick(Object.keys(cnt).filter(k=>k!=='まる').concat(['さんかく']));return P('□こ',cnt[t]||0,{q:`${t==='さんかく'?'さんかくけい':'しかくけい'}は いくつ？`,fig})},()=>{const k=pick(['ちょうほうけい','せいほうけい','ちょっかくさんかくけい','さんかくけい']);return P('□こ',{ちょうほうけい:4,せいほうけい:4,ちょっかくさんかくけい:1,さんかくけい:0}[k],{q:`この ${k}に ちょっかくは いくつ？`,fig:raF(k)})},()=>pick([P('□ほん',3,{q:'さんかくけいの へんは なんぼん？',fig:raF('さんかくけい')}),P('□こ',4,{q:'しかくけいの ちょうてんは いくつ？',fig:raF('せいほうけい')}),P('□ほん',4,{q:'ちょうほうけいの へんは なんぼん？',fig:raF('ちょうほうけい')})]))},
  {id:'m1',gr:2,u:'かけざん（1）',g:'かけざん',t:'2・5・3・4のだん',ex:'4 × 7',sec:4,f:()=>mul(pick([2,5,3,4]),R(1,9))},
  {id:'m2',gr:2,u:'かけざん（2）',g:'かけざん',t:'6・7・8・9・1のだん',ex:'8 × 6',sec:4,f:()=>mul(pick([6,7,8,9,1]),R(1,9))},
  {id:'m3',gr:2,u:'かけざん（2）',g:'かけざん',t:'九九 ぜんぶ',ex:'7 × 9',sec:4,f:()=>mul(R(1,9),R(1,9))},
@@ -547,13 +615,13 @@ const LV=[
  {id:'n3',gr:3,u:'おおきい かず',g:'かず',t:'まんの くらい',ex:'10000を 3こ…',sec:9,f:()=>{const a=R(1,9),b=R(0,9),x=R(11,999);return one(()=>P(`10000を ${a}こ、1000を ${b}こ あわせた かずは □`,a*10000+b*1000),()=>P(`${x} × 10 = □`,x*10),()=>P(`${x*10} ÷ 10 = □`,x),()=>P(`${x} × 100 = □`,x*100))}},
  {id:'m4',gr:3,u:'かけざんの ひっさん（1）',g:'かけざん',t:'2けた × 1けた',ex:'23 × 4',sec:10,f:()=>mul(R(11,99),R(2,9))},
  {id:'m7',gr:3,u:'かけざんの ひっさん（1）',g:'かけざん',t:'3けた × 1けた',ex:'213 × 4',sec:14,f:()=>mul(R(101,999),R(2,9))},
- {id:'f4',gr:3,u:'えんと きゅう',g:'ずけい',t:'はんけいと ちょっけい',ex:'ちょっけいは □cm',sec:10,f:()=>{const r=R(2,9);return one(()=>P('□cm',r*2,{q:'この えんの ちょっけいは なんcm？',fig:circF(r,false)}),()=>P('□cm',r,{q:'この えんの はんけいは なんcm？',fig:circF(r*2,true)}),()=>{const n=R(2,5);return P('□cm',r*2*n,{q:`ちょっけい ${r*2}cmの ボールが ${n}こ ぴったり ならぶ はこの ながさは？`})})}},
+ {id:'f4',gr:3,u:'えんと きゅう',g:'ずけい',t:'はんけいと ちょっけい',ex:'ちょっけいは □cm',sec:10,f:()=>{const r=R(2,9);return one(()=>P('□cm',r*2,{q:'この えんの ちょっけいは なんcm？',fig:circF(r,false)}),()=>P('□cm',r,{q:'この えんの はんけいは なんcm？',fig:circF(r*2,true)}),()=>{const n=R(2,5);return P('□cm',r*2*n,{q:`ちょっけい ${r*2}cmの ボールが ${n}こ ぴったり ならぶ はこの ながさは？`,fig:ballsF(n,r*2)})})}},
  {id:'dc1',gr:3,u:'しょうすう',g:'ぶんすう',t:'しょうすう',ex:'0.4 + 0.5',sec:9,f:()=>{const a=R(1,19),b=R(1,9),o={dec:true};return one(()=>P(`0.1を ${a}こ あつめた かずは □`,a/10,o),()=>P(`${d10(a)} + ${d10(b)} = □`,(a+b)/10,o),()=>{const c=R(b+1,29);return P(`${d10(c)} − ${d10(b)} = □`,(c-b)/10,o)},()=>{const c=R(1,9);return P(`${c}cm ${b}mm = □cm`,(c*10+b)/10,o)})}},
  {id:'w1',gr:3,u:'おもさ',g:'たんい',t:'kgと g',ex:'1kg 200g = □g',sec:9,f:()=>{const k=R(1,5),g=R(1,9)*100+R(0,1)*R(1,99);return one(()=>P(`${k}kg ${g}g = □g`,k*1000+g),()=>P(`${k*1000+g}g = □kg □g`,[k,g]),()=>pick([P('1kg = □g',1000),P('1t = □kg',1000)]),()=>{const e=R(1,9)*100;return P(`${k}kg ${g}g + ${e}g = □kg □g`,[k+Math.floor((g+e)/1000),(g+e)%1000])})}},
  {id:'fr2',gr:3,u:'ぶんすう',g:'ぶんすう',t:'ぶんすうの たしざん・ひきざん',ex:'[2/7] + [3/7]',sec:10,f:()=>{const d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);return one(()=>P(`[1/${d}]を ${a+b}こ あつめた かずは [□/${d}]`,a+b),()=>P(`[${a}/${d}] + [${b}/${d}] = [□/${d}]`,a+b),()=>P(`1 − [${a}/${d}] = [□/${d}]`,d-a),()=>P(`[${a+b}/${d}] − [${b}/${d}] = [□/${d}]`,a))}},
  {id:'x1',gr:3,u:'□を つかった しき',g:'かず',t:'□に あてはまる かず',ex:'□ + 25 = 63',sec:10,f:()=>{const a=R(11,60),b=R(5,40);return one(()=>P(`□ + ${b} = ${a+b}`,a),()=>P(`□ − ${b} = ${a}`,a+b),()=>{const x=R(2,9),y=R(2,9);return P(`${x} × □ = ${x*y}`,y)},()=>{const x=R(2,9),y=R(2,9);return P(`□ ÷ ${x} = ${y}`,x*y)})}},
  {id:'m5',gr:3,u:'かけざんの ひっさん（2）',g:'かけざん',t:'2けた × 2けた',ex:'34 × 26',sec:25,f:()=>mul(R(11,99),R(11,99))},
- {id:'f5',gr:3,u:'さんかくけい',g:'ずけい',t:'にとうへん・せいさんかくけい',ex:'まわりは □cm',sec:10,f:()=>{const a=R(3,12),b=R(2,9);return one(()=>P('□cm',3*a,{q:`せいさんかくけいの 1つの へんが ${a}cm。まわりの ながさは？`}),()=>P('□cm',2*a+b,{q:`にとうへんさんかくけい。おなじ ながさの へんが ${a}cm、のこりの へんが ${b}cm。まわりの ながさは？`}),()=>P('□cm',a,{q:`まわりが ${3*a}cmの せいさんかくけい。1つの へんは？`}))}},
+ {id:'f5',gr:3,u:'さんかくけい',g:'ずけい',t:'にとうへん・せいさんかくけい',ex:'まわりは □cm',sec:10,f:()=>{const a=R(3,12),b=R(2,9);return one(()=>P('□cm',3*a,{q:`せいさんかくけいの 1つの へんが ${a}cm。まわりの ながさは？`,fig:triSideF('eq',a)}),()=>P('□cm',2*a+b,{q:`にとうへんさんかくけい。おなじ ながさの へんが ${a}cm、のこりの へんが ${b}cm。まわりの ながさは？`,fig:triSideF('iso',a,b)}),()=>P('□cm',a,{q:`まわりが ${3*a}cmの せいさんかくけい。1つの へんは？`,fig:triSideF('eqp',3*a)}))}},
  {id:'g2',gr:3,u:'ぼうグラフ',g:'グラフ',t:'ぼうグラフを よむ',ex:'1めもりは □にん',sec:14,f:()=>{const step=pick([1,2,5]),c=pickN(SP,4),v=c.map(()=>R(1,9)*step);const fig=barF(c,v,step);return one(()=>P('□にん',step,{q:'すきな スポーツ しらべ。1めもりは なんにん？',fig}),()=>{const j=R(0,3);return P('□にん',v[j],{q:`${c[j]}が すきな 人は なんにん？`,fig})},()=>{const [i,j]=pickN([0,1,2,3],2);return P('□にん',Math.abs(v[i]-v[j]),{q:`${c[i]}と ${c[j]}の ちがいは なんにん？`,fig})})}},
  {id:'wp3',gr:3,u:'ぶんしょうもんだい',g:'わりざん',t:'たし・ひき・かけ・わりの しき',ex:'しき □ ◯ □ ＝ □',sec:40,f:()=>wp(3)},
  // ===== 4年 =====
@@ -561,26 +629,26 @@ const LV=[
  {id:'n5',gr:4,u:'大きい数',g:'かけざん',t:'大きい数の かけ算',ex:'300 × 4000',sec:9,f:()=>{const a=R(2,9),b=R(2,9),za=R(1,3),zb=R(1,3);return P(`${a*10**za} × ${b*10**zb} = □`,a*b*10**(za+zb))}},
  {id:'g3',gr:4,u:'折れ線グラフ',g:'グラフ',t:'折れ線グラフを 読む',ex:'5月の 気温は □度',sec:14,f:()=>{const L=['1月','2月','3月','4月','5月','6月'],v=[];let x=R(3,8);for(let i=0;i<6;i++){v.push(x);x=Math.min(30,x+R(1,6))}const fig=lineG(L,v,'度');return one(()=>{const j=R(0,5);return P('□度',v[j],{q:`ある町の 月ごとの 気温。${L[j]}の 気温は 何度？`,fig})},()=>{const j=R(0,4);return P('□度',v[j+1]-v[j],{q:`${L[j]}から ${L[j+1]}で 気温は 何度 上がった？`,fig})},()=>P('□度',v[5]-v[0],{q:'1月と 6月の 気温の ちがいは 何度？',fig}))}},
  {id:'d3',gr:4,u:'わり算の 筆算（1）',g:'わりざん',t:'2けた・3けた ÷ 1けた',ex:'84 ÷ 3',sec:14,f:()=>{const b=R(2,9);return one(()=>{const q=R(11,49);return div(b*q,b)},()=>{const q=R(101,199);return div(b*q,b)},()=>{const q=R(11,99),r=R(1,b-1);return P(`${b*q+r} ÷ ${b} = □ あまり □`,[q,r])})}},
- {id:'ag1',gr:4,u:'角の 大きさ',g:'ずけい',t:'角度の 計算',ex:'180° − 65°',sec:10,f:()=>{const a=R(10,170);return one(()=>P('一直線の 角は □度',180),()=>P('1回転の 角は □度',360),()=>P(`一直線から ${a}度を ひいた 角は □度`,180-a),()=>{const b=R(181,350);return P(`${b}度は 180度より □度 大きい`,b-180)},()=>pick([P('三角じょうぎの 30度と 45度の 角を あわせると □度',75),P('三角じょうぎの 60度と 45度の 角を あわせると □度',105),P('三角じょうぎの 90度と 30度の 角を あわせると □度',120),P('三角じょうぎの 45度から 30度を ひくと □度',15)]))}},
+ {id:'ag1',gr:4,u:'角の 大きさ',g:'ずけい',t:'角度の 計算',ex:'180° − 65°',sec:10,f:()=>{const a=R(10,170);return one(()=>P('□度',180,{q:'一直線の 角は 何度？',fig:angF('straight')}),()=>P('□度',360,{q:'1回転の 角は 何度？',fig:angF('full')}),()=>P('□度',180-a,{q:'？の 角は 何度？',fig:angF('line',a)}),()=>{const b=R(190,340);return P('□度',b-180,{q:`${b}度の 角。？の ところは 何度？`,fig:angF('over',b)})},()=>{const [x,y,op]=pick([[30,45,'+'],[60,45,'+'],[90,30,'+'],[45,30,'-'],[60,45,'-'],[90,60,'-']]);return op==='+'?P('□度',x+y,{q:`三角じょうぎの ${x}度と ${y}度の 角を あわせると？`,fig:angF('sum',x,y)}):P('□度',x-y,{q:`三角じょうぎの ${x}度から ${y}度を ひくと？`,fig:angF('diff',x,y)})})}},
  {id:'dc2',gr:4,u:'小数の しくみ',g:'ぶんすう',t:'小数の しくみと たし算・ひき算',ex:'2.35 + 1.4',sec:12,f:()=>{const a=R(101,999),b=R(11,99);return one(()=>P(`${ds(a/100)} は 0.01を □こ 集めた数`,a),()=>P(`0.01を ${a}こ 集めた数は □`,a/100,DEC),()=>P(`${ds(a/100)} + ${ds(b/10)} = □`,rd(a/100+b/10),DEC),()=>{const c=R(a+1,a+500);return P(`${ds(c/100)} − ${ds(a/100)} = □`,rd((c-a)/100),DEC)},()=>P(`${ds(a/100)} を 10倍した数は □`,a/10,DEC))}},
  {id:'d4',gr:4,u:'わり算の 筆算（2）',g:'わりざん',t:'÷ 2けた',ex:'192 ÷ 24',sec:16,f:()=>{const b=R(12,49);return one(()=>{const q=R(2,9);return div(b*q,b)},()=>{const q=R(11,39);return div(b*q,b)},()=>{const q=R(2,9),r=R(1,b-1);return P(`${b*q+r} ÷ ${b} = □ あまり □`,[q,r])})}},
  {id:'r1',gr:4,u:'がい数',g:'かず',t:'四捨五入',ex:'3462 → 百の位まで',sec:10,f:()=>{const x=R(1000,99999);return one(()=>P(`${x}を 四捨五入して 百の位までの がい数に すると □`,Math.round(x/100)*100),()=>P(`${x}を 四捨五入して 千の位までの がい数に すると □`,Math.round(x/1000)*1000),()=>{const k=String(x).length-2,y=Math.round(x/10**k)*10**k;return P(`${x}を 四捨五入して 上から2けたの がい数に すると □`,y)})}},
  {id:'o1',gr:4,u:'計算の きまり',g:'しき',t:'計算の じゅんじょ',ex:'8 × (25 − 5)',sec:12,f:()=>{const a=R(2,9),b=R(10,40),c=R(1,9);return one(()=>P(`${a} × (${b} − ${c}) = □`,a*(b-c)),()=>P(`${b} + ${a} × ${c} = □`,b+a*c),()=>P(`${b*a} ÷ ${a} − ${c} = □`,b-c),()=>P(`(${b} + ${c}) × ${a} = □`,(b+c)*a),()=>{const x=R(11,49);return P(`${x} × 25 × 4 = □`,x*100)},()=>{const x=R(2,9);return P(`${x} × 99 = ${x} × 100 − □`,x)})}},
- {id:'ar1',gr:4,u:'面積',g:'たんい',t:'長方形・正方形の 面積',ex:'□cm²',sec:12,f:()=>{const a=R(3,20),b=R(2,15);return one(()=>P('□cm²',a*b,{q:'この 長方形の 面積は 何cm²？',fig:areaF('rect',a,b)}),()=>P('□cm²',a*a,{q:`1辺が ${a}cmの 正方形の 面積は 何cm²？`}),()=>P('□cm',b,{q:`面積が ${a*b}cm²、たてが ${a}cmの 長方形。横の 長さは 何cm？`}))}},
+ {id:'ar1',gr:4,u:'面積',g:'たんい',t:'長方形・正方形の 面積',ex:'□cm²',sec:12,f:()=>{const a=R(3,20),b=R(2,15);return one(()=>P('□cm²',a*b,{q:'この 長方形の 面積は 何cm²？',fig:areaF('rect',a,b)}),()=>P('□cm²',a*a,{q:`1辺が ${a}cmの 正方形の 面積は 何cm²？`,fig:sqF(a)}),()=>P('□cm',b,{q:`面積が ${a*b}cm²、たてが ${a}cmの 長方形。横の 長さは 何cm？`,fig:rectAreaF(a,a*b)}))}},
  {id:'ar2',gr:4,u:'面積',g:'たんい',t:'面積の 単位',ex:'1m² = □cm²',sec:9,f:()=>{const a=R(2,9);return one(()=>P('1m² = □cm²',10000),()=>P(`${a}m² = □cm²`,a*10000),()=>P('1a = □m²',100),()=>P('1ha = □m²',10000),()=>P('1km² = □m²',1000000),()=>P(`${a}ha = □a`,a*100))}},
  {id:'dm1',gr:4,u:'小数の かけ算・わり算',g:'かけざん',t:'小数 × 整数・小数 ÷ 整数',ex:'2.4 × 3',sec:12,f:()=>{const a=R(11,99),b=R(2,9);return one(()=>P(`${ds(a/10)} × ${b} = □`,rd(a*b/10),DEC),()=>P(`${ds(a/100)} × ${b} = □`,rd(a*b/100),DEC),()=>P(`${ds(a*b/10)} ÷ ${b} = □`,rd(a/10),DEC),()=>{const c=R(12,30);return P(`${ds(a*c/10)} ÷ ${c} = □`,rd(a/10),DEC)})}},
  {id:'fr3',gr:4,u:'分数',g:'ぶんすう',t:'仮分数と 帯分数',ex:'[7/3] = □[□/□]',sec:12,f:()=>{const d=R(2,9),w=R(1,4),n=R(1,d-1);return one(()=>P(`${fr(w*d+n,d)} = □${fr('□','□')}`,[w,n,d]),()=>P(`${w}${fr(n,d)} = ${fr('□',d)}`,w*d+n),()=>{const a=R(1,d-1),b=R(1,d-1);return P(`${fr(a,d)} + ${fr(b,d)} = ${fr('□',d)}`,a+b)},()=>{const a=R(2,d*2),b=R(1,a-1);return P(`${fr(a,d)} − ${fr(b,d)} = ${fr('□',d)}`,a-b)})}},
  {id:'fr4',gr:4,u:'分数',g:'ぶんすう',t:'帯分数の たし算・ひき算',ex:'1[2/5] + 2[1/5]',sec:14,f:()=>{const d=R(3,9),a=R(1,4),b=R(1,4),x=R(1,d-2),y=R(1,d-1-x);return one(()=>P(`${a}${fr(x,d)} + ${b}${fr(y,d)} = □${fr('□',d)}`,[a+b,x+y]),()=>P(`${a+b}${fr(x+y,d)} − ${b}${fr(y,d)} = □${fr('□',d)}`,[a,x]))}},
  {id:'ch1',gr:4,u:'変わり方',g:'しき',t:'□と ○の 関係',ex:'○ = □ + 3',sec:12,f:()=>{const k=R(2,9),x=R(3,12);return one(()=>P(`○ = △ + ${k} の とき、△が ${x}なら ○は □`,x+k),()=>P(`まわりの 長さが ${2*(x+k)}cmの 長方形。たてが ${x}cmなら 横は □cm`,k),()=>P(`1こ ${k}円の ガムを ${x}こ 買うと 代金は □円`,k*x))}},
- {id:'b1',gr:4,u:'直方体と 立方体',g:'ずけい',t:'面・辺・頂点',ex:'辺は □本',sec:10,f:()=>{const fig=boxF();return pick([P('□こ',6,{q:'直方体の 面は いくつ？',fig}),P('□本',12,{q:'直方体の 辺は 何本？',fig}),P('□こ',8,{q:'直方体の 頂点は いくつ？',fig}),P('□こ',1,{q:'直方体で、1つの 面に 平行な 面は いくつ？',fig}),P('□こ',4,{q:'直方体で、1つの 面に 垂直な 面は いくつ？',fig}),P('□こ',6,{q:'立方体の 面は いくつ？'})])}},
+ {id:'b1',gr:4,u:'直方体と 立方体',g:'ずけい',t:'面・辺・頂点',ex:'辺は □本',sec:10,f:()=>{const fig=boxF();return pick([P('□こ',6,{q:'直方体の 面は いくつ？',fig}),P('□本',12,{q:'直方体の 辺は 何本？',fig}),P('□こ',8,{q:'直方体の 頂点は いくつ？',fig}),P('□こ',1,{q:'直方体で、1つの 面に 平行な 面は いくつ？',fig}),P('□こ',4,{q:'直方体で、1つの 面に 垂直な 面は いくつ？',fig}),P('□こ',6,{q:'立方体の 面は いくつ？',fig:cubeF(0,false)})])}},
  {id:'wp4',gr:4,u:'文章問題',g:'わりざん',t:'4年の 文章問題',ex:'しき □ ◯ □ ＝ □',sec:45,f:()=>wp(4)},
  // ===== 5年 =====
  {id:'n6',gr:5,u:'整数と 小数',g:'かず',t:'10倍・100倍・1/10',ex:'3.25 × 100',sec:9,f:()=>{const a=R(101,999),k=pick([10,100,1000]);return one(()=>P(`${ds(a/100)} × ${k} = □`,rd(a/100*k),DEC),()=>P(`${a} ÷ ${k} = □`,rd(a/k),DEC),()=>P(`${ds(a/10)} の [1/100] は □`,rd(a/1000),DEC))}},
- {id:'vo1',gr:5,u:'体積',g:'たんい',t:'直方体・立方体の 体積',ex:'□cm³',sec:12,f:()=>{const a=R(2,12),b=R(2,9),c=R(2,9);return one(()=>P('□cm³',a*b*c,{q:'この 直方体の 体積は 何cm³？',fig:boxD(a,b,c)}),()=>P('□cm³',a**3,{q:`1辺が ${a}cmの 立方体の 体積は 何cm³？`}),()=>pick([P('1L = □cm³',1000),P('1m³ = □cm³',1000000),P('1mL = □cm³',1),P('1m³ = □L',1000)]))}},
+ {id:'vo1',gr:5,u:'体積',g:'たんい',t:'直方体・立方体の 体積',ex:'□cm³',sec:12,f:()=>{const a=R(2,12),b=R(2,9),c=R(2,9);return one(()=>P('□cm³',a*b*c,{q:'この 直方体の 体積は 何cm³？',fig:boxD(a,b,c)}),()=>P('□cm³',a**3,{q:`1辺が ${a}cmの 立方体の 体積は 何cm³？`,fig:cubeF(a)}),()=>pick([P('1L = □cm³',1000),P('1m³ = □cm³',1000000),P('1mL = □cm³',1),P('1m³ = □L',1000)]))}},
  {id:'pr1',gr:5,u:'比例',g:'しき',t:'比例の 表',ex:'□が 2倍 → ○も 2倍',sec:12,f:()=>{const k=R(2,9),x=R(2,12);return one(()=>P(`○は △に 比例して います。△が 1の とき ○は ${k}。△が ${x}の とき ○は □`,k*x),()=>P(`1mの 重さが ${k}gの はり金。${x}mの 重さは □g`,k*x),()=>{const m=R(2,5);return P(`○が △に 比例する とき、△が ${m}倍に なると ○は □倍`,m)})}},
  {id:'dm2',gr:5,u:'小数の かけ算',g:'かけざん',t:'小数 × 小数',ex:'2.4 × 1.5',sec:14,f:()=>{const a=R(11,99),b=R(11,49);return one(()=>P(`${ds(a/10)} × ${ds(b/10)} = □`,rd(a*b/100),DEC),()=>P(`${a} × ${ds(b/10)} = □`,rd(a*b/10),DEC),()=>P(`${ds(a/100)} × ${ds(b/10)} = □`,rd(a*b/1000),DEC))}},
  {id:'dd1',gr:5,u:'小数の わり算',g:'わりざん',t:'小数 ÷ 小数',ex:'3.6 ÷ 1.2',sec:14,f:()=>{const b=R(11,49),q=R(2,9);return one(()=>P(`${ds(b*q/10)} ÷ ${ds(b/10)} = □`,q),()=>{const q2=R(11,49);return P(`${ds(b*q2/100)} ÷ ${ds(b/10)} = □`,rd(q2/10),DEC)},()=>P(`${b*q} ÷ ${ds(b/10)} = □`,q*10))}},
- {id:'ag2',gr:5,u:'図形の 角',g:'ずけい',t:'三角形・四角形の 角',ex:'三角形の 角の 和',sec:10,f:()=>{const a=R(30,80),b=R(30,80);return one(()=>P(`三角形の 2つの 角が ${a}度と ${b}度。のこりの 角は □度`,180-a-b),()=>{for(;;){const x=R(60,120),y=R(60,120),z=R(60,140),w=360-x-y-z;if(w>=40&&w<=170)return P(`四角形の 3つの 角が ${x}度、${y}度、${z}度。のこりの 角は □度`,w)}},()=>{const n=R(5,8);return P(`${n}角形の 角の 大きさの 和は □度`,180*(n-2))},()=>{const t=2*R(10,50);return P(`二等辺三角形の 頂角が ${t}度。1つの 底角は □度`,(180-t)/2)})}},
+ {id:'ag2',gr:5,u:'図形の 角',g:'ずけい',t:'三角形・四角形の 角',ex:'三角形の 角の 和',sec:10,f:()=>{const a=R(30,80),b=R(30,80);return one(()=>P('□度',180-a-b,{q:`三角形の 2つの 角が ${a}度と ${b}度。？の 角は 何度？`,fig:triAngF(a,b)}),()=>{for(;;){const x=R(60,120),y=R(60,120),z=R(60,140),w=360-x-y-z;if(w>=40&&w<=170)return P('□度',w,{q:'四角形の 角。？の 角は 何度？',fig:quadF(x,y,z)})}},()=>{const n=R(5,8);return P('□度',180*(n-2),{q:`${n}角形の 角の 大きさの 和は 何度？`,fig:polyF(n,false)})},()=>{const t=2*R(15,50);return P('□度',(180-t)/2,{q:`二等辺三角形の 頂角が ${t}度。？の 底角は 何度？`,fig:isoF(t)})})}},
  {id:'lc1',gr:5,u:'倍数と 約数',g:'かず',t:'公倍数・公約数',ex:'最小公倍数は □',sec:12,f:()=>{const a=R(2,12),b=R(2,12);return one(()=>P(`${a}と ${b}の 最小公倍数は □`,lcm(a,b)),()=>{const g=R(2,9),x=R(2,7),y=R(2,7);return P(`${g*x}と ${g*y}の 最大公約数は □`,gcd(g*x,g*y))},()=>{const n=pick([12,18,20,24,30,36]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return P(`${n}の 約数は 全部で □こ`,c)},()=>{const n=R(2,9),m=R(30,99);return P(`1から ${m}までに ${n}の 倍数は □こ`,Math.floor(m/n))})}},
  {id:'fr5',gr:5,u:'分数と 小数',g:'ぶんすう',t:'約分・通分・小数',ex:'[6/8] = [□/□]',sec:12,f:()=>{const d=pick([3,4,5,7,8,9]),n=R(1,d-1),g0=gcd(n,d),k=R(2,5);return one(()=>P(`${fr(n*k,d*k)} を 約分すると ${fr('□','□')}`,[n/g0,d/g0]),()=>{const e=pick([2,4,5,8,10]),m=R(1,e-1);return P(`${fr(m,e)} を 小数で あらわすと □`,rd(m/e),DEC)},()=>{const m=R(1,99);return P(`${ds(m/100)} を 分数で あらわすと ${fr('□',100)}`,m)},()=>{const a=pick([2,3,4]),b=pick([3,5,6]);return P(`${fr(1,a)} と ${fr(1,b)} を 通分すると、分母は □`,lcm(a,b))})}},
  {id:'fr6',gr:5,u:'分数の たし算と ひき算',g:'ぶんすう',t:'分母の ちがう 分数',ex:'[1/2] + [1/3]',sec:16,f:()=>{for(;;){const a=R(2,6),b=R(2,8);if(a===b)continue;const x=R(1,a-1),y=R(1,b-1),op=R(0,1);if(gcd(x,a)>1||gcd(y,b)>1)continue;let N=op?x*b+y*a:x*b-y*a,D=a*b;if(N<=0||N>=D)continue;const g0=gcd(N,D);return P(`${fr(x,a)} ${op?'+':'−'} ${fr(y,b)} = ${fr('□','□')}`,[N/g0,D/g0],{q:'計算して、答えは 約分しよう'})}}},
@@ -588,18 +656,18 @@ const LV=[
  {id:'sp1',gr:5,u:'単位量あたりの 大きさ・速さ',g:'わりあい',t:'こみぐあい・速さ',ex:'時速 □km',sec:16,f:()=>{const v=R(3,12)*5,t=R(2,6);return one(()=>P(`${v*t}kmを ${t}時間で 走る 車の 速さは 時速 □km`,v),()=>P(`時速 ${v}kmで ${t}時間 走ると □km`,v*t),()=>P(`${v*t}kmを 時速 ${v}kmで 走ると □時間`,t),()=>{const a=R(2,9)*10,p=R(2,9)*50;return P(`面積 ${a}km²、人口 ${a*p}人の 町の 人口密度は 1km²あたり □人`,p)},()=>{const m=R(2,9),p=R(10,40)*10;return P(`${m}mで ${m*p}円の リボン。1mあたり □円`,p)},()=>P(`分速 ${v*10}mは 時速 □km`,rd(v*10*60/1000),DEC))}},
  {id:'ar3',gr:5,u:'図形の 面積',g:'たんい',t:'三角形・平行四辺形・台形・ひし形',ex:'□cm²',sec:14,f:()=>{const a=R(3,16),b=R(2,12)*2,c=R(2,12);return one(()=>P('□cm²',a*b/2,{q:'この 三角形の 面積は 何cm²？',fig:areaF('tri',a,b)}),()=>P('□cm²',a*c,{q:'この 平行四辺形の 面積は 何cm²？',fig:areaF('para',a,c)}),()=>{const t=R(2,9),u=t+R(1,8),h=R(1,6)*2;return P('□cm²',(t+u)*h/2,{q:'この 台形の 面積は 何cm²？',fig:areaF('trap',t,u,h)})},()=>{const p=R(2,9)*2,q=R(2,9);return P('□cm²',p*q/2,{q:'この ひし形の 面積は 何cm²？（対角線の 長さを 見よう）',fig:areaF('rho',p,q)})})}},
  {id:'pc1',gr:5,u:'割合',g:'わりあい',t:'百分率',ex:'□%',sec:16,f:()=>{const b=pick([20,40,80,200,400,500]),p=pick([10,20,25,30,40,50,60,75]);return one(()=>P(`${b}人の ${p}%は □人`,b*p/100),()=>P(`${b*p/100}は ${b}の □%`,p),()=>P(`□の ${p}%が ${b*p/100}`,b),()=>P(`0.${String(p).padStart(2,'0').replace(/0$/,'')} を 百分率で あらわすと □%`,p),()=>P(`${b}円の ${p}%引きの ねだんは □円`,b-b*p/100))}},
- {id:'ci1',gr:5,u:'円と 正多角形',g:'ずけい',t:'円周の 長さ',ex:'直径 × 3.14',sec:14,f:()=>{const d=R(2,20);return one(()=>P(`直径 ${d}cmの 円の 円周は □cm（円周率 3.14）`,rd(d*3.14),DEC),()=>P(`半径 ${d}cmの 円の 円周は □cm（円周率 3.14）`,rd(d*2*3.14),DEC),()=>P(`円周が ${ds(d*3.14)}cmの 円の 直径は □cm（円周率 3.14）`,d),()=>{const n=pick([5,6,8]);return P(`正${n}角形の 1つの 角の 中心の 角は □度`,360/n)})}},
- {id:'pm1',gr:5,u:'角柱と 円柱',g:'ずけい',t:'角柱の 面・辺・頂点',ex:'三角柱の 面は □こ',sec:10,f:()=>{const n=R(3,8),nm=['','','','三','四','五','六','七','八'][n];return one(()=>P('□こ',n+2,{q:`${nm}角柱の 面は いくつ？`}),()=>P('□本',n*3,{q:`${nm}角柱の 辺は 何本？`}),()=>P('□こ',n*2,{q:`${nm}角柱の 頂点は いくつ？`}),()=>P('□こ',2,{q:'円柱の 底面は いくつ？'}))}},
+ {id:'ci1',gr:5,u:'円と 正多角形',g:'ずけい',t:'円周の 長さ',ex:'直径 × 3.14',sec:14,f:()=>{const d=R(2,20);return one(()=>P('□cm',rd(d*3.14),{q:`直径 ${d}cmの 円の 円周は 何cm？（円周率 3.14）`,fig:circleF('d',d),dec:true}),()=>P('□cm',rd(d*2*3.14),{q:`半径 ${d}cmの 円の 円周は 何cm？（円周率 3.14）`,fig:circleF('r',d),dec:true}),()=>P('□cm',d,{q:`円周が ${ds(d*3.14)}cmの 円。直径は 何cm？（円周率 3.14）`,fig:circleF('c',ds(d*3.14))}),()=>{const n=pick([5,6,8]);return P('□度',360/n,{q:`正${n}角形の 中心の まわりの 角。？の 角は 何度？`,fig:polyF(n,true)})})}},
+ {id:'pm1',gr:5,u:'角柱と 円柱',g:'ずけい',t:'角柱の 面・辺・頂点',ex:'三角柱の 面は □こ',sec:10,f:()=>{const n=R(3,6),nm=['','','','三','四','五','六'][n],fig=prismF(n);return one(()=>P('□こ',n+2,{q:`${nm}角柱の 面は いくつ？`,fig}),()=>P('□本',n*3,{q:`${nm}角柱の 辺は 何本？`,fig}),()=>P('□こ',n*2,{q:`${nm}角柱の 頂点は いくつ？`,fig}),()=>P('□こ',2,{q:'円柱の 底面は いくつ？',fig:cylF()}))}},
  {id:'wp5',gr:5,u:'文章問題',g:'わりあい',t:'5年の 文章問題',ex:'しき □ ◯ □ ＝ □',sec:45,f:()=>wp(5)},
  // ===== 6年 =====
- {id:'sy1',gr:6,u:'対称な 図形',g:'ずけい',t:'線対称・点対称',ex:'対称の 軸は □本',sec:10,f:()=>pick([P('正方形の 対称の 軸は □本',4),P('長方形の 対称の 軸は □本',2),P('正三角形の 対称の 軸は □本',3),P('ひし形の 対称の 軸は □本',2),P('正六角形の 対称の 軸は □本',6),P('二等辺三角形の 対称の 軸は □本',1),P('正五角形の 対称の 軸は □本',5),P('平行四辺形の 対称の 軸は □本（点対称な 図形）',0)])},
+ {id:'sy1',gr:6,u:'対称な 図形',g:'ずけい',t:'線対称・点対称',ex:'対称の 軸は □本',sec:10,f:()=>{const [k,n]=pick([['正方形',4],['長方形',2],['正三角形',3],['ひし形',2],['正六角形',6],['二等辺三角形',1],['正五角形',5],['平行四辺形',0]]);return P('□本',n,{q:`この ${k}に 対称の 軸は 何本 ひける？${k==='平行四辺形'?'（ひけない ときは 0）':''}`,fig:symShapeF(k)})}},
  {id:'x2',gr:6,u:'文字と 式',g:'しき',t:'x を 使った 式',ex:'x × 4 = 28',sec:10,f:()=>{const x=R(2,30),a=R(2,9),b=R(3,40);return one(()=>P(`x × ${a} = ${x*a}　x = □`,x),()=>P(`x + ${b} = ${x+b}　x = □`,x),()=>P(`x − ${b} = ${x}　x = □`,x+b),()=>P(`x ÷ ${a} = ${x}　x = □`,x*a),()=>P(`x が ${x}の とき、${a} × x + ${b} の 値は □`,a*x+b))}},
  {id:'fm1',gr:6,u:'分数の かけ算',g:'ぶんすう',t:'分数 × 分数',ex:'[2/3] × [3/4]',sec:14,f:()=>{for(;;){const a=R(2,9),b=R(2,9),x=R(1,a-1),y=R(1,b),k=R(0,1);const N=k?x*y:x*R(2,6),D=k?a*b:a;const g0=gcd(N,D);if(D/g0===1)continue;const txt=k?`${fr(x,a)} × ${fr(y,b)}`:`${fr(x,a)} × ${N/x}`;return P(`${txt} = ${fr('□','□')}`,[N/g0,D/g0],{q:'計算して、答えは 約分しよう'})}}},
  {id:'fd1',gr:6,u:'分数の わり算',g:'ぶんすう',t:'分数 ÷ 分数',ex:'[3/4] ÷ [2/5]',sec:16,f:()=>{for(;;){const a=R(2,9),b=R(2,9),x=R(1,a-1),y=R(1,b-1),k=R(0,1);let N,D,txt;if(k){N=x*b;D=a*y;txt=`${fr(x,a)} ÷ ${fr(y,b)}`}else{const c=R(2,6);N=x;D=a*c;txt=`${fr(x,a)} ÷ ${c}`}const g0=gcd(N,D);if(D/g0===1)continue;return P(`${txt} = ${fr('□','□')}`,[N/g0,D/g0],{q:'計算して、答えは 約分しよう（仮分数の ままで よい）'})}}},
  {id:'ra1',gr:6,u:'比',g:'わりあい',t:'比と 比の 値',ex:'3 : 5 = □ : 20',sec:12,f:()=>{const a=R(1,9),b=R(1,9),k=R(2,8);if(a===b)return P(`${a} : ${b} = □ : ${b*k}`,a*k);return one(()=>P(`${a} : ${b} = □ : ${b*k}`,a*k),()=>P(`${a*k} : ${b*k} を いちばん かんたんな 比に すると □ : □`,[a/gcd(a,b),b/gcd(a,b)]),()=>{const t=(a+b)*k;return P(`${t}こを ${a} : ${b} に 分けると、多くない ほうは □こ`,Math.min(a,b)*k)})}},
- {id:'sc1',gr:6,u:'拡大図と 縮図',g:'ずけい',t:'縮尺',ex:'1 : 25000',sec:12,f:()=>{const s=pick([1000,2000,5000,10000,25000,50000]),c=R(2,12);return one(()=>P(`縮尺 1 : ${s} の 地図で ${c}cmの 長さは、実際には □m`,c*s/100),()=>{const k=R(2,4),l=R(2,9);return P(`${k}倍の 拡大図で、${l}cmの 辺は □cm`,k*l)})}},
- {id:'ca1',gr:6,u:'円の 面積',g:'ずけい',t:'円の 面積',ex:'半径 × 半径 × 3.14',sec:14,f:()=>{const r=R(1,12);return one(()=>P(`半径 ${r}cmの 円の 面積は □cm²（円周率 3.14）`,rd(r*r*3.14),DEC),()=>P(`直径 ${2*r}cmの 円の 面積は □cm²（円周率 3.14）`,rd(r*r*3.14),DEC),()=>P(`半径 ${2*r}cmの 半円の 面積は □cm²（円周率 3.14）`,rd(2*r*r*3.14),DEC))}},
- {id:'vo2',gr:6,u:'角柱と 円柱の 体積',g:'たんい',t:'底面積 × 高さ',ex:'□cm³',sec:14,f:()=>{const s=R(6,40),h=R(2,12);return one(()=>P(`底面積が ${s}cm²、高さ ${h}cmの 角柱の 体積は □cm³`,s*h),()=>{const a=R(2,9)*2,b=R(2,9);return P(`底面が 底辺 ${a}cm・高さ ${b}cmの 三角形で、高さ ${h}cmの 三角柱の 体積は □cm³`,a*b/2*h)},()=>{const r=R(1,6);return P(`半径 ${r}cm、高さ ${h}cmの 円柱の 体積は □cm³（円周率 3.14）`,rd(r*r*3.14*h),DEC)})}},
+ {id:'sc1',gr:6,u:'拡大図と 縮図',g:'ずけい',t:'縮尺',ex:'1 : 25000',sec:12,f:()=>{const s=pick([1000,2000,5000,10000,25000,50000]),c=R(2,12);return one(()=>P('□m',c*s/100,{q:`縮尺 1 : ${s} の 地図で ${c}cmの 長さは、実際には 何m？`,fig:mapF(c,s)}),()=>{const k=R(2,4),l=R(2,9);return P('□cm',k*l,{q:`${k}倍の 拡大図を かいた。？の 辺は 何cm？`,fig:simF(l,k)})})}},
+ {id:'ca1',gr:6,u:'円の 面積',g:'ずけい',t:'円の 面積',ex:'半径 × 半径 × 3.14',sec:14,f:()=>{const r=R(1,12);return one(()=>P('□cm²',rd(r*r*3.14),{q:'この 円の 面積は 何cm²？（円周率 3.14）',fig:circleF('r',r),dec:true}),()=>P('□cm²',rd(r*r*3.14),{q:'この 円の 面積は 何cm²？（円周率 3.14）',fig:circleF('d',2*r),dec:true}),()=>P('□cm²',rd(2*r*r*3.14),{q:'この 半円の 面積は 何cm²？（円周率 3.14）',fig:semiF(2*r),dec:true}))}},
+ {id:'vo2',gr:6,u:'角柱と 円柱の 体積',g:'たんい',t:'底面積 × 高さ',ex:'□cm³',sec:14,f:()=>{const S0=R(6,40),h=R(2,12);return one(()=>P('□cm³',S0*h,{q:'底面積と 高さが 図のような 四角柱。体積は 何cm³？',fig:baseAreaF(S0,h)}),()=>{const a=R(2,9)*2,b=R(2,9);return P('□cm³',a*b/2*h,{q:'底面が 三角形の 三角柱（底辺と 高さは 図の とおり）。体積は 何cm³？',fig:triPrismF(a,b,h)})},()=>{const r=R(1,6);return P('□cm³',rd(r*r*3.14*h),{q:'この 円柱の 体積は 何cm³？（円周率 3.14）',fig:cylF(r,h),dec:true})})}},
  {id:'pr2',gr:6,u:'比例と 反比例',g:'しき',t:'比例・反比例の 式',ex:'y = 3 × x',sec:12,f:()=>{const k=R(2,9),x=R(2,12);return one(()=>P(`y が x に 比例し、y = ${k} × x。x = ${x} の とき y = □`,k*x),()=>{const K=k*x*R(1,3);return P(`y が x に 反比例し、x × y = ${K}。x = ${x} の とき y = □`,K/x)},()=>P(`面積 ${k*x}cm²の 長方形。たてが ${x}cmなら 横は □cm`,k),()=>P(`y が x に 比例し、x = 2 の とき y = ${2*k}。x = ${x} の とき y = □`,k*x))}},
  {id:'cb1',gr:6,u:'並べ方と 組み合わせ',g:'かず',t:'並べ方・組み合わせ',ex:'□通り',sec:14,f:()=>{const n=R(3,5);return one(()=>P(`${n}人が 1列に 並ぶ 並び方は □通り`,[1,1,2,6,24,120][n]),()=>P(`${n}チームが どの チームとも 1回ずつ 試合を すると、試合数は □`,n*(n-1)/2),()=>P(`1、2、3、4 の カードから 2まい 選んで 2けたの 数を つくると □通り`,12),()=>P(`${n+1}人から 委員を 2人 選ぶ 選び方は □通り`,(n+1)*n/2))}},
  {id:'dt1',gr:6,u:'データの 調べ方',g:'グラフ',t:'平均値・中央値・最頻値',ex:'中央値は □',sec:16,f:()=>{const n=pick([5,7]),v=Array.from({length:n},()=>R(1,20)).sort((a,b)=>a-b);const sh=pickN(v,n);return one(()=>P(`${sh.join('、')} の 中央値は □`,v[(n-1)/2]),()=>{const m=R(3,9),w=[m,m,m+R(1,5),m-R(1,2),m+R(6,9)];return P(`${pickN(w,5).join('、')} の 最頻値は □`,m)},()=>{const s=v.reduce((x,y)=>x+y,0),r=s%n;v[n-1]-=r;if(v[n-1]<0)v[n-1]+=n;const t=v.reduce((x,y)=>x+y,0);return P(`${pickN(v,n).join('、')} の 平均値は □`,t/n)})}},
@@ -936,6 +1004,101 @@ function logoSVG(o={}){const id=o.id||'lg',orbit=o.orbit!==false;let x=20,sh=[],
 ${orbit?`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="#bff3ff" stroke-opacity=".45" stroke-width="2.5"/>`:''}
 <g transform="skewX(-8) translate(14 0)"><g fill="#08164f" opacity=".45" transform="translate(3 5)">${P}${sw}</g><g fill="url(#${id}g)" stroke="#5a3300" stroke-width="${orbit?2.2:3}" stroke-linejoin="round">${P}${sw}</g>${orbit?`<g fill="#fff" opacity=".55" transform="translate(-1.6 -2.2)">${HP}</g>`:''}${gem}</g>
 ${orbit?`<circle cx="${el[0]}" cy="${el[1]}" r="13" fill="#7fe0ff" opacity=".3"/><circle cx="${el[0]}" cy="${el[1]}" r="6.5" fill="#e8fbff"/><path d="M26 16l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/>`:''}</svg>`}
+/* ---------- 単元の 考え方 ---------- */
+const KG={
+'1|いくつと いくつ':['10は「1と9」「2と8」…のように 2つに わけられるよ。','あと いくつで 10に なるかを すぐ いえると、たしざんが らくに なるよ。','れい：7は 3と 4'],
+'1|なんばんめ':['「ひだりから」か「みぎから」かを まず たしかめよう。','ゆびで 1、2、3…と じゅんばんに さして かぞえよう。','れい：ひだりから 3ばんめ'],
+'1|たしざん（1）':['たしざんは「あわせると いくつ」「ふえると いくつ」を しらべる けいさんだよ。','おおきい ほうの かずから、ちいさい ほうを かぞえたすと はやいよ。','れい：4 + 2 → 4、5、6 で 6'],
+'1|ひきざん（1）':['ひきざんは「のこりは いくつ」「ちがいは いくつ」を しらべる けいさんだよ。','いくつと いくつを つかうと、すぐに こたえが わかるよ。','れい：9 − 4 → 9は 4と 5 だから 5'],
+'1|20までの かず':['10より おおきい かずは「10と いくつ」で できて いるよ。','14は 10と 4。かずの せんで みぎに いくほど おおきく なるよ。','れい：10と 6で 16'],
+'1|とけい（1）':['みじかい はりで「なんじ」、ながい はりで「ふん」を よむよ。','ながい はりが 12を さして いたら「ちょうど なんじ」、6を さして いたら「なんじ はん」だよ。','れい：みじかい はりが 3、ながい はりが 12 → 3じ'],
+'1|3つの かずの けいさん':['3つの かずの けいさんは、まえから じゅんに 1つずつ けいさんするよ。','とちゅうの こたえを わすれないように しよう。','れい：4 + 3 + 2 → 7 + 2 → 9'],
+'1|たしざん（2）':['くりあがりは「10の まとまり」を つくるのが こつだよ。','8 + 5 なら、5を 2と 3に わけて、8 + 2 で 10、のこりの 3で 13。','れい：9 + 4 → 10と 3で 13'],
+'1|ひきざん（2）':['くりさがりは 10から ひいて、のこりを たすよ。','13 − 7 なら、10 − 7 で 3、それに 3を たして 6。','れい：12 − 9 → 1 + 2 で 3'],
+'1|かたち':['まる・さんかく・しかくの ちがいを みよう。','かどが 3つなら さんかく、4つなら しかく、かどが ないのが まるだよ。','かぞえた ものに しるしを つけると まちがえないよ。'],
+'1|100までの かず':['10が いくつと 1が いくつで かずが できて いるよ。','10が 3こと 1が 5こで 35。十のくらいと 一のくらいを わけて かんがえよう。','れい：10が 7こで 70'],
+'1|とけい（2）':['ながい はりの 1めもりは 1ぷん、すうじと すうじの あいだは 5ふんだよ。','ながい はりが 3を さして いたら 15ふん。5、10、15…と かぞえよう。','れい：4じ 20ぷん'],
+'1|ぶんしょうもんだい':['「あわせて」「ぜんぶで」「ふえると」は たしざん、「のこりは」「ちがいは」は ひきざんだよ。','しきを かいてから、こたえに たんい（こ・ひき など）を つけよう。','れい：あめ 3こと 4こ、ぜんぶで → 3 + 4 = 7　7こ'],
+'2|ひょうと グラフ':['グラフは、○の かずで おおい・すくないが ひと目で わかるよ。','いちばん たかい ところが いちばん おおい。ちがいは ○の かずの さで わかるよ。','かぞえる ときは、した から じゅんに かぞえよう。'],
+'2|たしざんの ひっさん':['ひっさんは、くらいを たてに そろえて かくよ。','一のくらいから けいさんして、10に なったら 十のくらいに 1を くりあげるよ。','れい：47 + 28 → 7 + 8 = 15、5を かいて 1くりあげ → 75'],
+'2|ひきざんの ひっさん':['くらいを そろえて、一のくらいから ひくよ。','ひけない ときは、十のくらいから 10を かりて くる（くりさがり）よ。','れい：62 − 18 → 12 − 8 = 4、5 − 1 = 4 → 44'],
+'2|ながさの たんい':['1cmは 10mm。ものさしの こまかい めもり 1つが 1mmだよ。','はしを 0に あわせて、cmと mmを わけて よもう。','れい：3cm 4mm = 34mm'],
+'2|1000までの かず':['100が いくつ、10が いくつ、1が いくつで かずが できて いるよ。','百のくらい・十のくらい・一のくらいに わけて かんがえよう。','れい：100が 3こ、10が 4こ、1が 2こで 342'],
+'2|かさの たんい':['かさの たんいは L・dL・mL。1L = 10dL、1L = 1000mL だよ。','おおきい たんいと ちいさい たんいを そろえてから けいさんしよう。','れい：2L 3dL = 23dL'],
+'2|じこくと じかん':['「じこく」は とけいの さす とき、「じかん」は その あいだの ながさだよ。','1じかん = 60ぷん。とけいの はりを うごかす つもりで かんがえよう。','れい：3じ 40ぷんの 30ぷん あとは 4じ 10ぷん'],
+'2|けいさんの くふう':['たす じゅんばんを かえても こたえは おなじだよ。','10に なる くみあわせを さきに たすと、けいさんが らくに なるよ。','れい：28 + 7 + 3 → 28 + 10 = 38'],
+'2|3けたに なる ひっさん':['こたえが 100を こえても、ひっさんの やりかたは おなじだよ。','十のくらいで 10を こえたら、百のくらいに 1を くりあげよう。','れい：76 + 58 = 134'],
+'2|さんかくけいと しかくけい':['3本の まっすぐな せんで かこんだ かたちが さんかくけい、4本なら しかくけい。','かどが きっちり まがって いる かどを ちょっかくと いうよ。','ちょうほうけいは かどが ぜんぶ ちょっかくだよ。'],
+'2|かけざん（1）':['かけざんは「おなじ かずの いくつぶん」を もとめる けいさんだよ。','2のだん・5のだんは、2ずつ・5ずつ ふえて いくよ。','れい：4 × 3 → 4が 3つぶんで 12'],
+'2|かけざん（2）':['6〜9のだんも「いくつぶん」で かんがえよう。','かける かずが 1 ふえると、こたえは かけられる かずだけ ふえるよ。','れい：7 × 6 = 42、7 × 7 = 49'],
+'2|10000までの かず':['1000が いくつ、100が いくつ…で かずが できて いるよ。','千のくらい・百のくらい・十のくらい・一のくらいの 4つに わけよう。','れい：1000が 4こで 4000'],
+'2|ながい ものの ながさ':['1m = 100cm。ながい ものは mで はかるよ。','mと cmを わけて かんがえ、たす ときは たんいを そろえよう。','れい：1m 20cm = 120cm'],
+'2|ぶんすう':['おなじ おおきさに 2つに わけた 1つぶんが [1/2]、4つに わけた 1つぶんが [1/4]だよ。','いくつに わけたかが 下の かずに なるよ。','れい：4つに わけた 1つ → [1/4]'],
+'2|はこの かたち':['はこの かたちには、めん・へん・ちょうてんが あるよ。','めんは 6つ、へんは 12本、ちょうてんは 8つ。','むかいあう めんは おなじ かたちだよ。'],
+'2|ぶんしょうもんだい':['「いくつぶん」「ずつ」が でたら かけざんを かんがえよう。','なにを きかれて いるかに せんを ひいてから しきを かこう。','れい：1ふくろ 4こずつ 3ふくろ → 4 × 3 = 12'],
+'3|かけざんの きまり':['かける かずが 1 ふえると、こたえは かけられる かずだけ ふえるよ。','かける じゅんばんを かえても こたえは おなじ。0に なにを かけても 0だよ。','れい：6 × 7 = 6 × 6 + 6'],
+'3|じこくと じかん':['1ぷん = 60びょう、1じかん = 60ぷん。','ちょうど の じこく（〜じ）で 区切ると、じかんを もとめやすいよ。','れい：2じ50ぷん から 3じ20ぷん → 10ぷん + 20ぷん = 30ぷん'],
+'3|わりざん':['わりざんは「おなじ かずずつ わける」けいさんだよ。','九九を つかって、□ × わる かず = わられる かず に なる □を さがそう。','れい：42 ÷ 6 → 6 × 7 = 42 だから 7'],
+'3|たしざんと ひきざんの ひっさん':['けたが ふえても、くらいを そろえて 一のくらいから けいさんするのは おなじだよ。','くりあがり・くりさがりを 小さく かいて おくと まちがえないよ。','れい：358 + 476 = 834'],
+'3|ながさ':['1km = 1000m。とおい みちのりは kmで あらわすよ。','kmと mを わけて かんがえよう。','れい：1km 200m = 1200m'],
+'3|あまりの ある わりざん':['わりきれない ときは「あまり」が でるよ。','あまりは かならず わる かずより 小さく なるよ。たしかめ：わる かず × 答え + あまり。','れい：23 ÷ 4 = 5 あまり 3'],
+'3|おおきい かず':['10000が いくつで「〜万」と よむよ。','4けたずつ くぎって よむと よみやすいよ。10倍すると 0が 1つ ふえるよ。','れい：36 × 10 = 360'],
+'3|かけざんの ひっさん（1）':['かけられる かずの 一のくらいから じゅんに かけるよ。','くりあがった かずは、つぎの くらいの こたえに たそう。','れい：23 × 4 → 3 × 4 = 12、2 × 4 + 1 = 9 → 92'],
+'3|えんと きゅう':['えんの まん中を 中心、中心から まわりまでを はんけいと いうよ。','ちょっけいは はんけいの 2つぶん（2倍）だよ。','れい：はんけい 4cm → ちょっけい 8cm'],
+'3|しょうすう':['1を 10に わけた 1つぶんが 0.1だよ。','しょうすうてんを そろえて、たしたり ひいたり しよう。','れい：0.4 + 0.5 = 0.9'],
+'3|おもさ':['1kg = 1000g。おもい ものは kgで はかるよ。','kgと gを わけて かんがえ、たんいを そろえて けいさんしよう。','れい：1kg 200g = 1200g'],
+'3|ぶんすう':['ぶん母（下の かず）が おなじ ぶんすうは、ぶん子（上の かず）だけを たしたり ひいたり するよ。','1は、ぶん母と ぶん子が おなじ ぶんすうと おなじだよ。','れい：[2/7] + [3/7] = [5/7]'],
+'3|□を つかった しき':['わからない かずを □に して しきに あらわすよ。','たしざんの □は ひきざんで、かけざんの □は わりざんで もとめられるよ。','れい：□ + 25 = 63 → 63 − 25 = 38'],
+'3|かけざんの ひっさん（2）':['2けたを かける ときは、一のくらい・十のくらいに わけて かけて、さいごに たすよ。','十のくらいを かけた こたえは、1つ 左に ずらして かこう。','れい：34 × 26 → 34 × 6 = 204、34 × 20 = 680 → 884'],
+'3|さんかくけい':['3つの へんが ぜんぶ おなじ ながさなのが せいさんかくけい、2つが おなじなのが にとうへんさんかくけい。','まわりの ながさは、へんの ながさを ぜんぶ たすよ。','れい：1つの へんが 5cmの せいさんかくけい → 5 × 3 = 15cm'],
+'3|ぼうグラフ':['まず 1めもりが いくつかを たしかめよう。','ぼうの たかさを めもりで よむよ。ちがいは ぼうの さで わかるよ。','れい：1めもり 2人で 5めもり → 10人'],
+'3|ぶんしょうもんだい':['「おなじ かずずつ わける」「いくつに わけられる」は わりざんだよ。','しきに あてはめる まえに、ずを かいて みると わかりやすいよ。','れい：12こを 3人で わける → 12 ÷ 3 = 4'],
+'4|大きい数':['日本の 数は 4けたごとに 万・億・兆と 単位が かわるよ。','右から 4けたずつ 区切って 読もう。0が たくさん ある かけ算は、0を とって 計算してから もどすよ。','例：300 × 4000 → 3 × 4 = 12 に 0を 5こ → 1200000'],
+'4|折れ線グラフ':['折れ線グラフは、変わっていく ようすを 表すのに 向いているよ。','線が 急に 上がって いる ところほど、大きく ふえて いるよ。','まず たての じくの 1めもりを 確かめよう。'],
+'4|わり算の 筆算（1）':['わり算の 筆算は「たてる → かける → ひく → おろす」の くり返しだよ。','大きい 位から 1けたずつ 計算しよう。','例：84 ÷ 3 → 8 ÷ 3 = 2 あまり 2、24 ÷ 3 = 8 → 28'],
+'4|角の 大きさ':['角の 大きさは「度（°）」で 表すよ。','一直線は 180°、1回転は 360°。三角じょうぎの 角（30°・45°・60°・90°）を 組み合わせると いろいろな 角が できるよ。','例：一直線から 65°を ひくと 115°'],
+'4|小数の しくみ':['0.1を 10に 分けた 1つ分が 0.01だよ。','小数点を そろえて、たしたり ひいたり しよう。10倍すると 小数点が 右に 1つ うつるよ。','例：2.35 + 1.4 = 3.75'],
+'4|わり算の 筆算（2）':['2けたで わる ときは、商の 見当を つけるのが こつだよ。','わる数を 切りのいい 数（何十）と 見て 商を たて、大きすぎたら 1 小さく しよう。','例：192 ÷ 24 → 20で わると 見て 8 → 24 × 8 = 192'],
+'4|がい数':['がい数は「だいたいの 数」。四捨五入で 求めるよ。','求めたい 位の 1つ下の 数字が 0〜4なら 切りすて、5〜9なら 切り上げ。','例：3462 を 百の位まで → 3500'],
+'4|計算の きまり':['（ ）の 中を 先に、次に × と ÷、最後に + と − を 計算するよ。','25 × 4 = 100 の ように、切りのいい 数を 作ると 計算が 楽に なるよ。','例：8 × (25 − 5) = 8 × 20 = 160'],
+'4|面積':['面積は、1辺 1cmの 正方形（1cm²）が いくつ分かで 表すよ。','長方形の 面積 = たて × 横。正方形の 面積 = 1辺 × 1辺。','例：たて 3cm、横 5cm → 15cm²'],
+'4|小数の かけ算・わり算':['小数 × 整数は、小数点が ないものと して 計算し、最後に 小数点を うつよ。','小数 ÷ 整数は、わられる数の 小数点に そろえて 商の 小数点を うつよ。','例：2.4 × 3 = 7.2'],
+'4|分数':['分子が 分母より 小さいのが 真分数、分子が 分母と 同じか 大きいのが 仮分数だよ。','整数と 真分数を あわせた 1[2/3] を 帯分数と いうよ。','例：[7/3] = 2[1/3]（3が 2つで 6、のこり 1）'],
+'4|変わり方':['2つの 数量の 関係を 表に すると、きまりが 見つけやすいよ。','□が 1 ふえると ○が どう 変わるか を 調べて、式に 表そう。','例：○ = □ + 3'],
+'4|直方体と 立方体':['長方形で かこまれた 形が 直方体、正方形だけで かこまれた 形が 立方体。','面は 6つ、辺は 12本、頂点は 8つ。向かい合う 面は 平行だよ。','となり合う 面は 垂直に 交わって いるよ。'],
+'4|文章問題':['問題文の 中から「わかって いる 数」と「聞かれて いる こと」を 分けよう。','かけ算か わり算か まよったら、小さい 数で 考えて みよう。','式を 書いたら、答えに 単位を つけよう。'],
+'5|整数と 小数':['10倍すると 小数点は 右に 1つ、[1/10]に すると 左に 1つ うつるよ。','100倍なら 2つ、1000倍なら 3つ うつるよ。','例：3.25 × 100 = 325'],
+'5|体積':['体積は、1辺 1cmの 立方体（1cm³）が いくつ分かで 表すよ。','直方体の 体積 = たて × 横 × 高さ。立方体 = 1辺 × 1辺 × 1辺。','1L = 1000cm³'],
+'5|比例':['一方が 2倍、3倍…に なると、もう一方も 2倍、3倍…に なる 関係を 比例と いうよ。','1つ分の 量が わかれば、かけ算で 求められるよ。','例：1mで 8g → 6mで 48g'],
+'5|小数の かけ算':['小数点が ないものと して 計算し、かける数と かけられる数の 小数点の 右の けた数を あわせた 分だけ、答えに 小数点を うつよ。','例：2.4 × 1.5 → 24 × 15 = 360 → 3.60 = 3.6'],
+'5|小数の わり算':['わる数が 整数に なるように、わる数と わられる数の 小数点を 同じ けただけ 右に うつすよ。','例：3.6 ÷ 1.2 → 36 ÷ 12 = 3'],
+'5|図形の 角':['三角形の 3つの 角の 和は 180°、四角形の 4つの 角の 和は 360°。','□角形は、三角形 (□ − 2)こに 分けられるので、角の 和は 180° × (□ − 2)。','例：五角形 → 180° × 3 = 540°'],
+'5|倍数と 約数':['ある数に 整数を かけて できる 数が 倍数、ある数を わりきれる 数が 約数だよ。','2つの 数に 共通な 倍数の いちばん 小さい ものが 最小公倍数、共通な 約数の いちばん 大きい ものが 最大公約数。','例：4と 6の 最小公倍数は 12'],
+'5|分数と 小数':['分母と 分子を 同じ数で わって かんたんに するのが 約分、分母を そろえるのが 通分だよ。','分数を 小数に するには、分子 ÷ 分母。','例：[6/8] = [3/4]、[3/4] = 0.75'],
+'5|分数の たし算と ひき算':['分母が ちがう ときは、通分して 分母を そろえてから 計算するよ。','答えが 約分できる ときは、約分しよう。','例：[1/2] + [1/3] = [3/6] + [2/6] = [5/6]'],
+'5|平均':['平均は、いくつかの 数を ならして 同じ大きさに した もの。','平均 = 合計 ÷ 個数。','例：6、8、10 → 24 ÷ 3 = 8'],
+'5|単位量あたりの 大きさ・速さ':['「1つあたり」「1m²あたり」に そろえると、くらべやすく なるよ。','速さ = 道のり ÷ 時間、道のり = 速さ × 時間、時間 = 道のり ÷ 速さ。','例：120kmを 3時間 → 時速 40km'],
+'5|図形の 面積':['三角形 = 底辺 × 高さ ÷ 2、平行四辺形 = 底辺 × 高さ。','台形 = (上底 + 下底) × 高さ ÷ 2、ひし形 = 対角線 × 対角線 ÷ 2。','高さは、底辺に 垂直な 長さだよ。'],
+'5|割合':['割合 = くらべる量 ÷ もとにする量。百分率では 1 を 100% と するよ。','くらべる量 = もとにする量 × 割合、もとにする量 = くらべる量 ÷ 割合。','例：200人の 30% → 200 × 0.3 = 60人'],
+'5|円と 正多角形':['円周 = 直径 × 円周率（3.14）。','正多角形は、辺の 長さも 角の 大きさも ぜんぶ 等しい 多角形。中心の まわりの 角は 360° ÷ 辺の 数。','例：直径 10cm → 円周 31.4cm'],
+'5|角柱と 円柱':['上下の 合同な 面（底面）が 平行な 立体が 角柱・円柱。','□角柱の 面は □ + 2、辺は □ × 3、頂点は □ × 2。','例：三角柱 → 面 5、辺 9、頂点 6'],
+'5|文章問題':['割合や 単位量あたりの 問題も、まず「何を 何で わる？」を 考えよう。','数直線や 図に かくと、式が 立てやすく なるよ。','答えには 単位を わすれずに。'],
+'6|対称な 図形':['1本の 直線で 折ると ぴったり 重なる 図形が 線対称、その 直線を 対称の 軸と いうよ。','1つの 点の まわりに 180° 回すと 重なる 図形が 点対称。','正方形の 対称の 軸は 4本'],
+'6|文字と 式':['わからない 数を x などの 文字で 表すと、式が 作りやすいよ。','x を 求める ときは、たし算は ひき算で、かけ算は わり算で もどすよ。','例：x × 4 = 28 → x = 28 ÷ 4 = 7'],
+'6|分数の かけ算':['分数 × 分数は、分母どうし、分子どうしを かけるよ。','とちゅうで 約分できる ときは、先に 約分すると 計算が 楽だよ。','例：[2/3] × [3/4] = [6/12] = [1/2]'],
+'6|分数の わり算':['分数で わる ときは、わる数の 分母と 分子を 入れかえて かけるよ。','整数で わる ときは、分母に その 整数を かけるよ。','例：[3/4] ÷ [2/5] = [3/4] × [5/2] = [15/8]'],
+'6|比':['a : b の 両方に 同じ数を かけても わっても、等しい 比に なるよ。','比を いちばん かんたんに するには、両方を 最大公約数で わる。','例：3 : 5 = 12 : 20'],
+'6|拡大図と 縮図':['形を 変えずに 大きく した 図が 拡大図、小さく した 図が 縮図。','2倍の 拡大図なら、辺の 長さも ぜんぶ 2倍。縮尺 1 : 1000 なら 実際の 長さは 1000倍。','例：縮尺 1 : 1000 で 5cm → 5000cm = 50m'],
+'6|円の 面積':['円の 面積 = 半径 × 半径 × 円周率（3.14）。','直径が 書いて あるときは、まず 半分に して 半径に しよう。','例：半径 3cm → 3 × 3 × 3.14 = 28.26cm²'],
+'6|角柱と 円柱の 体積':['角柱・円柱の 体積 = 底面積 × 高さ。','まず 底面の 面積を 求めて、それに 高さを かけよう。','例：底面積 12cm²、高さ 5cm → 60cm³'],
+'6|比例と 反比例':['比例は y = きまった数 × x。x が 2倍に なると y も 2倍。','反比例は x × y = きまった数。x が 2倍に なると y は [1/2]倍。','例：x × y = 24 で x = 6 → y = 4'],
+'6|並べ方と 組み合わせ':['もれや 重なりが ないように、図や 表に かいて 数えよう。','並べ方は 順番を 区別し、組み合わせは 順番を 区別しないよ。','例：A・B・C の 並べ方 → 6通り、2人の 選び方 → 3通り'],
+'6|データの 調べ方':['平均値 = 合計 ÷ 個数。','中央値は 小さい順に 並べた ときの まん中の 値、最頻値は いちばん 多く 出てくる 値だよ。','中央値を 求める ときは、まず 小さい順に 並べよう。'],
+'6|文章問題':['6年間で 学んだ 考え方（割合・比・速さ など）を 使う 問題だよ。','問題文を 2回 読んで、図や 線分図に して から 式を 立てよう。','答えの 見当を つけてから 計算すると、まちがいに 気づきやすいよ。']};
+const kgKey=L=>L.gr+'|'+L.u;
+function kangae(key,go){const t=KG[key];if(!t){if(go!=null)startSet(go);return}const [gr,u]=key.split('|');
+ show('kangae',`<div class="kg"><p class="kgk">${gr}ねんせい・かんがえかた</p><h2>${esc(u)}</h2><ul>${t.map(x=>`<li${/^(れい|例)：/.test(x)?' class="kgex"':''}>${lineHTML(x,()=>'□')}</li>`).join('')}</ul>
+ <div class="acts">${go!=null?`<button class="pri" data-go="${go}">わかった！ はじめる</button>`:''}<button class="sec" data-act="home">ホームへ</button></div></div>`)}
 /* ---------- views ---------- */
 let view='home',D=null,tick=null,homeGr=null;
 const app=$('#app'),homeBtn=$('#homeBtn');
@@ -962,7 +1125,7 @@ function home(){
  </div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
- `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
+ `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
@@ -977,6 +1140,7 @@ const ICON={note:`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height=
 
 /* ---------- drill ---------- */
 function startSet(i){
+ if(typeof i==='number'){const L=LV[i],k=kgKey(L);S.kg=S.kg||{};if(KG[k]&&!S.kg[k]){S.kg[k]=1;save();if(!LV.some(l=>l.gr===L.gr&&l.u===L.u&&((S.lv[l.id]||{}).plays||0)>0)){kangae(k,i);return}}}
  S.sid++;const per=S.set.per;let items=[];const keys=new Set();
  if(i==='note'){items=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0)).map(regen).filter(Boolean).slice(0,per).map(p=>(p.rv=true,p));if(!items.length){home();return}}
  else{const L=LV[i];
@@ -1237,6 +1401,7 @@ app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.go!==undefined){startSet(+b.dataset.go);return}
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
+ if(b.dataset.kg!==undefined){const [g,u]=b.dataset.kg.split('|'),ls=LV.map((l,i)=>l.gr==g&&l.u===u&&unlocked(i)?i:-1).filter(i=>i>=0);kangae(b.dataset.kg,ls.length?(ls.find(i=>!mastered(i))??ls[0]):null);return}
  if(b.dataset.tu!==undefined){startTest(b.dataset.tid,b.dataset.tu);return}
  if(b.dataset.test!==undefined){testView(b.dataset.test);return}
  if(b.dataset.card!==undefined){cardView(+b.dataset.card);return}
