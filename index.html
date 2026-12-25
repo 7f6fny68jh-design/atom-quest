@@ -490,9 +490,9 @@ function lineF(start,step,idx){let s=`<line x1="16" y1="50" x2="384" y2="50" str
  const x=20+idx*36;s+=`<path d="M${x-9} 12H${x+9}L${x} 30Z" fill="#ff5a1f"/>`;return svg(400,92,s)}
 const FR=['りんご','みかん','いちご','バナナ','ぶどう','メロン'],SP=['サッカー','やきゅう','すいえい','ドッジボール','なわとび','バスケ'];
 function picF(cats,v){const w=74,mx=Math.max(...v);let s='';cats.forEach((c,j)=>{const x=20+j*w+w/2;for(let i=0;i<v[j];i++)s+=`<circle cx="${x}" cy="${mx*24-i*24+8}" r="10" fill="#1f5bff"/>`;s+=`<line x1="${20+j*w+6}" y1="${mx*24+22}" x2="${20+j*w+w-6}" y2="${mx*24+22}" stroke="${INK}" stroke-width="2"/><text x="${x}" y="${mx*24+42}" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${c}</text>`});return svg(40+cats.length*w,mx*24+52,s)}
-function barF(cats,v,step){const top=Math.max(...v),lines=Math.ceil(top/step)+1,H=22,w=64,x0=46,h=lines*H,Y=26;let s='';
+function barF(cats,v,step){const top=Math.max(...v),lines=Math.ceil(top/step)+1,H=22,w=cats.some(c=>c.length>4)?82:64,x0=46,h=lines*H,Y=26;let s='';
  for(let i=0;i<=lines;i++){const y=Y+h-i*H;s+=`<line x1="${x0}" y1="${y}" x2="${x0+cats.length*w}" y2="${y}" stroke="#c9d2e3" stroke-width="1"/>`;if(i%(step===1&&lines>10?2:1)===0)s+=`<text x="${x0-8}" y="${y+5}" text-anchor="end" font-size="13" fill="${INK}">${i*step}</text>`}
- cats.forEach((c,j)=>{const bh=v[j]/step*H;s+=`<rect x="${x0+j*w+14}" y="${Y+h-bh}" width="${w-28}" height="${bh}" fill="#ff5a1f"/><text x="${x0+j*w+w/2}" y="${h+30}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">${c}</text>`});
+ cats.forEach((c,j)=>{const bh=v[j]/step*H;s+=`<rect x="${x0+j*w+14}" y="${Y+h-bh}" width="${w-28}" height="${bh}" fill="#ff5a1f"/><text x="${x0+j*w+w/2}" y="${Y+h+19}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">${c}</text>`});
  s+=`<line x1="${x0}" y1="${Y}" x2="${x0}" y2="${Y+h}" stroke="${INK}" stroke-width="2"/><line x1="${x0}" y1="${Y+h}" x2="${x0+cats.length*w}" y2="${Y+h}" stroke="${INK}" stroke-width="2"/><text x="6" y="14" font-size="12" fill="${INK}">(にん)</text>`;
  return svg(x0+cats.length*w+10,h+Y+30,s)}
 function shapesF(types){const cnt={};let s='';const cols=['#1f5bff','#ff5a1f','#16a34a','#ffb000','#7c3aed'];
@@ -579,7 +579,8 @@ const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a),lcm=(a,b)=>a/gcd(a,b)*b;
 const rd=x=>Math.round(x*1e6)/1e6,ds=x=>String(rd(x));
 const DEC={dec:true};
 const fr=(n,d)=>`[${n}/${d}]`;
-function lineG(labels,vals,unit){const W=360,H=200,x0=44,y0=20,h=150,mx=Math.ceil(Math.max(...vals)/5)*5,step=mx<=20?2:5,dx=(W-x0-14)/(labels.length-1);let s='';
+function lineG(labels,vals,unit){const mx=Math.ceil(Math.max(...vals)/5)*5,W=360,x0=44,y0=20,h=Math.max(150,mx*7),H=h+50,step=mx<=20?2:5,dx=(W-x0-14)/(labels.length-1);let s='';
+ for(let v=1;v<mx;v++)if(v%step)s+=`<line x1="${x0}" y1="${y0+h-v/mx*h}" x2="${W-8}" y2="${y0+h-v/mx*h}" stroke="#e4e9f3" stroke-width="1"/>`;
  for(let v=0;v<=mx;v+=step){const y=y0+h-v/mx*h;s+=`<line x1="${x0}" y1="${y}" x2="${W-8}" y2="${y}" stroke="#c9d2e3"/><text x="${x0-6}" y="${y+4}" text-anchor="end" font-size="12" fill="${INK}">${v}</text>`}
  const pts=vals.map((v,i)=>[x0+i*dx,y0+h-v/mx*h]);s+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#ff5a1f" stroke-width="3"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#ff5a1f"/>`).join('');
  labels.forEach((l,i)=>s+=`<text x="${x0+i*dx}" y="${y0+h+20}" text-anchor="middle" font-size="12" font-weight="700" fill="${INK}">${l}</text>`);
@@ -604,7 +605,7 @@ const LV=[
  {id:'s1',gr:1,u:'ひきざん（1）',g:'ひきざん',t:'10までの ひきざん',ex:'9 − 4',sec:4,f:()=>{const a=R(2,10);return sub(a,R(1,a))}},
  {id:'k3',gr:1,u:'20までの かず',g:'かず',t:'20までの かず',ex:'10 と 4 で □',sec:7,f:()=>{const v=R(11,19);return one(()=>P(`10 と ${v-10} で □`,v),()=>P(`${v} は 10 と □`,v-10),()=>P(`${v} より 2 おおきい かずは □`,v+2),()=>{const s=R(0,1)*10,i=R(1,9);return P('□',s+i,{q:'▼の ところの かずは？',fig:lineF(s,1,i)})})}},
  {id:'c1',gr:1,u:'とけい（1）',g:'とけい',t:'なんじ・なんじはん',ex:'□じ はん',sec:8,f:()=>{const h=R(1,12),half=R(0,1);return P(half?'□じ はん':'□じ',h,{q:'なんじ？',fig:clockF(h,half?30:0)})}},
- {id:'k4',gr:1,u:'3つの かずの けいさん',g:'たしざん',t:'3つの かず',ex:'4 + 3 + 2',sec:7,f:()=>one(()=>{const a=R(1,8),b=R(1,9-a),c=R(1,9);return P(`${a} + ${b} + ${c} = □`,a+b+c)},()=>{const a=R(2,9),b=R(1,9),c=R(1,a+b-1);return P(`${a} + ${b} − ${c} = □`,a+b-c)},()=>{const a=R(6,18),b=R(1,a-3),c=R(1,a-b-1);return P(`${a} − ${b} − ${c} = □`,a-b-c)})},
+ {id:'k4',gr:1,u:'3つの かずの けいさん',g:'たしざん',t:'3つの かず',ex:'4 + 3 + 2',sec:7,f:()=>one(()=>{const a=R(1,9),b=10-a,c=R(1,9);return P(`${a} + ${b} + ${c} = □`,10+c)},()=>{const a=R(1,7),b=R(1,8-a),c=R(1,10-a-b);return P(`${a} + ${b} + ${c} = □`,a+b+c)},()=>{const a=R(11,19),b=a-10,c=R(1,9);return P(`${a} − ${b} − ${c} = □`,10-c)},()=>{const a=R(4,10),b=R(1,a-3),c=R(1,a-b-1);return P(`${a} − ${b} − ${c} = □`,a-b-c)},()=>{const a=R(1,8),b=R(1,10-a),c=R(1,a+b-1);return P(`${a} + ${b} − ${c} = □`,a+b-c)})},
  {id:'a3',gr:1,u:'たしざん（2）',g:'たしざん',t:'くりあがり',ex:'8 + 5',sec:5,f:()=>{const a=R(2,9);return add(a,R(11-a,9))}},
  {id:'s2',gr:1,u:'ひきざん（2）',g:'ひきざん',t:'くりさがり',ex:'13 − 7',sec:5,f:()=>{const a=R(11,18);return sub(a,R(a-9,9))}},
  {id:'f1',gr:1,u:'かたち',g:'ずけい',t:'かたちを かぞえる',ex:'さんかくは □こ',sec:12,f:()=>{const {fig,cnt}=shapesF(['さんかく','しかく','まる']);const t=pick(Object.keys(cnt));return P('□こ',cnt[t],{q:`${t}は いくつ？`,fig})}},
@@ -650,7 +651,7 @@ const LV=[
  {id:'fr2',gr:3,u:'ぶんすう',g:'ぶんすう',t:'ぶんすうの たしざん・ひきざん',ex:'[2/7] + [3/7]',sec:10,f:()=>{const d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);return one(()=>P(`[1/${d}]を ${a+b}こ あつめた かずは [□/${d}]`,a+b),()=>P(`[${a}/${d}] + [${b}/${d}] = [□/${d}]`,a+b),()=>P(`1 − [${a}/${d}] = [□/${d}]`,d-a),()=>P(`[${a+b}/${d}] − [${b}/${d}] = [□/${d}]`,a))}},
  {id:'x1',gr:3,u:'□を つかった しき',g:'かず',t:'□に あてはまる かず',ex:'□ + 25 = 63',sec:10,f:()=>{const a=R(11,60),b=R(5,40);return one(()=>P(`□ + ${b} = ${a+b}`,a),()=>P(`□ − ${b} = ${a}`,a+b),()=>{const x=R(2,9),y=R(2,9);return P(`${x} × □ = ${x*y}`,y)},()=>{const x=R(2,9),y=R(2,9);return P(`□ ÷ ${x} = ${y}`,x*y)})}},
  {id:'m5',gr:3,u:'かけざんの ひっさん（2）',g:'かけざん',t:'2けた × 2けた',ex:'34 × 26',sec:25,f:()=>mul(R(11,99),R(11,99))},
- {id:'f5',gr:3,u:'さんかくけい',g:'ずけい',t:'にとうへん・せいさんかくけい',ex:'まわりは □cm',sec:10,f:()=>{const a=R(3,12),b=R(2,9);return one(()=>P('□cm',3*a,{q:`せいさんかくけいの 1つの へんが ${a}cm。まわりの ながさは？`,fig:triSideF('eq',a)}),()=>P('□cm',2*a+b,{q:`にとうへんさんかくけい。おなじ ながさの へんが ${a}cm、のこりの へんが ${b}cm。まわりの ながさは？`,fig:triSideF('iso',a,b)}),()=>P('□cm',a,{q:`まわりが ${3*a}cmの せいさんかくけい。1つの へんは？`,fig:triSideF('eqp',3*a)}))}},
+ {id:'f5',gr:3,u:'さんかくけい',g:'ずけい',t:'にとうへん・せいさんかくけい',ex:'まわりは □cm',sec:10,f:()=>{const a=R(3,12);let b=R(2,Math.min(12,2*a-1));while(b===a)b=R(2,Math.min(12,2*a-1));return one(()=>P('□cm',3*a,{q:`せいさんかくけいの 1つの へんが ${a}cm。まわりの ながさは？`,fig:triSideF('eq',a)}),()=>P('□cm',2*a+b,{q:`にとうへんさんかくけい。おなじ ながさの へんが ${a}cm、のこりの へんが ${b}cm。まわりの ながさは？`,fig:triSideF('iso',a,b)}),()=>P('□cm',a,{q:`まわりが ${3*a}cmの せいさんかくけい。1つの へんは？`,fig:triSideF('eqp',3*a)}))}},
  {id:'g2',gr:3,u:'ぼうグラフ',g:'グラフ',t:'ぼうグラフを よむ',ex:'1めもりは □にん',sec:14,f:()=>{const step=pick([1,2,5]),c=pickN(SP,4),v=c.map(()=>R(1,9)*step);const fig=barF(c,v,step);return one(()=>P('□にん',step,{q:'すきな スポーツ しらべ。1めもりは なんにん？',fig}),()=>{const j=R(0,3);return P('□にん',v[j],{q:`${c[j]}が すきな 人は なんにん？`,fig})},()=>{const [i,j]=pickN([0,1,2,3],2);return P('□にん',Math.abs(v[i]-v[j]),{q:`${c[i]}と ${c[j]}の ちがいは なんにん？`,fig})})}},
  {id:'wp3',gr:3,u:'ぶんしょうもんだい',g:'わりざん',t:'たし・ひき・かけ・わりの しき',ex:'しき □ ◯ □ ＝ □',sec:40,f:()=>wp(3)},
  // ===== 4年 =====
@@ -681,7 +682,7 @@ const LV=[
  {id:'lc1',gr:5,u:'倍数と 約数',g:'かず',t:'公倍数・公約数',ex:'最小公倍数は □',sec:12,f:()=>{const a=R(2,12),b=R(2,12);return one(()=>P(`${a}と ${b}の 最小公倍数は □`,lcm(a,b)),()=>{const g=R(2,9),x=R(2,7),y=R(2,7);return P(`${g*x}と ${g*y}の 最大公約数は □`,gcd(g*x,g*y))},()=>{const n=pick([12,18,20,24,30,36]);let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return P(`${n}の 約数は 全部で □こ`,c)},()=>{const n=R(2,9),m=R(30,99);return P(`1から ${m}までに ${n}の 倍数は □こ`,Math.floor(m/n))})}},
  {id:'fr5',gr:5,u:'分数と 小数',g:'ぶんすう',t:'約分・通分・小数',ex:'[6/8] = [□/□]',sec:12,f:()=>{const d=pick([3,4,5,7,8,9]),n=R(1,d-1),g0=gcd(n,d),k=R(2,5);return one(()=>P(`${fr(n*k,d*k)} を 約分すると ${fr('□','□')}`,[n/g0,d/g0]),()=>{const e=pick([2,4,5,8,10]),m=R(1,e-1);return P(`${fr(m,e)} を 小数で あらわすと □`,rd(m/e),DEC)},()=>{const m=R(1,99);return P(`${ds(m/100)} を 分数で あらわすと ${fr('□',100)}`,m)},()=>{const a=pick([2,3,4]),b=pick([3,5,6]);return P(`${fr(1,a)} と ${fr(1,b)} を 通分すると、分母は □`,lcm(a,b))})}},
  {id:'fr6',gr:5,u:'分数の たし算と ひき算',g:'ぶんすう',t:'分母の ちがう 分数',ex:'[1/2] + [1/3]',sec:16,f:()=>{for(;;){const a=R(2,6),b=R(2,8);if(a===b)continue;const x=R(1,a-1),y=R(1,b-1),op=R(0,1);if(gcd(x,a)>1||gcd(y,b)>1)continue;let N=op?x*b+y*a:x*b-y*a,D=a*b;if(N<=0||N>=D)continue;const g0=gcd(N,D);return P(`${fr(x,a)} ${op?'+':'−'} ${fr(y,b)} = ${fr('□','□')}`,[N/g0,D/g0],{q:'計算して、答えは 約分しよう'})}}},
- {id:'av1',gr:5,u:'平均',g:'グラフ',t:'平均を 求める',ex:'平均は □',sec:14,f:()=>{const n=R(3,5),m=R(5,20);let v=Array.from({length:n},()=>m+R(-4,4));const s=v.reduce((x,y)=>x+y,0),r=s%n;v[0]-=r;const S2=s-r;return one(()=>P(`${v.join('、')} の 平均は □`,S2/n),()=>P(`1日 平均 ${m}ページ 読むと、${n+2}日で □ページ`,m*(n+2)))}},
+ {id:'av1',gr:5,u:'平均',g:'グラフ',t:'平均を 求める',ex:'平均は □',sec:14,f:()=>{const n=R(3,5),m=R(5,20);let v=Array.from({length:n},()=>m+R(-4,4));const s=v.reduce((x,y)=>x+y,0),r=(n-s%n)%n;v[0]+=r;const S2=s+r;return one(()=>P(`${v.join('、')} の 平均は □`,S2/n),()=>P(`1日 平均 ${m}ページ 読むと、${n+2}日で □ページ`,m*(n+2)))}},
  {id:'sp1',gr:5,u:'単位量あたりの 大きさ・速さ',g:'わりあい',t:'こみぐあい・速さ',ex:'時速 □km',sec:16,f:()=>{const v=R(3,12)*5,t=R(2,6);return one(()=>P(`${v*t}kmを ${t}時間で 走る 車の 速さは 時速 □km`,v),()=>P(`時速 ${v}kmで ${t}時間 走ると □km`,v*t),()=>P(`${v*t}kmを 時速 ${v}kmで 走ると □時間`,t),()=>{const a=R(2,9)*10,p=R(2,9)*50;return P(`面積 ${a}km²、人口 ${a*p}人の 町の 人口密度は 1km²あたり □人`,p)},()=>{const m=R(2,9),p=R(10,40)*10;return P(`${m}mで ${m*p}円の リボン。1mあたり □円`,p)},()=>P(`分速 ${v*10}mは 時速 □km`,rd(v*10*60/1000),DEC))}},
  {id:'ar3',gr:5,u:'図形の 面積',g:'たんい',t:'三角形・平行四辺形・台形・ひし形',ex:'□cm²',sec:14,f:()=>{const a=R(3,16),b=R(2,12)*2,c=R(2,12);return one(()=>P('□cm²',a*b/2,{q:'この 三角形の 面積は 何cm²？',fig:areaF('tri',a,b)}),()=>P('□cm²',a*c,{q:'この 平行四辺形の 面積は 何cm²？',fig:areaF('para',a,c)}),()=>{const t=R(2,9),u=t+R(1,8),h=R(1,6)*2;return P('□cm²',(t+u)*h/2,{q:'この 台形の 面積は 何cm²？',fig:areaF('trap',t,u,h)})},()=>{const p=R(2,9)*2,q=R(2,9);return P('□cm²',p*q/2,{q:'この ひし形の 面積は 何cm²？（対角線の 長さを 見よう）',fig:areaF('rho',p,q)})})}},
  {id:'pc1',gr:5,u:'割合',g:'わりあい',t:'百分率',ex:'□%',sec:16,f:()=>{const b=pick([20,40,80,200,400,500]),p=pick([10,20,25,30,40,50,60,75]);return one(()=>P(`${b}人の ${p}%は □人`,b*p/100),()=>P(`${b*p/100}は ${b}の □%`,p),()=>P(`□の ${p}%が ${b*p/100}`,b),()=>P(`0.${String(p).padStart(2,'0').replace(/0$/,'')} を 百分率で あらわすと □%`,p),()=>P(`${b}円の ${p}%引きの ねだんは □円`,b-b*p/100))}},
@@ -712,13 +713,42 @@ const WPT={
  '−':[(a,b)=>[`クッキーが ${a}まい あります。${b}まい たべると、のこりは なんまい？`,'まい'],(a,b)=>[`あかい はなが ${a}ほん、しろい はなが ${b}ほん さいて います。ちがいは なんぼん？`,'ほん'],(a,b)=>[`${a}えん もって います。${b}えんの ノートを かうと、のこりは なんえん？`,'えん']],
  '×':[(a,b)=>[`1はこに ${a}こずつ はいった ドーナツが ${b}はこ あります。ぜんぶで なんこ？`,'こ'],(a,b)=>[`1人に ${a}まいずつ カードを くばります。${b}人に くばると、ぜんぶで なんまい いる？`,'まい'],(a,b)=>[`1つの ながさが ${a}cmの テープが ${b}本 あります。ぜんぶで なんcm？`,'cm']],
  '÷':[(a,b)=>[`${a}この あめを ${b}人で おなじ かずずつ わけます。1人 なんこ？`,'こ'],(a,b)=>[`${a}まいの シールを 1人に ${b}まいずつ くばると、なん人に くばれる？`,'人']]};
-function wp(gr){const ops=gr===1?['+','−']:gr===2?['+','−','×']:['+','−','×','÷'],op=pick(ops);let a,b,c;
- if(gr>=4){if(op==='+'){a=R(1200,6800);b=R(1100,9999-a);c=a+b}else if(op==='−'){a=R(3000,9999);b=R(1100,a-200);c=a-b}else if(op==='×'){a=R(12,99);b=R(gr>=5?12:3,gr>=5?40:9);c=a*b}else{b=R(gr>=5?12:3,gr>=5?40:9);c=R(12,60);a=b*c}const [q,u]=pick(WPT[op])(a,b);return P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],{q,w:{op,ops}})}
+/* 3〜4年：大きい数に合う場面 */
+const WPB={
+ 3:{'+':[(a,b)=>[`図書室に 本が ${a}さつ あります。新しく ${b}さつ 入りました。全部で 何さつ？`,'さつ'],(a,b)=>[`きのうは ${a}人、今日は ${b}人が 動物園に 来ました。合わせて 何人？`,'人'],(a,b)=>[`${a}円の 本と ${b}円の 図かんを 買います。合わせて 何円？`,'円']],
+  '−':[(a,b)=>[`${a}円 持って います。${b}円の 本を 買うと、のこりは 何円？`,'円'],(a,b)=>[`紙が ${a}まい あります。${b}まい 使うと、のこりは 何まい？`,'まい'],(a,b)=>[`${a}人 入れる 体育館に、${b}人が 入って います。あと 何人 入れる？`,'人']]},
+ 4:{'+':[(a,b)=>[`動物園に、土曜日は ${a}人、日曜日は ${b}人が 来ました。合わせて 何人？`,'人'],(a,b)=>[`図書館に 本が ${a}さつ あります。新しく ${b}さつ 入ると、全部で 何さつ？`,'さつ'],(a,b)=>[`${a}円の くつと ${b}円の ぼうしを 買います。合わせて 何円？`,'円']],
+  '−':[(a,b)=>[`ちょ金が ${a}円 あります。${b}円 使うと、残りは 何円？`,'円'],(a,b)=>[`${a}人 入れる 会場に、${b}人が 入って います。あと 何人 入れる？`,'人'],(a,b)=>[`紙が ${a}まい あります。${b}まい 使うと、残りは 何まい？`,'まい']],
+  '×':[(a,b)=>[`1箱に ${a}本 入った えんぴつが ${b}箱 あります。全部で 何本？`,'本'],(a,b)=>[`1まい ${a}円の シールを ${b}まい 買うと、代金は 何円？`,'円'],(a,b)=>[`1日に ${a}ページずつ 読むと、${b}日で 何ページ？`,'ページ']],
+  '÷':[(a,b)=>[`${a}まいの 色紙を ${b}人で 同じ 数ずつ 分けます。1人 何まい？`,'まい'],(a,b)=>[`${a}cmの リボンを ${b}本に 同じ 長さで 切ると、1本は 何cm？`,'cm'],(a,b)=>[`${a}円で 同じ ペンを ${b}本 買いました。1本 何円？`,'円']]}};
+const WS=(a,b,c,op,q,u,o)=>P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],Object.assign({q,w:{op,ops:['+','−','×','÷']}},o||{}));
+/* 5年：速さ・単位量あたり・小数・割合・平均 */
+function wp5(){return one(
+ ()=>{const a=R(30,80),b=R(2,5);return WS(a,b,a*b,'×',`時速 ${a}kmで ${b}時間 走ると、何km 進む？`,'km')},
+ ()=>{const v=R(30,80),t=R(2,5);return WS(v*t,t,v,'÷',`${v*t}kmを ${t}時間で 走る 車の 速さは、時速 何km？`,'km')},
+ ()=>{const u=R(6,30)*10,m=R(2,6);return WS(u*m,m,u,'÷',`${m}mで ${u*m}円の リボンが あります。1mは 何円？`,'円')},
+ ()=>{const x=R(12,48)/10,y=R(2,9),c=rd(x*y);return WS(x,y,c,'×',`1mの 重さが ${x}kgの ぼうが あります。この ぼう ${y}mの 重さは 何kg？`,'kg',{dec:true})},
+ ()=>{const x=R(12,36)/10,k=R(2,6),t=rd(x*k);return WS(t,k,x,'÷',`${t}Lの ジュースを ${k}人で 同じ りょうずつ 分けると、1人 何L？`,'L',{dec:true})},
+ ()=>{const pr=pick([800,1200,1500,2000,2500,3000]),pc=pick([10,20,25,30]);return P('□円',pr*(100-pc)/100,{q:`${pr}円の 品物を ${pc}%引きで 買うと、代金は 何円？`})},
+ ()=>{const n=pick([30,35,40]),pc=pick([20,40,60,80]);return P('□人',n*pc/100,{q:`${n}人の クラスで、${pc}%の 人が 自転車で 来て います。何人？`})},
+ ()=>{const n=R(3,5),m=R(60,85);let v=Array.from({length:n},()=>m+R(-8,8));const s0=v.reduce((x,y)=>x+y,0);v[0]+=(n-s0%n)%n;return P('□点',v.reduce((x,y)=>x+y,0)/n,{q:`${n}回の テストの 点数は ${v.join('点、')}点でした。平均は 何点？`})})}
+/* 6年：分数・比・速さ・比例・反比例 */
+function wp6(){return one(
+ ()=>{const d=pick([3,4,5,6]),nn=R(1,d-1),n=d*R(6,9);if(gcd(nn,d)!==1)return P('□人',n/d,{q:`${n}人の クラスの ${d}分の1が 図書委員を して います。何人？`});return P('□人',n*nn/d,{q:`${n}人の クラスの ${d}分の${nn}が 自転車で 通学して います。何人？`})},
+ ()=>{const [a,b]=pick([[2,3],[3,5],[3,4],[2,5],[4,5]]),k=R(2,9);return P('□こ',b*k,{q:`赤い 玉と 白い 玉の 数の 比は ${a}:${b}です。赤い 玉が ${a*k}こなら、白い 玉は 何こ？`})},
+ ()=>{const [a,b]=pick([[2,3],[3,5],[3,4],[1,2],[2,5]]),k=R(3,12);return P('□まい',a*k,{q:`${(a+b)*k}まいの カードを、兄と 弟で ${a}:${b}に 分けます。兄は 何まい？`})},
+ ()=>{const x=R(2,5),g=R(4,30),y=R(6,15);return P('□g',g*y,{q:`同じ はり金 ${x}mの 重さは ${g*x}gです。この はり金 ${y}mの 重さは 何g？`})},
+ ()=>{const D=pick([120,180,240,360]),ds=[20,30,40,60,90,120].filter(v=>D%v===0&&D/v>=2&&D/v<=8);const [v1,v2]=pickN(ds,2);return P('□時間',D/v2,{q:`時速 ${v1}kmで ${D/v1}時間 かかる 道のりを、時速 ${v2}kmで 走ると 何時間 かかる？`})},
+ ()=>{const a=R(60,90),b=R(10,30);return WS(a,b,a*b,'×',`分速 ${a}mで ${b}分 歩くと、何m 進む？`,'m')},
+ ()=>{const v=R(4,9)*10,t=R(3,8);return WS(v*t,t,v,'÷',`${v*t}mを ${t}秒で 走る 電車の 速さは、秒速 何m？`,'m')})}
+function wp(gr){if(gr===5)return wp5();if(gr===6)return wp6();
+ const ops=gr===1?['+','−']:gr===2?['+','−','×']:['+','−','×','÷'],op=pick(ops);let a,b,c;
+ if(gr===4){if(op==='+'){a=R(1200,6800);b=R(1100,9999-a);c=a+b}else if(op==='−'){a=R(3000,9999);b=R(1100,a-200);c=a-b}else if(op==='×'){a=R(12,99);b=R(3,9);c=a*b}else{b=R(3,9);c=R(12,60);a=b*c}const [q,u]=pick(WPB[4][op])(a,b);return P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],{q,w:{op,ops}})}
  if(op==='+'){if(gr===1){a=R(2,9);b=R(2,9)}else if(gr===2){a=R(12,68);b=R(11,99-a)}else{a=R(120,680);b=R(110,999-a)}c=a+b}
  else if(op==='−'){if(gr===1){a=R(11,18);b=R(2,9);if(a-b<1)b=a-1}else if(gr===2){a=R(30,99);b=R(11,a-5)}else{a=R(300,999);b=R(110,a-20)}c=a-b}
  else if(op==='×'){a=R(2,9);b=R(2,9);c=a*b}
  else{b=R(2,9);c=R(2,9);a=b*c}
- const [q,u]=pick(WPT[op])(a,b);return P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],{q,w:{op,ops}})}
+ const [q,u]=pick(gr===3&&WPB[3][op]?WPB[3][op]:WPT[op])(a,b);return P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],{q,w:{op,ops}})}
 function gen(L,seed){RNG=mb(seed);let p;try{p=L.f()}finally{RNG=Math.random}
  p.seed=seed;p.lv=L.id;p.txt=(p.q?p.q+' ':'')+p.t;p.k=p.txt+'|'+p.a.join(',');p.big=!p.q&&!p.fig;return p}
 /* ---------- characters (original designs) ---------- */
@@ -1295,14 +1325,15 @@ const KDL0=`年生/ねんせい
 文章問題/ぶんしょうもんだい
 どうし
 図を/ずを
-きゅうに`.split('\n');
+きゅうに
+量ずつ/りょうずつ`.split('\n');
 const KDL=KDL0.map(l=>{const r=l[0]==='!';const fs=(r?l.slice(1):l).split('/');fs.ruby=r;return fs});
 const isK=c=>/[\u4e00-\u9fff]/.test(c);
 function kanjiOK(w,g){for(const ch of w)if(isK(ch)&&!(KJG[ch]<=g))return false;return true}
 const KF={};for(const fs of KDL)for(const f of fs){const k=[...f].some(isK);if(!fs.ruby&&k&&[...f].length<2)continue;if(fs.ruby&&!k&&[...f].length<4)continue;if(!KF[f])KF[f]=fs}
 const KNUM={'じはん':'時半','じ':'時','こ':'個','まい':'枚','ふん':'分','ぷん':'分','びょう':'秒','ほん':'本','ぼん':'本','ぽん':'本','にん':'人','えん':'円','ばんめ':'番目','まん':'万','かい':'回','ど':'度','ばい':'倍','ねん':'年','がつ':'月','にち':'日','じかん':'時間','ふんかん':'分間','ぷんかん':'分間','だい':'台','さつ':'冊','ねんせい':'年生','わり':'割'};
 const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const KRE=new RegExp('(?<=[0-9□])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?![あいうえおかきくけこさしすせそたちつてなぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
+const KRE=new RegExp('(?<=[0-9□])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?![あいうえおかきくけこさしすせそたちつてぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
 const JC='ぁ-んァ-ヶー\u4e00-\u9fff々、。「」？！・（）';
 const KSP=new RegExp(`(?<=[${JC}])[ ](?=[${JC}0-9])|(?<=[0-9A-Za-z%\\]）)])[ ](?=[${JC}])`,'g');
 const KSR=new RegExp(`(?<=[${JC}]) (?=\u0001)|(?<=\u0003) (?=[${JC}0-9])`,'g');
