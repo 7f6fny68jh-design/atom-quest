@@ -408,6 +408,10 @@ html{background:#2346c0}
 .hwm{display:flex;align-items:center;gap:10px;margin:0}.hwm small{flex:none}
 .hwm .lgh{height:28px;width:auto;display:block}
 @media (max-width:700px){.wm .lgo{margin:0 auto;width:min(100%,400px)}}
+.wm .wr{font-size:clamp(20px,2.6vw,27px)!important;letter-spacing:.4em!important;font-weight:900!important}
+.wm .wr:before,.wm .wr:after{max-width:80px}
+.hwm small{font-size:15px!important;font-weight:900}
+.hwm .lgh{height:32px}
 </style>
 </head>
 <body>
@@ -909,33 +913,29 @@ function J(t){const g=Math.min(3,Math.max(1,S.set.grade||1));return t.replace(KR
 function jWalk(n){if(n.nodeType===3){const t=J(n.data);if(t!==n.data)n.data=t;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const c of n.childNodes)jWalk(c)}
 const jObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')jWalk(m.target);else m.addedNodes.forEach(jWalk)}});
 /* ---------- タイトルロゴ（描き起こし） ---------- */
-function logoSVG(o={}){const orbit=o.orbit!==false,id=o.id||'lg';
- // glyph strokes in 100-unit boxes; [width, paths]
- const G=[[100,['M14 16H86','M50 16V84','M6 84H94']],
-  [92,['M24 8V76Q24 92 42 85L88 50']],
-  [96,['M80 8Q72 58 12 92','M30 36L80 80']],
-  [100,[ 'M14 90Q62 78 90 20']],
-  [100,['M22 8H78','M6 36H94','M52 36Q52 74 24 94']],
-  [70,['M66 46L22 76','M46 62V98']],
-  [100,['M10 14H88Q82 36 60 48','M50 28Q50 72 18 94']]];
- const gap=10,Y0=orbit?28:4;let x=orbit?30:4,paths=[],gem='';
- G.forEach(([w,ps],i)=>{ps.forEach(d=>{const h=/^M[\d.]+ [\d.]+H[\d.]+$/.test(d);paths.push(`<path d="${d}" class="${h?'h':'v'}" transform="translate(${x} ${Y0})"/>`)});if(i===3)gem=`<g transform="translate(${x+24} ${(orbit?28:4)+28}) rotate(-35)"><circle r="20" fill="#7fe0ff" opacity=".22"/><path d="M0 -19L11 0L0 19L-11 0Z" fill="url(#${id}c)" stroke="#0b2a7a" stroke-width="2"/><path d="M0 -19L11 0L0 0Z" fill="#fff" opacity=".8"/><path d="M0 19L-11 0L0 0Z" fill="#0b3a8a" opacity=".35"/></g>`;x+=w+gap});
- const ax=x-gap-100,Y=Y0;const sw=`<path d="M${ax+14} ${Y+88}Q${ax-50} ${Y+114} ${ax-545} ${Y+121}Q${ax-40} ${Y+130} ${ax+22} ${Y+100}Z"/>`;
- const W=x-gap+(orbit?30:4),H=orbit?168:128,P=paths.join('');
- const cx=W/2,cy=H/2+4;
- const ob=orbit?`<ellipse cx="${cx}" cy="${cy}" rx="${W/2-6}" ry="${H/2-18}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="url(#${id}o)" stroke-width="3"/>`:'';
- const front=orbit?`<path d="M${cx-W/2+8} ${cy+6}A${W/2-6} ${H/2-18} 0 0 0 ${cx+W/2-8} ${cy-6}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="url(#${id}o)" stroke-width="3.5" stroke-dasharray="0" opacity=".95"/>${(()=>{const rx=W/2-6,ry=H/2-18,t=-0.5,px=rx*Math.cos(t),py=ry*Math.sin(t),a=-6*Math.PI/180,ex=cx+px*Math.cos(a)-py*Math.sin(a),ey=cy+px*Math.sin(a)+py*Math.cos(a);return `<circle cx="${ex}" cy="${ey}" r="14" fill="#7fe0ff" opacity=".3"/><circle cx="${ex}" cy="${ey}" r="7" fill="#e8fbff"/>`})()}<path d="M26 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/>`:'';
- return `<svg class="${o.cls||'lgo'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="エレメンティア"><defs>
-<linearGradient id="${id}g" x1="0" y1="${Y0}" x2="0" y2="${Y0+100}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".42" stop-color="#ffe27a"/><stop offset=".52" stop-color="#ffb627"/><stop offset="1" stop-color="#ffd76a"/></linearGradient>
-<linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2a6bff"/></linearGradient>
-<linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe0ff" stop-opacity="0"/><stop offset=".5" stop-color="#bff3ff"/><stop offset="1" stop-color="#7fe0ff" stop-opacity=".2"/></linearGradient></defs>
-${orbit?`<g opacity=".55">${ob}</g>`:''}
-<style>.${id}L .h{stroke-width:var(--h)}.${id}L .v{stroke-width:var(--v)}</style><g class="${id}L" fill="none" stroke-linecap="butt" stroke-linejoin="miter" transform="skewX(-9) translate(${H*0.08} 0)">
-<g stroke="#08164f" style="--h:15px;--v:20px" transform="translate(2.5 4.5)" opacity=".5">${P}</g><g fill="#08164f" opacity=".5" transform="translate(2.5 4.5)">${sw}</g><g fill="url(#${id}g)" stroke="#5a3300" stroke-width="2.5">${sw}</g>
-<g stroke="#5a3300" style="--h:${orbit?13.5:14}px;--v:${orbit?18.5:19}px">${P}</g>
-<g stroke="url(#${id}g)" style="--h:${orbit?10:11}px;--v:${orbit?15:16}px">${P}</g>
-${orbit?`<g stroke="#fff" style="--h:2px;--v:2.6px" opacity=".75" transform="translate(-2.6 -2.4)">${P}</g>`:''}
-${gem}</g>${front}</svg>`}
+function lgSamp(d){const t=d.match(/[MLHVQ]|-?[\d.]+/g);let i=0,x=0,y=0,pts=[];const n=()=>+t[i++];
+ while(i<t.length){const c=t[i++];
+  if(c==='M'){x=n();y=n();pts.push([x,y])}
+  else if(c==='L'||c==='H'||c==='V'){const nx=c==='V'?x:n(),ny=c==='H'?y:c==='V'?n():n();for(let k=1;k<=16;k++)pts.push([x+(nx-x)*k/16,y+(ny-y)*k/16]);x=nx;y=ny}
+  else if(c==='Q'){const cx=n(),cy=n(),nx=n(),ny=n();for(let k=1;k<=24;k++){const s=k/24,a=(1-s)*(1-s),b=2*(1-s)*s,e=s*s;pts.push([a*x+b*cx+e*nx,a*y+b*cy+e*ny])}x=nx;y=ny}}
+ return pts}
+function lgPoly(d,wf){const p=lgSamp(d),L=[],R=[];let tot=0;const acc=[0];for(let k=1;k<p.length;k++){tot+=Math.hypot(p[k][0]-p[k-1][0],p[k][1]-p[k-1][1]);acc.push(tot)}
+ for(let k=0;k<p.length;k++){const a=p[Math.max(0,k-1)],b=p[Math.min(p.length-1,k+1)];let dx=b[0]-a[0],dy=b[1]-a[1];const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;const w=wf(acc[k]/tot,dx,dy)/2;L.push([p[k][0]-dy*w,p[k][1]+dx*w]);R.push([p[k][0]+dy*w,p[k][1]-dx*w])}
+ const f=q=>q.map(v=>v[0].toFixed(1)+' '+v[1].toFixed(1)).join('L');return 'M'+f(L)+'L'+f(R.reverse())+'Z'}
+const LG_SK=[[100,['M12 16H88','M50 12V86','M2 85H98']],[92,['M24 8V76Q24 92 42 85L90 48']],[96,['M82 6Q74 58 10 94','M28 34L82 82']],[100,['M16 18L36 34','M10 92Q62 80 92 18']],[100,['M22 8H80','M4 36H96','M54 36Q54 74 22 96']],[70,['M74 44L18 82','M50 60V104']],[100,['M6 14H90','M90 8Q88 38 56 54','M52 26Q52 76 12 100']]];
+const LG_SZ=[1.12,.95,1,.95,1,.9,1.12];
+const lgW=(t,dx,dy)=>{const h=Math.abs(dy)<0.2;return (h?12:27)*(h?(1-0.55*t):Math.pow(1-t,0.7))+0.4};
+function logoSVG(o={}){const id=o.id||'lg',orbit=o.orbit!==false;let x=20,sh=[],hs=[],gem='';const gap=4,top=30;
+ LG_SK.forEach(([w,ps],i)=>{const s=LG_SZ[i],oy=top+(100-100*s)*0.9;ps.forEach((d,j)=>{if(i===3&&j===0){gem=`<g transform="translate(${x+26*s} ${oy+26*s}) rotate(-35) scale(${s})"><circle r="19" fill="#7fe0ff" opacity=".25"/><path d="M0 -18L10 0L0 18L-10 0Z" fill="url(#${id}c)" stroke="#0b2a7a" stroke-width="1.6"/><path d="M0 -18L10 0L0 0Z" fill="#fff" opacity=".8"/></g>`;return}
+  const tr=`transform="translate(${x} ${oy}) scale(${s})"`;sh.push(`<path d="${lgPoly(d,lgW)}" ${tr}/>`);hs.push(`<path d="${lgPoly(d,(t,a,b)=>t<0.07?0:lgW(t,a,b)*0.22)}" ${tr}/>`)});x+=w*s+gap});
+ const W=x+20,H=orbit?170:150,P=sh.join(''),HP=hs.join(''),ax=x-gap-100*LG_SZ[6];
+ const sw=`<path d="M${ax+12} ${top+104}Q${ax-60} ${top+126} ${ax-560} ${top+124}Q${ax-50} ${top+136} ${ax+20} ${top+112}Z"/>`;
+ const cx=W/2,cy=H/2+6,rx=W/2-8,ry=50;
+ const el=(()=>{const t=-0.55,px=rx*Math.cos(t),py=ry*Math.sin(t),a=-6*Math.PI/180;return [cx+px*Math.cos(a)-py*Math.sin(a),cy+px*Math.sin(a)+py*Math.cos(a)]})();
+ return `<svg class="${o.cls||'lgo'}" viewBox="0 ${orbit?0:14} ${W} ${H}" role="img" aria-label="エレメンティア"><defs><linearGradient id="${id}g" x1="0" y1="${top-10}" x2="0" y2="${top+115}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffe27a"/><stop offset=".55" stop-color="#ffb020"/><stop offset="1" stop-color="#ffdf80"/></linearGradient><linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2a6bff"/></linearGradient></defs>
+${orbit?`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="#bff3ff" stroke-opacity=".45" stroke-width="2.5"/>`:''}
+<g transform="skewX(-8) translate(14 0)"><g fill="#08164f" opacity=".45" transform="translate(3 5)">${P}${sw}</g><g fill="url(#${id}g)" stroke="#5a3300" stroke-width="${orbit?2.2:3}" stroke-linejoin="round">${P}${sw}</g>${orbit?`<g fill="#fff" opacity=".55" transform="translate(-1.6 -2.2)">${HP}</g>`:''}${gem}</g>
+${orbit?`<circle cx="${el[0]}" cy="${el[1]}" r="13" fill="#7fe0ff" opacity=".3"/><circle cx="${el[0]}" cy="${el[1]}" r="6.5" fill="#e8fbff"/><path d="M26 16l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/>`:''}</svg>`}
 /* ---------- views ---------- */
 let view='home',D=null,tick=null,homeGr=null;
 const app=$('#app'),homeBtn=$('#homeBtn');
