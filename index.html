@@ -250,6 +250,7 @@ h3.ph{margin:10px 0 0}
 .opk{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
 .opk button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:22px;font-weight:900;cursor:pointer}
 .opk button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.ln.cmp .opk{gap:10px;margin:0 10px}.ln.cmp .opk button{min-width:76px;height:68px;font-size:34px;border-radius:14px}
 .mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
 .mimg.tr img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 .mimg.tr.big{aspect-ratio:4/3}
@@ -696,7 +697,7 @@ const LV=[
  {id:'s3',gr:2,u:'ひきざんの ひっさん',g:'ひきざん',t:'2けた − 2けた',ex:'62 − 18',sec:8,f:()=>{const a=R(20,99);return sub(a,R(10,a-1))}},
  {id:'L1',gr:2,u:'ながさの たんい',g:'たんい',t:'ものさしで はかる',ex:'□cm □mm',sec:12,f:()=>{let mm;do{mm=R(15,115)}while(mm%10===0);return P('□cm □mm',[Math.floor(mm/10),mm%10],{q:'テープの ながさは？',fig:rulerF(mm)})}},
  {id:'L2',gr:2,u:'ながさの たんい',g:'たんい',t:'cmと mm',ex:'3cm 4mm = □mm',sec:8,f:()=>{const c=R(1,15),m=R(1,9);return one(()=>P(`${c}cm ${m}mm = □mm`,c*10+m),()=>P(`${c*10+m}mm = □cm □mm`,[c,m]),()=>{const d=R(1,9);return P(`${c}cm ${m}mm + ${d}cm = □cm □mm`,[c+d,m])})}},
- {id:'n1',gr:2,u:'1000までの かず',g:'かず',t:'1000までの かず',ex:'100を 3こ…',sec:8,f:()=>{const h=R(1,9),t=R(0,9),o=R(0,9);return one(()=>P(`${[[100,h],[10,t],[1,o]].filter(v=>v[1]).map(v=>v[0]+'を '+v[1]+'こ').join('、')} あわせた かずは □`,h*100+t*10+o),()=>{const x=R(11,99);return P(`${x*10} は 10を □こ あつめた かず`,x)},()=>{const d=pick([1,10,100]);return P(`1000より ${d} ちいさい かずは □`,1000-d)},()=>{const s=R(0,8)*100,i=R(1,9);return P('□',s+i*10,{q:'▼の ところの かずは？',fig:lineF(s,10,i)})})}},
+ {id:'n1',gr:2,u:'1000までの かず',g:'かず',t:'1000までの かず',ex:'100を 3こ…',sec:8,f:()=>{const h=R(1,9),o=R(0,9),t=o?R(0,9):R(1,9);return one(()=>P(`${[[100,h],[10,t],[1,o]].filter(v=>v[1]).map(v=>v[0]+'を '+v[1]+'こ').join('、')} あわせた かずは □`,h*100+t*10+o),()=>{const x=R(11,99);return P(`${x*10} は 10を □こ あつめた かず`,x)},()=>{const d=pick([1,10,100]);return P(`1000より ${d} ちいさい かずは □`,1000-d)},()=>{const s=R(0,8)*100,i=R(1,9);return P('□',s+i*10,{q:'▼の ところの かずは？',fig:lineF(s,10,i)})})}},
  {id:'n7',gr:2,u:'1000までの かず',g:'たしざん',t:'何百・何十の 計算',ex:'300 + 500',sec:6,f:()=>one(()=>{const a=R(1,8),b=R(1,9-a);return P(`${a*100} + ${b*100} = □`,(a+b)*100)},()=>{const a=R(2,10),b=R(1,a-1);return P(`${a*100} − ${b*100} = □`,(a-b)*100)},()=>{const a=R(3,9),b=R(11-a,9);return P(`${a*10} + ${b*10} = □`,(a+b)*10)},()=>{const a=R(11,18),b=R(a-9,9);return P(`${a*10} − ${b*10} = □`,(a-b)*10)})},
 {id:'n8',gr:2,u:'1000までの かず',g:'かず',t:'＞と ＜で あらわす',ex:'350 ◯ 305',sec:8,f:()=>{const ops=['＞','＜'],cm=(x,y,t)=>P(t,[],{q:'◯に ＞か ＜を いれよう。',w:{op:x>y?'＞':'＜',ops,cmp:1}});return one(()=>{let x,y;do{const h=R(1,9);x=h*100+R(0,99);y=pick([h*100+R(0,99),R(1,9)*100+R(0,99)])}while(x===y);return cm(x,y,`${x} ◯ ${y}`)},()=>{let a,b;do{a=R(1,9)*100+R(1,9)*10+R(0,9);b=a+pick([1,10,100])*R(1,3)*(R(0,1)?1:-1)}while(b<100||b>999);return cm(a,b,`${a} ◯ ${b}`)},()=>{let a,b,c;do{a=R(2,9)*10;b=R(1,9)*10;c=R(3,17)*10}while(a+b===c);return cm(a+b,c,`${a} + ${b} ◯ ${c}`)},()=>{let a,b,c;do{a=R(5,9)*100;b=R(1,4)*100;c=R(1,8)*100}while(a-b===c);return cm(a-b,c,`${a} − ${b} ◯ ${c}`)})}},
  {id:'v1',gr:2,u:'かさの たんい',g:'たんい',t:'L・dL・mL',ex:'2L 3dL = □dL',sec:8,f:()=>{const l=R(1,9),d=R(1,9);return one(()=>P(`${l}L ${d}dL = □dL`,l*10+d),()=>P(`${l*10+d}dL = □L □dL`,[l,d]),()=>pick([P('1L = □dL',10),P('1L = □mL',1000),P('1dL = □mL',100)]),()=>{const d2=R(2,9),e=R(11-d2,9);return P(`${l}L ${d2}dL + ${e}dL = □L □dL`,[l+1,d2+e-10])})}},
@@ -1424,7 +1425,8 @@ const KDL0=`年生/ねんせい
 量ずつ/りょうずつ
 !展開図/てんかいず
 !偶数/ぐうすう
-!奇数/きすう`.split('\n');
+!奇数/きすう
+花より/はなより`.split('\n');
 const KDL=KDL0.map(l=>{const r=l[0]==='!';const fs=(r?l.slice(1):l).split('/');fs.ruby=r;return fs});
 const isK=c=>/[\u4e00-\u9fff]/.test(c);
 function kanjiOK(w,g){for(const ch of w)if(isK(ch)&&!(KJG[ch]<=g))return false;return true}
@@ -1489,7 +1491,7 @@ const KG={
 '1|なんばんめ':['「ひだりから」か「みぎから」かを まず たしかめよう。','ゆびで 1、2、3…と じゅんばんに さして かぞえよう。','れい：ひだりから 3ばんめ'],
 '1|たしざん（1）':['たしざんは「あわせると いくつ」「ふえると いくつ」を しらべる けいさんだよ。','おおきい ほうの かずから、ちいさい ほうを かぞえたすと はやいよ。','れい：4 + 2 → 4、5、6 で 6'],
 '1|ひきざん（1）':['ひきざんは「のこりは いくつ」「ちがいは いくつ」を しらべる けいさんだよ。','いくつと いくつを つかうと、すぐに こたえが わかるよ。','れい：9 − 4 → 9は 4と 5 だから 5'],
-'1|20までの かず':['10より おおきい かずは「10と いくつ」で できて いるよ。','14は 10と 4。かずの せんで みぎに いくほど おおきく なるよ。','れい：10と 6で 16'],
+'1|20までの かず':['10より おおきい かずは「10と いくつ」で できて いるよ。','14は 10と 4。かずの せんで みぎに いくほど おおきく なるよ。','どちらも 10と いくつの ときは、「いくつ」の ほうを くらべよう。13と 16なら 6の ほうが おおきいから 16が おおきい。','れい：10と 6で 16'],
 '1|とけい（1）':['みじかい はりで「なんじ」、ながい はりで「ふん」を よむよ。','ながい はりが 12を さして いたら「ちょうど なんじ」、6を さして いたら「なんじ はん」だよ。','れい：みじかい はりが 3、ながい はりが 12 → 3じ'],
 '1|3つの かずの けいさん':['3つの かずの けいさんは、まえから じゅんに 1つずつ けいさんするよ。','とちゅうの こたえを わすれないように しよう。','れい：4 + 3 + 2 → 7 + 2 → 9'],
 '1|たしざん（2）':['くりあがりは「10の まとまり」を つくるのが こつだよ。','8 + 5 なら、5を 2と 3に わけて、8 + 2 で 10、のこりの 3で 13。','れい：9 + 4 → 10と 3で 13'],
@@ -1497,15 +1499,15 @@ const KG={
 '1|かたち':['まる・さんかく・しかくの ちがいを みよう。','かどが 3つなら さんかく、4つなら しかく、かどが ないのが まるだよ。','かぞえた ものに しるしを つけると まちがえないよ。'],
 '1|100までの かず':['10が いくつと 1が いくつで かずが できて いるよ。','10が 3こと 1が 5こで 35。十のくらいと 一のくらいを わけて かんがえよう。','れい：10が 7こで 70'],
 '1|とけい（2）':['ながい はりが すうじを 1つ すすむと 5ふんだよ。','ながい はりが 3を さして いたら 15ふん。5、10、15…と かぞえよう。','れい：4じ 20ぷん'],
-'1|ぶんしょうもんだい':['「あわせて」「ぜんぶで」「ふえると」は たしざん、「のこりは」「ちがいは」は ひきざんだよ。','しきを かいてから、こたえに たんい（こ・ひき など）を つけよう。','れい：あめ 3こと 4こ、ぜんぶで → 3 + 4 = 7　7こ'],
+'1|ぶんしょうもんだい':['「あわせて」「ぜんぶで」「ふえると」は たしざん、「のこりは」「ちがいは」は ひきざんだよ。','「〜より おおい」は たしざん、「〜より すくない」は ひきざんだよ。','しきを かいてから、こたえに たんい（こ・ひき など）を つけよう。','れい：あめ 3こと 4こ、ぜんぶで → 3 + 4 = 7　7こ'],
 '2|ひょうと グラフ':['グラフは、○の かずで おおい・すくないが ひと目で わかるよ。','いちばん たかい ところが いちばん おおい。ちがいは ○の かずの さで わかるよ。','かぞえる ときは、した から じゅんに かぞえよう。'],
 '2|たしざんの ひっさん':['ひっさんは、くらいを たてに そろえて かくよ。','一のくらいから けいさんして、10に なったら 十のくらいに 1を くりあげるよ。','れい：47 + 28 → 7 + 8 = 15、5を かいて 1くりあげ → 75'],
 '2|ひきざんの ひっさん':['くらいを そろえて、一のくらいから ひくよ。','ひけない ときは、十のくらいから 10を かりて くる（くりさがり）よ。','れい：62 − 18 → 12 − 8 = 4、5 − 1 = 4 → 44'],
 '2|ながさの たんい':['1cmは 10mm。ものさしの こまかい めもり 1つが 1mmだよ。','はしを 0に あわせて、cmと mmを わけて よもう。','れい：3cm 4mm = 34mm'],
-'2|1000までの かず':['100が いくつ、10が いくつ、1が いくつで かずが できて いるよ。','百のくらい・十のくらい・一のくらいに わけて かんがえよう。','れい：100が 3こ、10が 4こ、1が 2こで 342'],
+'2|1000までの かず':['100が いくつ、10が いくつ、1が いくつで かずが できて いるよ。','百のくらい・十のくらい・一のくらいに わけて かんがえよう。','＞と ＜は、大きい ほうに ひらくよ。350 ＞ 305','れい：100が 3こ、10が 4こ、1が 2こで 342'],
 '2|かさの たんい':['かさの たんいは L・dL・mL。1L = 10dL、1L = 1000mL だよ。','おおきい たんいと ちいさい たんいを そろえてから けいさんしよう。','れい：2L 3dL = 23dL'],
 '2|じこくと じかん':['「じこく」は とけいの さす とき、「じかん」は その あいだの ながさだよ。','1じかん = 60ぷん。とけいの はりを うごかす つもりで かんがえよう。','れい：3じ 10ぷんの 30ぷん あとは 3じ 40ぷん'],
-'2|けいさんの くふう':['たす じゅんばんを かえても こたえは おなじだよ。','10に なる くみあわせを さきに たすと、けいさんが らくに なるよ。','れい：28 + 7 + 3 → 28 + 10 = 38'],
+'2|けいさんの くふう':['たす じゅんばんを かえても こたえは おなじだよ。','10に なる くみあわせを さきに たすと、けいさんが らくに なるよ。','□ + 25 = 63 の □は、63 − 25 で もとめられるよ。','れい：28 + 7 + 3 → 28 + 10 = 38'],
 '2|3けたに なる ひっさん':['こたえが 100を こえても、ひっさんの やりかたは おなじだよ。','十のくらいで 10を こえたら、百のくらいに 1を くりあげよう。','れい：76 + 58 = 134'],
 '2|さんかくけいと しかくけい':['3本の まっすぐな せんで かこんだ かたちが さんかくけい、4本なら しかくけい。','かどが きっちり まがって いる かどを ちょっかくと いうよ。','ちょうほうけいは かどが ぜんぶ ちょっかくだよ。'],
 '2|かけざん（1）':['かけざんは「おなじ かずの いくつぶん」を もとめる けいさんだよ。','2のだん・5のだんは、2ずつ・5ずつ ふえて いくよ。','れい：4 × 3 → 4が 3つぶんで 12'],
@@ -1644,13 +1646,13 @@ function drill(){
  <div class="dgrid">
   <div class="qbox" id="qbox">${p.rv&&!isFix?'<span class="qtag">ふくしゅう</span>':''}${isFix?'<span class="qtag">なおし</span>':''}
    ${p.q?`<p class="qp">${esc(p.q)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
-   <div class="ln${p.big?' big':''}" id="ln"></div>
+   <div class="ln${p.big?' big':''}${p.w&&p.w.cmp?' cmp':''}" id="ln"></div>
    ${hs?'':`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
    <div class="hint" id="hint">${p.w&&p.w.cmp?'おおきい ほうに ひらいた ＞ か ＜ の ボタンを おしてね':p.w?'しきを つくって、さいごに こたえを かこう。きごうは ボタンで えらんでね':hs?'ひっさんで とこう！ こたえは きいろの ますに 1けたずつ かいてね。くりあがりは どこに かいても いいよ':p.a.length>1?'□を おすと こたえる ばしょを えらべるよ':inMode==='pen'?'したの ますに こたえを かいてね':'ボタンで こたえを いれてね'}</div>
    <button class="pri wide" id="ok" data-act="ok">できた！</button>
    <div class="flash" id="flash"></div>
   </div>
-  <div class="inbox">
+  <div class="inbox"${p.w&&p.w.cmp?' hidden':''}>
    ${hs?'<div class="paperw" id="paperw"><canvas id="pc"></canvas></div>':''}
    <div class="padw" id="padw" ${inMode==='pen'&&!hs?'':'hidden'}><canvas id="cv"></canvas><div class="padph">すうじは すこし はなして かこう${p.dec?'（しょうすうてんは ちいさな てん）':''}</div></div>
    <div class="kp" id="kp" ${inMode==='key'?'':'hidden'}>${[7,8,9,4,5,6,1,2,3].map(d=>`<button data-k="${d}">${d}</button>`).join('')}<button data-k="del" aria-label="1もじ けす">⌫</button><button data-k="0">0</button>${p.dec?'<button data-k=".">.</button>':'<button data-k="clr">けす</button>'}</div>
@@ -1659,7 +1661,7 @@ function drill(){
  </div>`);
  paint();
  if(!isFix){const tm=$('#timer');const up=()=>{const s=Math.floor((Date.now()-D.t0)/1000);tm.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};up();tick=setInterval(up,1000)}
- if(hs)setupPaper(hs);else if(inMode==='pen')setupPad();
+ if(hs)setupPaper(hs);else if(inMode==='pen'&&!(p.w&&p.w.cmp))setupPad();
  if(!hs&&S.set.memo)setupMemo();
 }
 
@@ -1741,7 +1743,7 @@ function submit(){
 }
 function flash(ok){const f=$('#flash');if(!f)return;f.innerHTML=ok?`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="40" ry="36" fill="none" stroke="#e11d48" stroke-width="9"/></svg>`:'';
  if(!ok){const q=$('#qbox');q.classList.remove('shake');void q.offsetWidth;q.classList.add('shake')}}
-function key(k){if(k==='clr')vals[act]='';else if(k==='del')vals[act]=vals[act].slice(0,-1);else if(k==='.'){if(!vals[act].includes('.'))vals[act]=(vals[act]||'0')+'.'}else if(vals[act].length<10)vals[act]+=k;paint()}
+function key(k){if(!vals.length)return;if(k==='clr')vals[act]='';else if(k==='del')vals[act]=vals[act].slice(0,-1);else if(k==='.'){if(!vals[act].includes('.'))vals[act]=(vals[act]||'0')+'.'}else if(vals[act].length<10)vals[act]+=k;paint()}
 
 /* ---------- marking ---------- */
 function mark(){
@@ -1766,7 +1768,7 @@ function mark(){
  show('mark',`<h2>まるつけ</h2>
  <div class="sheet">
   <div class="score"><b>${ok} / ${n}</b><span>じかん ${mm(sec)}${goal?`（めやす ${mm(goal)}）${sec<=goal?' はやい！':''}`:''}</span></div>
-  <ol class="mlist${wide?' wide':''}">${its.map((it,i)=>`<li style="--d:${300+i*160}ms"><span class="no">${i+1}</span>${it.fig?`<span class="mf">${it.fig}</span>`:''}<span class="mt">${it.q?`<small>${esc(it.q)}</small>`:''}<span>${lineHTML(it.t,j=>`<span class="av">${esc(it.ans[j])}${j===0?(it.ok?okS:ngS):''}</span>`)}</span></span>${it.rv?'<span class="rt">ふくしゅう</span>':''}</li>`).join('')}</ol>
+  <ol class="mlist${wide?' wide':''}">${its.map((it,i)=>`<li style="--d:${300+i*160}ms"><span class="no">${i+1}</span>${it.fig?`<span class="mf">${it.fig}</span>`:''}<span class="mt">${it.q?`<small>${esc(it.q)}</small>`:''}<span>${lineHTML(it.t,j=>`<span class="av">${esc(it.ans[j])}${j===0?(it.ok?okS:ngS):''}</span>`).replace('◯',it.w?`<span class="av">${esc(it.opAns||'？')}${it.w.cmp?(it.ok?okS:ngS):''}</span>`:'◯')}</span></span>${it.rv?'<span class="rt">ふくしゅう</span>':''}</li>`).join('')}</ol>
  </div>
  <p class="msg">${msg}</p>
  <div class="acts">${D.fix.length?`<button class="pri" data-act="fix">なおしを する（${D.fix.length}もん）</button>`:`<button class="pri" data-act="finish">つぎへ</button>`}</div>`);
