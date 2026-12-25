@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>算数ドリル ELEMENTIA｜N-z Lab</title>
+<title>算数ドリル エレメンティア｜N-z Lab</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3fd6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ELEMENTIA">
+<meta name="apple-mobile-web-app-title" content="エレメンティア">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="claude:search" content="Sansu Drill ELEMENTIA (formerly Atom Quest), a Japanese elementary arithmetic drill app with a bright blue sky-and-space look, a glossy title and the child's lead monsters on a glowing orbit, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
+<meta name="claude:search" content="Sansu Drill Elementia (エレメンティア, formerly Atom Quest), a Japanese elementary arithmetic drill app with a bright blue sky-and-space look, a glossy title and the child's lead monsters on a glowing orbit, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1220);--ink:light-dark(#111827,#e8edf7);--sub:light-dark(#5b6478,#9aa6bf);--card:light-dark(#ffffff,#171f33);--line:light-dark(#d5dcea,#2a3550);--blue:#1f3fd6;--blued:#132a99;--or:#ff5a1f;--ord:#c2410c;--yl:#ffc400;--red:#e11d48;--grid:light-dark(#dbe3f3,#253152)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -380,10 +380,14 @@ html{background:#2346c0}
 .wm .wr{letter-spacing:.5em;font-size:clamp(16px,1.9vw,20px)}
 .wm .wl{font-size:clamp(34px,5.2vw,76px);letter-spacing:.05em;white-space:nowrap}
 @media (max-width:700px){.wm .wl{font-size:clamp(34px,11vw,60px)}}
+.hwm{font-family:"Shippori Mincho B1",serif!important;font-weight:800!important;letter-spacing:.12em!important}
+.wm .wl{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;letter-spacing:.06em;font-size:clamp(34px,5vw,68px)}
+@media (max-width:700px){.wm .wl{font-size:clamp(32px,10vw,52px)}}
+.set .r small{display:block;font-size:13px;color:var(--sub);font-weight:500}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>ELEMENTIA</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
+<header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
 <script src="battle.js"></script>
 <script>
@@ -642,7 +646,7 @@ function ecard(i,big){const c=EC[i],k=S.ec[c.s]||0,no='No.'+String(c.n).padStart
 const LOGO=(()=>{const T=(x,y,s,len,t,extra)=>`<text x="${x}" y="${y}" font-size="${s}" textLength="${len}" lengthAdjust="spacingAndGlyphs" ${extra}>${t}</text>`;
  const word=(x,y,s,len,t)=>T(x+7,y+9,s,len,t,'fill="#03061a" stroke="#03061a" stroke-width="26" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="#0b1240" stroke="#0b1240" stroke-width="24" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="url(#lgG)" stroke="#ff3d00" stroke-width="1.5"')+T(x,y,s,len,t,'fill="url(#lgH)"');
  let rays='';for(let k=0;k<24;k++)rays+=`<path d="M450 140L${450+700*Math.cos(k*Math.PI/12-.06)} ${140+700*Math.sin(k*Math.PI/12-.06)}L${450+700*Math.cos(k*Math.PI/12+.06)} ${140+700*Math.sin(k*Math.PI/12+.06)}Z"/>`;
- return `<div class="logo"><svg viewBox="0 0 900 280" role="img" aria-label="ELEMENTIA">
+ return `<div class="logo"><svg viewBox="0 0 900 280" role="img" aria-label="エレメンティア">
 <defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".45" stop-color="#ffd000"/><stop offset=".55" stop-color="#ff9d00"/><stop offset="1" stop-color="#ff4d00"/></linearGradient>
 <linearGradient id="lgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -800,7 +804,7 @@ function home(){
   ${shw[0]?`<button class="hxl" ${mOf(shw[0])?`data-mon="${EC.indexOf(shw[0])}"`:'disabled'}>${mimg(shw[0],0)}${mOf(shw[0])?`<span class="hxn">${esc(shw[0].m)} <b>Lv.${mOf(shw[0]).lv}</b></span>`:''}</button>`:art(CH[12])}
  </div>
  <div class="hxt">
-  <h2 class="wm" aria-label="算数ドリル ELEMENTIA"><span class="wr">算数ドリル</span><span class="wl">ELEMENTIA</span></h2>
+  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span><span class="wl">エレメンティア</span></h2>
   <div class="mis"><p class="mk2">つぎの ミッション</p><p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>
    <p class="chips"><span>${L.gr}ねんせい</span><span>${S.set.per}もん</span><span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
    <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
@@ -1007,6 +1011,7 @@ function gate(){
 }
 const dkey=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const fmtMin=s=>s<60?`${s}秒`:`${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`;
+let bDone=false;
 function parent(){
  const H=S.hist,now=Date.now(),day=86400000,byDay={};
  for(const h of H){const k=dkey(h.d),b=byDay[k]||(byDay[k]={sets:0,n:0,ok:0,sec:0});b.sets++;b.n+=h.n;b.ok+=h.ok;b.sec+=h.sec}
@@ -1038,6 +1043,9 @@ function parent(){
   <label>ごほうび げんそカード（クリアでカードを1枚）<input type="checkbox" id="sRew" ${S.set.reward?'checked':''}></label>
   <label>すべてのステージを選べるようにする<input type="checkbox" id="sAll" ${S.set.all?'checked':''}></label>
   <label>最初の入力方法<select id="sIn"><option value="pen" ${S.set.input==='pen'?'selected':''}>手書き（タッチペン・指）</option><option value="key" ${S.set.input==='key'?'selected':''}>ボタン</option></select></label>
+  <div class="r"><span>記録と なかまを ファイルに書き出す<small>iPadを買いかえる時や、アイコンを消す前に</small></span><button class="sec" id="bOut">書き出す</button></div>
+  <div class="r"><span>書き出したファイルから もどす</span><button class="sec" id="bPick">ファイルを選ぶ</button><input type="file" id="bIn" accept=".json,application/json,text/plain" hidden></div>
+  <div class="r" id="bRow" hidden><span id="bMsg" role="status"></span><button class="pri" id="bOk" hidden>上書きして もどす</button></div>
   <div class="r"><span>記録をすべて消す</span><button class="sec" id="sReset">消す</button></div>
  </div>
  <p class="note">構成：学習指導要領の内容に沿って、学年ごとに一般的な教科書の順で単元を並べています（教科書会社によって順番は少し異なります）。各単元のステージは、1セット9割以上正解で合格（★）、★3つで次のステージが開きます。まちがえた問題は次のセットに混ぜて出題し、別のセットで2回続けて正解すると「まちがいノート」から卒業します。タッチペンを使うと、ペン以外のタッチ（手のひらなど）は無視します。</p>
@@ -1047,6 +1055,17 @@ function parent(){
  $('#sRew').onchange=e=>{S.set.reward=e.target.checked;save()};
  $('#sAll').onchange=e=>{S.set.all=e.target.checked;save()};
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
+ const bMsg=(t,ok)=>{$('#bRow').hidden=false;$('#bMsg').textContent=t;$('#bOk').hidden=!ok};let bPend=null;
+ if(bDone){bMsg('もどしました。');bDone=false}
+ $('#bOut').onclick=async()=>{const txt=JSON.stringify({app:'elementia',at:Date.now(),data:S}),d=new Date(),nm=`elementia-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;let done=false;
+  try{const f=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}}catch(e){if(e&&e.name==='AbortError')return}
+  if(!done){try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);done=true}catch(e){}}
+  bMsg(done?'書き出しました。「ファイル」アプリなどに保存しておいてください。':'この画面では書き出せませんでした。')};
+ $('#bPick').onclick=()=>$('#bIn').click();
+ $('#bIn').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;let j=null;try{j=JSON.parse(await f.text());if(j&&j.data)j=j.data}catch(x){j=null}
+  if(!j||j.v!==1||typeof j!=='object'){bPend=null;bMsg('このファイルは読みこめません。書き出したファイルを選んでください。');return}
+  bPend=j;bMsg(`なかま ${Object.keys(j.mon||{}).length}ひき・学習 ${(j.hist||[]).length}セットの記録です。今の記録は消えて、この記録に置きかわります。`,true)};
+ $('#bOk').onclick=()=>{if(!bPend)return;S=norm(JSON.parse(JSON.stringify(bPend)));inMode=S.set.input;homeGr=null;bPend=null;save();bDone=true;parent()};
  let armed=false;$('#sReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='本当に消す（もう一度押す）';e.target.style.color='var(--red)';return}const keep=S.set;S=def();S.set=keep;save();home()};
 }
 
