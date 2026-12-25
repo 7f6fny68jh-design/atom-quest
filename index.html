@@ -403,6 +403,11 @@ html{background:#2346c0}
 .ts.ok{border-color:rgba(134,239,172,.6)}.ts.rev{border-color:rgba(255,140,90,.8)}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:none}
+.wm .lgo{display:block;width:min(100%,520px);height:auto;filter:drop-shadow(0 10px 22px rgba(10,30,140,.45))}
+.wm{filter:none}
+.hwm{display:flex;align-items:center;gap:10px;margin:0}.hwm small{flex:none}
+.hwm .lgh{height:28px;width:auto;display:block}
+@media (max-width:700px){.wm .lgo{margin:0 auto;width:min(100%,400px)}}
 </style>
 </head>
 <body>
@@ -903,6 +908,34 @@ function kanjiOK(w,g){const ok=KJ.slice(1,g+1).join('');for(const ch of w)if(/[\
 function J(t){const g=Math.min(3,Math.max(1,S.set.grade||1));return t.replace(KRE,m=>{if(/^[0-9]じ$/.test(m))return kanjiOK('時',g)?m[0]+'時':m;const v=KD[m];const alts=Array.isArray(v)?v:[v];for(const a of alts)if(kanjiOK(a,g))return a;return m})}
 function jWalk(n){if(n.nodeType===3){const t=J(n.data);if(t!==n.data)n.data=t;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const c of n.childNodes)jWalk(c)}
 const jObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')jWalk(m.target);else m.addedNodes.forEach(jWalk)}});
+/* ---------- タイトルロゴ（描き起こし） ---------- */
+function logoSVG(o={}){const orbit=o.orbit!==false,id=o.id||'lg';
+ // glyph strokes in 100-unit boxes; [width, paths]
+ const G=[[100,['M14 16H86','M50 16V84','M6 84H94']],
+  [92,['M24 8V76Q24 92 42 85L88 50']],
+  [96,['M80 8Q72 58 12 92','M30 36L80 80']],
+  [100,[ 'M14 90Q62 78 90 20']],
+  [100,['M22 8H78','M6 36H94','M52 36Q52 74 24 94']],
+  [70,['M66 46L22 76','M46 62V98']],
+  [100,['M10 14H88Q82 36 60 48','M50 28Q50 72 18 94']]];
+ const gap=10,Y0=orbit?28:4;let x=orbit?30:4,paths=[],gem='';
+ G.forEach(([w,ps],i)=>{ps.forEach(d=>{const h=/^M[\d.]+ [\d.]+H[\d.]+$/.test(d);paths.push(`<path d="${d}" class="${h?'h':'v'}" transform="translate(${x} ${Y0})"/>`)});if(i===3)gem=`<g transform="translate(${x+24} ${(orbit?28:4)+28}) rotate(-35)"><circle r="20" fill="#7fe0ff" opacity=".22"/><path d="M0 -19L11 0L0 19L-11 0Z" fill="url(#${id}c)" stroke="#0b2a7a" stroke-width="2"/><path d="M0 -19L11 0L0 0Z" fill="#fff" opacity=".8"/><path d="M0 19L-11 0L0 0Z" fill="#0b3a8a" opacity=".35"/></g>`;x+=w+gap});
+ const ax=x-gap-100,Y=Y0;const sw=`<path d="M${ax+14} ${Y+88}Q${ax-50} ${Y+114} ${ax-545} ${Y+121}Q${ax-40} ${Y+130} ${ax+22} ${Y+100}Z"/>`;
+ const W=x-gap+(orbit?30:4),H=orbit?168:128,P=paths.join('');
+ const cx=W/2,cy=H/2+4;
+ const ob=orbit?`<ellipse cx="${cx}" cy="${cy}" rx="${W/2-6}" ry="${H/2-18}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="url(#${id}o)" stroke-width="3"/>`:'';
+ const front=orbit?`<path d="M${cx-W/2+8} ${cy+6}A${W/2-6} ${H/2-18} 0 0 0 ${cx+W/2-8} ${cy-6}" transform="rotate(-6 ${cx} ${cy})" fill="none" stroke="url(#${id}o)" stroke-width="3.5" stroke-dasharray="0" opacity=".95"/>${(()=>{const rx=W/2-6,ry=H/2-18,t=-0.5,px=rx*Math.cos(t),py=ry*Math.sin(t),a=-6*Math.PI/180,ex=cx+px*Math.cos(a)-py*Math.sin(a),ey=cy+px*Math.sin(a)+py*Math.cos(a);return `<circle cx="${ex}" cy="${ey}" r="14" fill="#7fe0ff" opacity=".3"/><circle cx="${ex}" cy="${ey}" r="7" fill="#e8fbff"/>`})()}<path d="M26 14l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#fff"/>`:'';
+ return `<svg class="${o.cls||'lgo'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="エレメンティア"><defs>
+<linearGradient id="${id}g" x1="0" y1="${Y0}" x2="0" y2="${Y0+100}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".42" stop-color="#ffe27a"/><stop offset=".52" stop-color="#ffb627"/><stop offset="1" stop-color="#ffd76a"/></linearGradient>
+<linearGradient id="${id}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#5fd4ff"/><stop offset="1" stop-color="#2a6bff"/></linearGradient>
+<linearGradient id="${id}o" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fe0ff" stop-opacity="0"/><stop offset=".5" stop-color="#bff3ff"/><stop offset="1" stop-color="#7fe0ff" stop-opacity=".2"/></linearGradient></defs>
+${orbit?`<g opacity=".55">${ob}</g>`:''}
+<style>.${id}L .h{stroke-width:var(--h)}.${id}L .v{stroke-width:var(--v)}</style><g class="${id}L" fill="none" stroke-linecap="butt" stroke-linejoin="miter" transform="skewX(-9) translate(${H*0.08} 0)">
+<g stroke="#08164f" style="--h:15px;--v:20px" transform="translate(2.5 4.5)" opacity=".5">${P}</g><g fill="#08164f" opacity=".5" transform="translate(2.5 4.5)">${sw}</g><g fill="url(#${id}g)" stroke="#5a3300" stroke-width="2.5">${sw}</g>
+<g stroke="#5a3300" style="--h:${orbit?13.5:14}px;--v:${orbit?18.5:19}px">${P}</g>
+<g stroke="url(#${id}g)" style="--h:${orbit?10:11}px;--v:${orbit?15:16}px">${P}</g>
+${orbit?`<g stroke="#fff" style="--h:2px;--v:2.6px" opacity=".75" transform="translate(-2.6 -2.4)">${P}</g>`:''}
+${gem}</g>${front}</svg>`}
 /* ---------- views ---------- */
 let view='home',D=null,tick=null,homeGr=null;
 const app=$('#app'),homeBtn=$('#homeBtn');
@@ -922,7 +955,7 @@ function home(){
   ${shw[0]?`<button class="hxl" ${mOf(shw[0])?`data-mon="${EC.indexOf(shw[0])}"`:'disabled'}>${mimg(shw[0],0)}${mOf(shw[0])?`<span class="hxn">${esc(shw[0].m)} <b>Lv.${mOf(shw[0]).lv}</b></span>`:''}</button>`:art(CH[12])}
  </div>
  <div class="hxt">
-  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span><span class="wl">エレメンティア</span></h2>
+  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span>${logoSVG({id:"lgH",cls:"lgo"})}</h2>
   <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.gr}ねんせい・${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
    <p class="chips">${nt?`<span>${nt.us.length}こうもく</span><span>1こうもく ${TQ}もん</span><span>9わりで ごうかく</span>`:`<span>${L.gr}ねんせい</span><span>${S.set.per}もん</span>`}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
    <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-go="${cur}">スタート</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
@@ -1239,6 +1272,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'){e.preventDefault();primary()}
 });
 homeBtn.onclick=()=>home();
+{const h=document.querySelector('.hwm');if(h)h.innerHTML='<small>算数ドリル</small>'+logoSVG({orbit:false,id:'lgS',cls:'lgh'})}
 home();
 
 /* ---------- account sync ---------- */
