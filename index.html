@@ -444,6 +444,10 @@ html{background:#2346c0}
 .hxf .hxm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
 .hxg .hxn{margin-top:0;font-size:12.5px;padding:3px 10px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:700px){.hxg{width:100%;gap:10px 8px;margin:4px 0 22px}.hxp{min-height:0!important}.hxg .hxn{font-size:11.5px;padding:3px 8px}}
+
+/* 未習の用語のふりがな */
+ruby{ruby-position:over;ruby-align:center;-webkit-ruby-position:before}
+rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opacity:.92}
 </style>
 </head>
 <body>
@@ -982,7 +986,7 @@ function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.fi
  const mN=t.us.filter(u=>uStages(t.gr,u).every(mastered)).length;
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}たんげん マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
  return `<button class="tcard${done?' done':''}${av?'':' lock'}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}><span class="tk">${t.kind}</span><span class="tn">${t.us.length}たんげん・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
-function testView(id){const t=testById(id);if(!t){home();return}const T=S.tst[t.id]||{};const done=tDone(t);
+function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;const T=S.tst[t.id]||{};const done=tDone(t);
  show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2><p class="note">こうもくごとに ${TQ}もん。ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。</p>
  ${done?'<p class="msg">ごうかく！ つぎの たんげんに すすめるよ</p>':''}
  <ul class="tsecs">${t.us.map(u=>{const st=secSt(t,u),sc=(T.sec||{})[u]||{},ls=uStages(t.gr,u),ok=tAvail(t)||T.grand;
@@ -997,13 +1001,326 @@ const revCount=()=>Object.keys(S.rev).length;
 const starsH=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function units(gr){const us=[];LV.forEach((l,i)=>{if(l.gr!==gr||!vis(l))return;let u=us[us.length-1];if(!u||u.n!==l.u){u={n:l.u,ls:[]};us.push(u)}u.ls.push(i)});return us}
 
-/* ---------- grade-based kanji (学年別漢字配当表, grades 1-3) ---------- */
-const KJ=['','一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六','引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話','悪安暗医委意育員院飲運泳駅央横屋温化荷界開階寒感漢館岸起期客究急級宮球去橋業曲局銀区苦具君係軽血決研県庫湖向幸港号根祭皿仕死使始指歯詩次事持式実写者主守取酒受州拾終習集住重宿所暑助昭消商章勝乗植申身神真深進世整昔全相送想息速族他打対待代第題炭短談着注柱丁帳調追定庭笛鉄転都度投豆島湯登等動童農波配倍箱畑発反坂板皮悲美鼻筆氷表秒病品負部服福物平返勉放味命面問役薬由油有遊予羊洋葉陽様落流旅両緑礼列練路和'];
-const KD={"ねんせい":"年生","がくねん":"学年","がくしゅう":"学習","ちゅうがくせい":"中学生","こうこう":"高校","ひだり":"左","みぎ":"右","おおき":"大き","ちいさ":"小さ","すこし":"少し","おおい":"多い","すくなく":"少なく","みる":"見る","みられる":"見られる","にち":"日","なんにん":"何人","にん":"人","なんじかん":"何時間","なんじはん":"何時半","なんじ":"何時","なんぷんかん":"何分間","なんぷん":"何分","なんぶんの":"何分の","なんばんめ":"何番目","なんぼん":"何本","ばんめ":"番目","いちばん":"一番","ほん":"本","しょうすうてん":"小数点","ちょうてん":["頂点","ちょう点"],"てん":"点","かず":"数","かぞえ":"数え","けいさん":"計算","たしざん":"たし算","ひきざん":"ひき算","かけざん":"かけ算","わりざん":"わり算","ひっさん":["筆算","ひっ算"],"とけい":"時計","じかん":"時間","じこく":["時刻","時こく"],"ずけい":"図形","ぶんすう":"分数","しょうすう":"小数","すうじ":"数字","ちょっかくさんかくけい":"直角三角形","にとうへんさんかくけい":["二等辺三角形","二等へん三角形"],"せいさんかくけい":"正三角形","さんかくけい":"三角形","さんかく":"三角","しかくけい":"四角形","しかく":"四角","ちょうほうけい":"長方形","せいほうけい":"正方形","ちょっかく":"直角","めんせき":["面積","面せき"],"めん":"面","ながさ":"長さ","ながい":"長い","おもさ":"重さ","ひょう":"表","びょう":"秒","ふん":"分","ぷん":"分","はんけい":["半径","半けい"],"ちょっけい":["直径","直けい"],"はん":"半","ごぜん":"午前","ごご":"午後","まえ":"前","えん":"円","まん":"万","かたち":"形","いろを":"色を","こたえ":"答え","もんだい":"問題","もん":"問","つかった":"使った","あわせ":"合わせ","あつめ":"集め","しらべ":"調べ","わけ":"分け","つくる":"作る","かんがえ":"考え","よむ":"読む","かいて":"書いて","かこう":"書こう","てがき":"手書き","いれ":"入れ","もじ":"文字","あたらしい":"新しい","おなじ":"同じ","ひらい":"開い","ひらく":"開く","つぎ":"次","ぜんぶ":"全部","おわり":"終わり","でるかな":"出るかな","でてくる":"出てくる","いまは":"今は","もういちど":["もう一度","もう一ど"],"なおし":"直し","なおそう":"直そう","まちがい":["間違い","間ちがい"],"まちがえ":["間違え","間ちがえ"],"じゅんびちゅう":"じゅんび中","くりあがり":"くり上がり","くりさがり":"くり下がり","やきゅう":"野球","すいえい":"水泳","きゅう":"球","ばしょ":"場所","ほうていしき":[],"しき":"式"};
-const KRE=new RegExp(Object.keys(KD).sort((a,b)=>b.length-a.length).join('|')+'|[0-9]じ','g');
-function kanjiOK(w,g){const ok=KJ.slice(1,g+1).join('');for(const ch of w)if(/[\u4e00-\u9fff]/.test(ch)&&!ok.includes(ch))return false;return true}
-function J(t){const g=Math.min(3,Math.max(1,S.set.grade||1));return t.replace(KRE,m=>{if(/^[0-9]じ$/.test(m))return kanjiOK('時',g)?m[0]+'時':m;const v=KD[m];const alts=Array.isArray(v)?v:[v];for(const a of alts)if(kanjiOK(a,g))return a;return m})}
-function jWalk(n){if(n.nodeType===3){const t=J(n.data);if(t!==n.data)n.data=t;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;for(const c of n.childNodes)jWalk(c)}
+/* ---------- 学年別の漢字（学年別漢字配当表 2020年度〜, 1〜6年 1026字） ----------
+ 子どもが読む文字は、表示の直前にここを通る（#app の中身はすべて自動）。
+ ・KDL の1行＝「漢字の多い書き方/…/ひらがな」。その学年までに習う漢字だけでできた一番左の形にそろえる。
+ ・まだ習わない漢字だけの言葉は、ひらがなの形にもどす。
+ ・3年生からは、ことばの間の空白（分かち書き）をつめる。
+ ・点検：kjAudit(gr) が、その学年で習っていない漢字の残りを返す。 */
+const KJ=["", "一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六", "引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話", "悪安暗医委意育員院飲運泳駅央横屋温化荷界開階寒感漢館岸起期客究急級宮球去橋業曲局銀区苦具君係軽血決研県庫湖向幸港号根祭皿仕死使始指歯詩次事持式実写者主守取酒受州拾終習集住重宿所暑助昭消商章勝乗植申身神真深進世整昔全相送想息速族他打対待代第題炭短談着注柱丁帳調追定庭笛鉄転都度投豆島湯登等動童農波配倍箱畑発反坂板皮悲美鼻筆氷表秒病品負部服福物平返勉放味命面問役薬由油有遊予羊洋葉陽様落流旅両緑礼列練路和", "愛案以衣位茨印英栄媛塩岡億加果貨課芽賀改械害街各覚潟完官管関観願岐希季旗器機議求泣給挙漁共協鏡競極熊訓軍郡群径景芸欠結建健験固功好香候康佐差菜最埼材崎昨札刷察参産散残氏司試児治滋辞鹿失借種周祝順初松笑唱焼照城縄臣信井成省清静席積折節説浅戦選然争倉巣束側続卒孫帯隊達単置仲沖兆低底的典伝徒努灯働特徳栃奈梨熱念敗梅博阪飯飛必票標不夫付府阜富副兵別辺変便包法望牧末満未民無約勇要養浴利陸良料量輪類令冷例連老労録", "圧囲移因永営衛易益液演応往桜可仮価河過快解格確額刊幹慣眼紀基寄規喜技義逆久旧救居許境均禁句型経潔件険検限現減故個護効厚耕航鉱構興講告混査再災妻採際在財罪殺雑酸賛士支史志枝師資飼示似識質舎謝授修述術準序招証象賞条状常情織職制性政勢精製税責績接設絶祖素総造像増則測属率損貸態団断築貯張停提程適統堂銅導得毒独任燃能破犯判版比肥非費備評貧布婦武復複仏粉編弁保墓報豊防貿暴脈務夢迷綿輸余容略留領歴", "胃異遺域宇映延沿恩我灰拡革閣割株干巻看簡危机揮貴疑吸供胸郷勤筋系敬警劇激穴券絹権憲源厳己呼誤后孝皇紅降鋼刻穀骨困砂座済裁策冊蚕至私姿視詞誌磁射捨尺若樹収宗就衆従縦縮熟純処署諸除承将傷障蒸針仁垂推寸盛聖誠舌宣専泉洗染銭善奏窓創装層操蔵臓存尊退宅担探誕段暖値宙忠著庁頂腸潮賃痛敵展討党糖届難乳認納脳派拝背肺俳班晩否批秘俵腹奮並陛閉片補暮宝訪亡忘棒枚幕密盟模訳郵優預幼欲翌乱卵覧裏律臨朗論"];
+const KJG={};KJ.forEach((s,g)=>{for(const c of s)KJG[c]=g});
+const KDL0=`年生/ねんせい
+学年/がくねん
+学習/がくしゅう
+中学生/ちゅうがくせい
+高校/こうこう
+左/ひだり
+右/みぎ
+大き/おおき
+小さ/ちいさ
+少し/すこし
+多い/おおい
+少なく/すくなく
+見る/みる
+見られる/みられる
+日/にち
+何人/なんにん
+人/にん
+何時間/なんじかん
+何時半/なんじはん
+何時/なんじ
+何分間/なんぷんかん
+何分/なんぷん
+何分の/なんぶんの
+何番目/なんばんめ
+何本/なんぼん
+番目/ばんめ
+一番/いちばん
+本/ほん
+小数点/しょうすうてん
+頂点/ちょう点/ちょうてん
+点/てん
+数/かず
+数え/かぞえ
+計算/けいさん
+たし算/たしざん
+ひき算/ひきざん
+かけ算/かけざん
+わり算/わりざん
+筆算/ひっ算/ひっさん
+時計/とけい
+時間/じかん
+時刻/時こく/じこく
+図形/ずけい
+分数/ぶんすう
+小数/しょうすう
+数字/すうじ
+直角三角形/ちょっかくさんかくけい
+!二等辺三角形/にとうへんさんかくけい
+正三角形/せいさんかくけい
+三角形/さんかくけい
+三角/さんかく
+四角形/しかくけい
+四角/しかく
+長方形/ちょうほうけい
+正方形/せいほうけい
+直角/ちょっかく
+面積/面せき/めんせき
+面/めん
+長さ/ながさ
+長い/ながい
+重さ/おもさ
+表/ひょう
+秒/びょう
+分/ふん
+分/ぷん
+!半径/はんけい
+!直径/ちょっけい
+半/はん
+午前/ごぜん
+午後/ごご
+前/まえ
+円/えん
+万/まん
+形/かたち
+色を/いろを
+答え/こたえ
+問題/もんだい
+問/もん
+使った/つかった
+合わせ/あわせ
+集め/あつめ
+調べ/しらべ
+分け/わけ
+作る/つくる
+考え/かんがえ
+読む/よむ
+書いて/かいて
+書こう/かこう
+手書き/てがき
+入れ/いれ
+文字/もじ
+新しい/あたらしい
+同じ/おなじ
+開い/ひらい
+開く/ひらく
+次/つぎ
+全部/ぜんぶ
+終わり/おわり
+出るかな/でるかな
+出てくる/でてくる
+今は/いまは
+もう一度/もう一ど/もういちど
+直し/なおし
+直そう/なおそう
+間違い/間ちがい/まちがい
+間違え/間ちがえ/まちがえ
+じゅんび中/じゅんびちゅう
+くり上がり/くりあがり
+くり下がり/くりさがり
+野球/やきゅう
+水泳/すいえい
+球/きゅう
+場所/ばしょ
+ほうていしき
+式/しき
+えんぴつ
+はこぶ
+とくい
+くるま
+こうもく
+ちょうせん
+真ん中/まん中/まんなか
+出やすさ/でやすさ
+考え方/考えかた/かんがえかた
+上げると/あげると
+下の/したの
+消す/けす
+以上/いじょう
+合格/ごうかく
+届かなかった/とどかなかった
+単元/たんげん
+復習/ふくしゅう
+何個/何こ/なんこ
+何枚/何まい/なんまい
+何円/なんえん
+箱/はこ
+入った/はいった
+入って/はいって
+入る/はいる
+図鑑/図かん/ずかん
+解くと/とくと
+解いて/といて
+解こう/とこう
+仲間/なかま
+経験値/経験ち/けいけんち
+正解/正かい/せいかい
+全問/ぜんもん
+来るよ/くるよ
+来たら/きたら
+来ました/きました
+回に/かいに
+必ず/かならず
+出るよ/でるよ
+出る/でる
+外れる/はずれる
+外す/はずす
+の方へ/のかたへ
+記録/きろく
+設定/せってい
+一覧/いちらん
+赤い/あかい
+青い/あおい
+白い/しろい
+黒い/くろい
+花が/はなが
+花を/はなを
+花は/はなは
+乗って/のって
+乗る/のる
+食べると/たべると
+食べる/たべる
+食べ/たべ
+買います/かいます
+買うと/かうと
+買う/かう
+持って/もって
+持つ/もつ
+配ります/くばります
+配ると/くばると
+配れる/くばれる
+配る/くばる
+残り/のこり
+動く/うごく
+光る/ひかる
+子ども/こども
+泳ぐ/およぐ
+戦士/せんし
+持ち上げる/もちあげる
+飛ぶ/とぶ
+頭/あたま
+走る/はしる
+言う/いう
+教えて/おしえて
+岩の/いわの
+体/からだ
+空を/そらを
+海を/うみを
+進む/すすむ
+起こす/おこす
+止める/とめる
+伝説/でんせつ
+未来/みらい
+最強/さいきょう
+支える/ささえる
+守り/まもり
+最大/さいだい
+交代/こうたい
+最高/さいこう
+姿/すがた
+確かめ/たしかめ
+!対称/たいしょう
+!軸/じく
+!四捨五入/ししゃごにゅう
+!仮分数/かぶんすう
+!垂直/すいちょく
+!頂角/ちょうかく
+!密度/みつど
+!割合/わりあい
+!最頻値/さいひんち
+!水素/すいそ
+!ホウ素/ほうそ
+!炭素/たんそ
+!窒素/ちっそ
+!酸素/さんそ
+!フッ素/ふっそ
+!ケイ素/けいそ
+!硫黄/いおう
+!塩素/えんそ
+!亜鉛/あえん
+!鉄/てつ
+!銅/どう
+!ヒ素/ひそ
+!臭素/しゅうそ
+!水銀/すいぎん
+!銀/ぎん
+!ヨウ素/ようそ
+!白金/はっきん
+!鉛/なまり
+中間テスト/中かんテスト/ちゅうかんテスト
+期末テスト/きまつテスト
+比べる/くらべる
+比べ/くらべ
+忘れずに/わすれずに
+簡単/かんたん
+移す/うつす
+移る/うつる
+迷ったら/まよったら
+増える/ふえる
+増え/ふえ
+切り捨て/切りすて
+少ない/すくない
+高い/たかい
+高さ/たかさ
+書くよ/かくよ
+読もう/よもう
+読みやすい/よみやすい
+区切って/くぎって
+細かい/こまかい
+向かい合う/むかいあう
+間の/あいだの
+動かす/うごかす
+先に/さきに
+組み合わせ/くみあわせ
+やり方/やりかた
+順番/じゅんばん
+求め/もとめ
+表す/あらわす
+表し/あらわし
+使って/つかって
+使う/つかう
+何を/なにを
+遠い/とおい
+道のり/みちのり
+分母/ぶん母/ぶんぼ
+分子/ぶん子/ぶんし
+おうちの方へ/おうちのかたへ
+の一覧/のいちらん
+何人/なん人
+値段/ねだん
+本引ける/本ひける
+縦が/たてが
+縦の/たての
+縦 × 横/たて × 横`.split('\n');
+const KDL=KDL0.map(l=>{const r=l[0]==='!';const fs=(r?l.slice(1):l).split('/');fs.ruby=r;return fs});
+const isK=c=>/[\u4e00-\u9fff]/.test(c);
+function kanjiOK(w,g){for(const ch of w)if(isK(ch)&&!(KJG[ch]<=g))return false;return true}
+const KF={};for(const fs of KDL)for(const f of fs){if(!fs.ruby&&[...f].some(isK)&&[...f].length<2)continue;if(!KF[f])KF[f]=fs}
+const KNUM={'じはん':'時半','じ':'時','こ':'個','まい':'枚','ふん':'分','ぷん':'分','びょう':'秒','ほん':'本','ぼん':'本','ぽん':'本','にん':'人','えん':'円','ばんめ':'番目','まん':'万','かい':'回','ど':'度','ばい':'倍','ねん':'年','がつ':'月','にち':'日','じかん':'時間','ふんかん':'分間','ぷんかん':'分間','だい':'台','さつ':'冊','ねんせい':'年生','わり':'割'};
+const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const KRE=new RegExp('(?<=[0-9□])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?![あいうえおかきくけこさしすせそたちつてなぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
+const JC='ぁ-んァ-ヶー\u4e00-\u9fff々、。「」？！・（）';
+const KSP=new RegExp(`(?<=[${JC}])[ ](?=[${JC}0-9])|(?<=[0-9A-Za-z%\\]）)])[ ](?=[${JC}])`,'g');
+const KSR=new RegExp(`(?<=[${JC}]) (?=\u0001)|(?<=\u0003) (?=[${JC}0-9])`,'g');
+let kjGr=1;
+function J(t,g){g=g||kjGr;
+ t=t.replace(KRE,(m,o,s)=>{
+  if(KNUM[m]&&/[0-9□]/.test(s[o-1]||'')){const k=KNUM[m];return kanjiOK(k,g)?k:m}
+  if(m==='なん')return kanjiOK('何',g)?'何':m;
+  const fs=KF[m];if(!fs)return m;const kana=![...m].some(isK);
+  if(kana&&/[ぁ-ん]/.test(s[o-1]||''))return m;
+  if(fs.ruby)return kanjiOK(fs[0],g)?fs[0]:'\u0001'+fs[0]+'\u0002'+fs[fs.length-1]+'\u0003';
+  for(const f of fs)if(kanjiOK(f,g))return f;
+  if(kana&&!fs.ruby)return m;
+  return fs.ruby?'\u0001'+fs[0]+'\u0002'+fs[fs.length-1]+'\u0003':fs[fs.length-1]});
+ if(g>=3)t=t.replace(KSP,'').replace(KSR,'');
+ return t}
+function kjAudit(g,t){const o=[];for(const ch of t)if(isK(ch)&&!(KJG[ch]<=g))o.push(ch);return o}
+function jWalk(n){if(n.nodeType===3){let t=J(n.data);if(t===n.data)return;
+  if(t.includes('\u0001')){const pe=n.parentNode;if(!pe||pe.closest&&pe.closest('svg')){n.data=t.replace(/\u0001[^\u0002]*\u0002([^\u0003]*)\u0003/g,'$1');return}
+   const fr=document.createDocumentFragment();t.split(/(\u0001[^\u0003]*\u0003)/).forEach(x=>{if(!x)return;if(x[0]==='\u0001'){const [b,r]=x.slice(1,-1).split('\u0002'),e=document.createElement('ruby');e.setAttribute('data-nokj','');e.append(b);const rt=document.createElement('rt');rt.textContent=r;e.append(rt);fr.append(e)}else fr.append(x)});
+   pe.replaceChild(fr,n);return}
+  n.data=t;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA'||n.hasAttribute('data-nokj'))return;for(const c of n.childNodes)jWalk(c)}
 const jObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')jWalk(m.target);else m.addedNodes.forEach(jWalk)}});
 /* ---------- タイトルロゴ（描き起こし） ---------- */
 function lgSamp(d){const t=d.match(/[MLHVQ]|-?[\d.]+/g);let i=0,x=0,y=0,pts=[];const n=()=>+t[i++];
@@ -1121,14 +1438,18 @@ const KG={
 '6|データの 調べ方':['平均値 = 合計 ÷ 個数。','中央値は 小さい順に 並べた ときの まん中の 値、最頻値は いちばん 多く 出てくる 値だよ。','中央値を 求める ときは、まず 小さい順に 並べよう。'],
 '6|文章問題':['6年間で 学んだ 考え方（割合・比・速さ など）を 使う 問題だよ。','問題文を 2回 読んで、図や 線分図に して から 式を 立てよう。','答えの 見当を つけてから 計算すると、まちがいに 気づきやすいよ。']};
 const kgKey=L=>L.gr+'|'+L.u;
-function kangae(key,go){const t=KG[key];if(!t){if(go!=null)startSet(go);return}const [gr,u]=key.split('|');
+function kangae(key,go){const t=KG[key];if(!t){if(go!=null)startSet(go);return}const [gr,u]=key.split('|');kjNext=+gr;
  show('kangae',`<div class="kg"><p class="kgk">${gr}ねんせい・かんがえかた</p><h2>${esc(u)}</h2><ul>${t.map(x=>`<li${/^(れい|例)：/.test(x)?' class="kgex"':''}>${lineHTML(x,()=>'□')}</li>`).join('')}</ul>
  <div class="acts">${go!=null?`<button class="pri" data-go="${go}">わかった！ はじめる</button>`:''}<button class="sec" data-act="home">ホームへ</button></div></div>`)}
 /* ---------- views ---------- */
 let view='home',D=null,tick=null,homeGr=null;
 const app=$('#app'),homeBtn=$('#homeBtn');
 jObs.observe(app,{childList:true,subtree:true,characterData:true});
-function show(v,html){view=v;clearInterval(tick);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
+let kjNext=null;
+function kjFor(v){if(v==='gate'||v==='parent')return 6;if(kjNext!=null){const g=kjNext;kjNext=null;return g}
+ if(D&&['drill','mark','result','reward'].includes(v)){if(D.lv==='test'){const t=D.test&&testById(D.test.id);if(t)return t.gr}else{const L=typeof D.lv==='number'?LV[D.lv]:lvById(D.lv);if(L)return L.gr}}
+ return homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))}
+function show(v,html){view=v;clearInterval(tick);kjGr=kjFor(v);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
 function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=S.set.grade&&!mastered(i))cur=i});return cur<0?last:cur}
 function home(){
  tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
@@ -1142,7 +1463,7 @@ function home(){
   <div class="hxg n${shw.length}">${shw.map((c,k)=>`<button class="hxc" ${mOf(c)?`data-mon="${EC.indexOf(c)}"`:'disabled'}><span class="hxf">${mimg(c,'x')}</span>${mOf(c)?`<span class="hxn">${esc(c.m)} <b>Lv.${mOf(c).lv}</b></span>`:''}</button>`).join('')||art(CH[12])}</div>
  </div>
  <div class="hxt">
-  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
+  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr" data-nokj>算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
   <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.gr}ねんせい・${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
    <p class="chips">${nt?`<span>${nt.us.length}こうもく</span><span>1こうもく ${TQ}もん</span><span>9わりで ごうかく</span>`:`<span>${L.gr}ねんせい</span><span>${S.set.per}もん</span>`}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
    <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-go="${cur}">スタート</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
