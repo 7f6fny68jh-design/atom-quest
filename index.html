@@ -419,6 +419,15 @@ html{background:#2346c0}
 .kg li:before{content:"";position:absolute;left:4px;top:.55em;width:14px;height:14px;border-radius:50%;background:#ffd23f;box-shadow:0 0 0 3px #fff3c4}
 .kg li.kgex{background:#eef3ff;border-radius:14px;padding:10px 14px 10px 40px;color:#1f3fd6}.kg li.kgex:before{left:14px;top:1.05em;background:#1f3fd6;box-shadow:none}
 .kg .acts{margin-top:20px}.kg .sec{color:#1f3fd6;border-color:#c9d6ff}
+
+/* 本人ロゴ（画像）に合わせた見た目 */
+.wm .lgo{width:min(100%,600px);filter:drop-shadow(0 8px 18px rgba(10,30,140,.35))}
+@media (max-width:700px){.wm .lgo{width:min(100%,430px)}}
+.wm .wr{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif!important;font-weight:800!important;background:linear-gradient(180deg,#fffaf0 0,#ffe7a6 55%,#f2c04e 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;filter:drop-shadow(0 1px 0 #7a3f12) drop-shadow(0 2px 6px rgba(10,30,120,.5));margin-bottom:-6px!important}
+.wm .wr:before,.wm .wr:after{background:linear-gradient(90deg,transparent,#f2c04e)!important;height:2px}
+.wm .wr:after{background:linear-gradient(90deg,#f2c04e,transparent)!important}
+.hwm .lgh{height:34px!important;width:auto;filter:drop-shadow(0 2px 4px rgba(10,30,120,.4))}
+.hwm small{font-family:"Shippori Mincho B1",serif;color:#ffe7a6;-webkit-text-fill-color:#ffe7a6}
 </style>
 </head>
 <body>
@@ -1118,7 +1127,7 @@ function home(){
   ${shw[0]?`<button class="hxl" ${mOf(shw[0])?`data-mon="${EC.indexOf(shw[0])}"`:'disabled'}>${mimg(shw[0],0)}${mOf(shw[0])?`<span class="hxn">${esc(shw[0].m)} <b>Lv.${mOf(shw[0]).lv}</b></span>`:''}</button>`:art(CH[12])}
  </div>
  <div class="hxt">
-  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span>${logoSVG({id:"lgH",cls:"lgo"})}</h2>
+  <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
   <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.gr}ねんせい・${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
    <p class="chips">${nt?`<span>${nt.us.length}こうもく</span><span>1こうもく ${TQ}もん</span><span>9わりで ごうかく</span>`:`<span>${L.gr}ねんせい</span><span>${S.set.per}もん</span>`}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
    <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-go="${cur}">スタート</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
@@ -1437,7 +1446,7 @@ document.addEventListener('keydown',e=>{
  else if(e.key==='Enter'){e.preventDefault();primary()}
 });
 homeBtn.onclick=()=>home();
-{const h=document.querySelector('.hwm');if(h)h.innerHTML='<small>算数ドリル</small>'+logoSVG({orbit:false,id:'lgS',cls:'lgh'})}
+{const h=document.querySelector('.hwm');if(h)h.innerHTML='<small>算数ドリル</small><img class="lgh" src="img/logo-s.webp" alt="エレメンティア">'}
 home();
 
 /* ---------- account sync ---------- */
