@@ -384,6 +384,23 @@ html{background:#2346c0}
 .wm .wl{font-family:"Shippori Mincho B1","Hiragino Mincho ProN",serif;font-weight:800;letter-spacing:.06em;font-size:clamp(34px,5vw,68px)}
 @media (max-width:700px){.wm .wl{font-size:clamp(32px,10vw,52px)}}
 .set .r small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+
+.tcard{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;text-align:left;padding:16px 20px;border-radius:20px;background:linear-gradient(120deg,rgba(255,210,63,.28),rgba(255,255,255,.08) 60%);border:1.5px solid rgba(255,214,90,.7);box-shadow:var(--sh);color:#fff}
+.tcard .tk{font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:22px;color:#ffe08a}
+.tcard .tn{font-size:13px;color:#e3ebff;font-weight:700}
+.tcard b{font-size:14px;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tok{background:#22c55e;color:#fff}.tnw,.tpr{background:#ffd23f;color:#1a1300}.trv{background:#ff5a1f;color:#fff}.tlk,.tgr{background:rgba(255,255,255,.16);color:#e3ebff}
+.tcard.lock{opacity:.7;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3)}.tcard.lock .tk{color:#e3ebff}
+.tcard.done{background:linear-gradient(120deg,rgba(34,197,94,.3),rgba(255,255,255,.08) 60%);border-color:rgba(134,239,172,.8)}
+@media (max-width:600px){.tcard{grid-template-columns:1fr}.tcard b{justify-self:start}}
+.unit h3 em.rv{background:#ff5a1f;color:#fff}
+.tview h2{margin-top:6px}
+.tsecs{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.ts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh)}
+.ts .tu{font-weight:900;font-size:18px;display:grid}.ts .tu small{font-size:13px;color:var(--sub);font-weight:500}
+.ts .tact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ts b{font-size:14px;border-radius:999px;padding:4px 12px}
+.ts.ok{border-color:rgba(134,239,172,.6)}.ts.rev{border-color:rgba(255,140,90,.8)}
 </style>
 </head>
 <body>
@@ -741,10 +758,10 @@ function tone(fs){try{AC=AC||new (window.AudioContext||window.webkitAudioContext
 
 /* ---------- storage ---------- */
 const KEY='sansu-drill-v1';
-const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],mon:{},party:[],set:{per:20,reward:true,all:false,input:'pen',grade:2}});
+const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],mon:{},party:[],set:{per:20,reward:true,all:false,input:'pen',grade:2,rep:0,trep:2}});
 const norm=j=>{const d=def();const s=Object.assign(d,j);s.set=Object.assign(def().set,j.set||{});s.ec=s.ec||{};s.set.per=20;
  if(!s.ecm){let n=Object.values(s.col||{}).filter(Boolean).length;const pool=EC.filter(c=>!s.ec[c.s]);while(n-->0&&pool.length){const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];s.ec[c.s]=1;s.ecLast=c.s}s.ecm=1}
- s.mon=s.mon||{};s.party=(s.party||[]).filter(x=>s.mon[x]);
+ s.tst=s.tst||{};s.mon=s.mon||{};s.party=(s.party||[]).filter(x=>s.mon[x]);
  if(!s.monm){for(const c of EC){const k=s.ec[c.s]||0;if(k&&!s.mon[c.s]){s.mon[c.s]={lv:1,xp:0};let x=(k-1)*15*c.r;const m=s.mon[c.s];while(x>0&&m.lv<MX){const need=8*m.lv+m.lv*m.lv-m.xp;if(x>=need){x-=need;m.lv++;m.xp=0}else{m.xp+=x;x=0}}}}s.monm=1}
  if(!s.party.length){const ks=Object.keys(s.mon);if(s.ecLast&&s.mon[s.ecLast])ks.unshift(s.ecLast);s.party=[...new Set(ks)].slice(0,3)}
  return s};
@@ -769,10 +786,39 @@ const PF=5;
 const CORE_U=new Set(['いくつと いくつ','たしざん（1）','ひきざん（1）','たしざん（2）','ひきざん（2）','3つの かずの けいさん','たしざんの ひっさん','ひきざんの ひっさん','3けたに なる ひっさん','けいさんの くふう','かけざん（1）','かけざん（2）','ぶんすう','たしざんと ひきざんの ひっさん','かけざんの きまり','わりざん','あまりの ある わりざん','かけざんの ひっさん（1）','かけざんの ひっさん（2）','□を つかった しき','しょうすう','ぶんしょうもんだい']);
 const LIGHT_U=new Set(['なんばんめ','かたち','とけい（1）','とけい（2）','かさの たんい','はこの かたち','ひょうと グラフ','じこくと じかん','ぼうグラフ']);
 const exam=()=>S.set.course==='exam',tierOf=l=>!exam()?'mid':CORE_U.has(l.u)?'core':LIGHT_U.has(l.u)?'light':'mid';
-const pfNeed=l=>({core:8,mid:5,light:1})[tierOf(l)];
+const pfNeed=l=>S.set.rep>0?S.set.rep:({core:8,mid:5,light:1})[tierOf(l)];
 const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
 const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
-const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||(LV[i].gr===S.set.grade&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
+const played=i=>((S.lv[LV[i].id]||{}).plays||0)>0;
+const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||played(i)||(LV[i].gr===S.set.grade&&!testBlock(i)&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
+/* ---------- 中間テスト・期末テスト ---------- */
+const TQ=10;
+function tests(gr){const us=units(gr),h=Math.ceil(us.length/2);return [{id:'g'+gr+'m',gr,kind:'中間テスト',us:us.slice(0,h).map(u=>u.n),after:h-1},{id:'g'+gr+'e',gr,kind:'期末テスト',us:us.slice(h).map(u=>u.n),after:us.length-1}]}
+const testById=id=>{const g=+id[1];return (tests(g)||[]).find(t=>t.id===id)};
+const tOf=id=>S.tst[id]||(S.tst[id]={sec:{}});
+const uStages=(gr,u)=>LV.map((l,i)=>l.gr===gr&&l.u===u?i:-1).filter(i=>i>=0);
+const tAvail=t=>S.set.all||t.gr<S.set.grade||t.us.every(u=>uStages(t.gr,u).every(mastered));
+const tDone=t=>{const T=S.tst[t.id];return !!(T&&T.pass)};
+const secSt=(t,u)=>{const sc=((S.tst[t.id]||{}).sec||{})[u];if(!sc)return 'todo';if(sc.ok)return 'ok';return (sc.rv||0)>=S.set.trep?'retry':'rev'};
+function testBlock(i){const l=LV[i];if(S.set.all||l.gr!==S.set.grade)return false;const t=tests(l.gr)[0];if(t.us.includes(l.u))return false;const T=S.tst[t.id]||{};return !(T.pass||T.grand)}
+function tMigrate(){if(S.tstm)return;const g=S.set.grade,t=tests(g)[0];if(LV.some((l,i)=>l.gr===g&&!t.us.includes(l.u)&&played(i)))tOf(t.id).grand=true;S.tstm=1;save()}
+function nextTest(){for(const t of tests(S.set.grade)){if(tDone(t))continue;const T=S.tst[t.id]||{};if(T.grand)continue;if(tAvail(t))return t;return null}return null}
+function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const u of t.us)if(secSt(t,u)==='rev'||secSt(t,u)==='retry')r.add(u);return r}
+function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
+ const mN=t.us.filter(u=>uStages(t.gr,u).every(mastered)).length;
+ const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}たんげん マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
+ return `<button class="tcard${done?' done':''}${av?'':' lock'}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}><span class="tk">${t.kind}</span><span class="tn">${t.us.length}たんげん・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
+function testView(id){const t=testById(id);if(!t){home();return}const T=S.tst[t.id]||{};const done=tDone(t);
+ show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2><p class="note">こうもくごとに ${TQ}もん。ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。</p>
+ ${done?'<p class="msg">ごうかく！ つぎの たんげんに すすめるよ</p>':''}
+ <ul class="tsecs">${t.us.map(u=>{const st=secSt(t,u),sc=(T.sec||{})[u]||{},ls=uStages(t.gr,u),ok=tAvail(t)||T.grand;
+  const low=ls.slice().sort((a,b)=>pfOf(a)-pfOf(b))[0];
+  return `<li class="ts ${st}"><span class="tu">${esc(u)}${sc.best!=null?`<small>さいこう ${sc.best} / ${TQ}</small>`:''}</span>${st==='ok'?'<b class="tok">ごうかく</b>':st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
+ <div class="acts"><button class="sec" data-act="home">ホームへ</button></div></div>`)}
+function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;const ls=uStages(t.gr,u);if(!ls.length)return;
+ S.sid++;const items=[],keys=new Set();let k=0,tries=0;
+ while(items.length<TQ&&tries++<400){const L=LV[ls[k%ls.length]];const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p);k++}
+ shuffleArr(items);save();D={lv:'test',test:{id,u,kind:t.kind},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
 const revCount=()=>Object.keys(S.rev).length;
 const starsH=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function units(gr){const us=[];LV.forEach((l,i)=>{if(l.gr!==gr)return;let u=us[us.length-1];if(!u||u.n!==l.u){u={n:l.u,ls:[]};us.push(u)}u.ls.push(i)});return us}
@@ -792,7 +838,7 @@ jObs.observe(app,{childList:true,subtree:true,characterData:true});
 function show(v,html){view=v;clearInterval(tick);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
 function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!unlocked(i))return;last=i;if(cur<0&&l.gr>=S.set.grade&&!mastered(i))cur=i});return cur<0?last:cur}
 function home(){
- const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot();
+ tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
  if(homeGr===null)homeGr=Math.min(3,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
  const shw=[...new Set([...S.party,'Fe','Au','U','Ne','C'])].map(ecBy).filter(c=>c&&NEWART.has(c.s)).slice(0,3);
@@ -805,13 +851,13 @@ function home(){
  </div>
  <div class="hxt">
   <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr">算数ドリル</span><span class="wl">エレメンティア</span></h2>
-  <div class="mis"><p class="mk2">つぎの ミッション</p><p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>
-   <p class="chips"><span>${L.gr}ねんせい</span><span>${S.set.per}もん</span><span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
-   <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
+  <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.gr}ねんせい・${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
+   <p class="chips">${nt?`<span>${nt.us.length}こうもく</span><span>1こうもく ${TQ}もん</span><span>9わりで ごうかく</span>`:`<span>${L.gr}ねんせい</span><span>${S.set.per}もん</span>`}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
+   <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-go="${cur}">スタート</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
  </div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
- `<div class="units">${units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>`).join('')}</div>`}
+ `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
@@ -839,11 +885,11 @@ function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 let strokes=[],cur=null,penSeen=false,recT=null,inMode=S.set.input,cv,ctx,dpr=1,ro=null,vals=[],act=0;
 const curP=()=>D.mode==='fix'?D.items[D.fix[D.fi]]:D.items[D.i];
 function drill(){
- const isFix=D.mode==='fix',p=curP(),L=D.lv==='note'?null:LV[D.lv];
+ const isFix=D.mode==='fix',p=curP(),L=D.lv==='note'||D.lv==='test'?null:LV[D.lv];
  const n=isFix?D.fix.length:D.items.length,pos=isFix?D.fi:D.i;
  vals=p.a.map(()=> '');act=0;strokes=[];HS=null;D.op='';MEMO=null;const hs=inMode==='pen'?hsOf(p):null;
  show('drill',`
- <div class="dtop"><button class="sec" data-act="quit">やめる</button><div class="ttl">${isFix?'なおし':L?`${esc(L.u)}・${esc(L.t)}`:'まちがいノート'}</div><div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<pos?'on':k===pos?'cur':''}"></i>`).join('')}</div><div id="timer"></div></div>
+ <div class="dtop"><button class="sec" data-act="quit">やめる</button><div class="ttl">${isFix?'なおし':D.lv==='test'?`${D.test.kind}・${esc(D.test.u)}`:L?`${esc(L.u)}・${esc(L.t)}`:'まちがいノート'}</div><div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<pos?'on':k===pos?'cur':''}"></i>`).join('')}</div><div id="timer"></div></div>
  <div class="dgrid">
   <div class="qbox" id="qbox">${p.rv&&!isFix?'<span class="qtag">ふくしゅう</span>':''}${isFix?'<span class="qtag">なおし</span>':''}
    ${p.q?`<p class="qp">${esc(p.q)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
@@ -951,19 +997,21 @@ function mark(){
  const its=D.items,n=its.length;let ok=0;
  let sko=0;its.forEach(it=>{it.ok=okOf(it,it.ans,it.opAns);if(it.ok)ok++;else if(it.w&&wChk(it,it.ans,it.opAns).sk)sko++});D.sko=sko;
  D.score=ok;D.fix=its.map((it,i)=>it.ok?-1:i).filter(i=>i>=0);D.fi=0;
- const need=Math.ceil(n*.9);D.pass=D.lv!=='note';
+ const need=Math.ceil(n*.9);D.pass=D.lv!=='note'&&D.lv!=='test';D.rvMsg='';D.testPass=false;
  for(const it of its){const r=S.rev[it.k];
   if(!it.ok)S.rev[it.k]={k:it.k,lv:it.lv,seed:it.seed,txt:it.txt,a:it.a,miss:((r&&r.miss)||0)+1,last:S.sid};
   else if(r&&r.last<S.sid)delete S.rev[it.k]}
  const sec=Math.round((D.t1-D.t0)/1000);D.sec=sec;D.newClear=false;
- if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);if(D.sko)s.sko=(s.sko||0)+D.sko;
+ if(D.lv==='test'){const t=testById(D.test.id),T=tOf(D.test.id),sc=T.sec[D.test.u]||(T.sec[D.test.u]={});sc.best=Math.max(sc.best||0,ok);D.secOk=ok>=need;if(D.secOk)sc.ok=true;else if(!sc.ok){sc.rv=0;sc.fail=(sc.fail||0)+1}if(t&&!T.pass&&t.us.every(u=>(T.sec[u]||{}).ok)){T.pass=true;D.testPass=true}}
+ else if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);if(D.sko)s.sko=(s.sko||0)+D.sko;
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
-  if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}}
- D.xp=gainXP(ok,n);S.hist.unshift({d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
- const L=D.lv==='note'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
+  if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}
+  if(ok>=need)for(const t of tests(L.gr)){if(!t.us.includes(L.u))continue;const sc=((S.tst[t.id]||{}).sec||{})[L.u];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
+ D.xp=gainXP(ok,n);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
+ const L=D.lv==='note'||D.lv==='test'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
  const okS=`<svg class="mk" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="23" pathLength="1"/></svg>`,ngS=`<svg class="mk" viewBox="0 0 60 60"><path d="M12 30L24 46L50 10" pathLength="1"/></svg>`;
  const wide=its.some(it=>!it.big||it.a.length>1);
- const msg=D.lv==='note'?(ok===n?'パーフェクト！':'まちがえた ところを なおそう'):ok===n?'パーフェクト！ 100てん！ カードが 2まい もらえるよ':'まちがえた ところを なおしたら クリア！ カードが 1まい もらえるよ';
+ const msg=D.lv==='test'?(D.secOk?`${ok}もん せいかい！ 9わり いじょうで ごうかく！`:`9わり（${need}もん）に あと ${need-ok}もん。ふくしゅう してから もういちど ちょうせん しよう`):D.lv==='note'?(ok===n?'パーフェクト！':'まちがえた ところを なおそう'):ok===n?'パーフェクト！ 100てん！ カードが 2まい もらえるよ':'まちがえた ところを なおしたら クリア！ カードが 1まい もらえるよ';
  show('mark',`<h2>まるつけ</h2>
  <div class="sheet">
   <div class="score"><b>${ok} / ${n}</b><span>じかん ${mm(sec)}${goal?`（めやす ${mm(goal)}）${sec<=goal?' はやい！':''}`:''}</span></div>
@@ -973,14 +1021,15 @@ function mark(){
  <div class="acts">${D.fix.length?`<button class="pri" data-act="fix">なおしを する（${D.fix.length}もん）</button>`:`<button class="pri" data-act="finish">つぎへ</button>`}</div>`);
  setTimeout(()=>tone(ok===n?[523,659,784,1047]:[523,659]),300);
 }
-function finish(){if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
+function finish(){if(D.lv==='test'){if(D.testPass&&S.set.reward)return reward(2);return result()}if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
 function result(){
+ if(D.lv==='test'){const t=testById(D.test.id);show('result',`<div class="rew"><div class="stage">${art(CH[D.secOk?12:0])}</div><h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?'つぎの たんげんに すすめるよ':`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);return}
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
  show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
  ${partyStrip(D.xp)}
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
- ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}
+ ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}${D.rvMsg?`<p class="msg">${D.rvMsg}</p>`:''}
  <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
  <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):`<button class="pri" data-go="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`}<button class="sec" data-act="home">ホームへ</button></div></div>`);
 }
@@ -1034,12 +1083,16 @@ function parent(){
  <h3>苦手な問題（まちがいノート ${revCount()}問）</h3>
  ${weak.length?`<ul class="nlist">${weak.map(r=>`<li>${revLine(r)}<small>答え ${esc((r.a||[]).map(fmt).join('、'))}・${esc((lvById(r.lv)||{}).u||'')}・まちがい ${r.miss||1}回・次回に出題</small></li>`).join('')}</ul>`:'<p class="note">いまは苦手な問題はありません。</p>'}
  <h3>最近のセット</h3>
- ${H.length?`<ul class="nlist">${H.slice(0,20).map(x=>{const L=lvById(x.lv),d=new Date(x.d);return `<li>${x.ok} / ${x.n}<small>${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}・${L?esc(L.u+' '+L.t):'まちがいノート'}・${fmtMin(x.sec)}</small></li>`}).join('')}</ul>`:'<p class="note">まだ記録がありません。</p>'}
+ ${H.length?`<ul class="nlist">${H.slice(0,20).map(x=>{const L=lvById(x.lv),d=new Date(x.d);return `<li>${x.ok} / ${x.n}<small>${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}・${L?esc(L.u+' '+L.t):x.tn?esc(x.tn):'まちがいノート'}・${fmtMin(x.sec)}</small></li>`}).join('')}</ul>`:'<p class="note">まだ記録がありません。</p>'}
  <p class="note">げんそカード：${ecGot()} / ${EC.length} 枚</p>
+ <h3>中間・期末テスト</h3>
+ <ul class="nlist">${GR.filter(g=>g<=S.set.grade).flatMap(tests).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>
  <h2>設定</h2>
  <div class="set">
   <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}</select></label>
   <label>コース（受験コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>受験コース</option></select></label>
+  <label>ステージ合格に必要な「全問正解」の回数（多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・受験 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
+  <label>テストで9割に届かなかった項目の復習回数（その単元で9割以上のセットを何回やったら再テストできるか）<select id="sTrep">${[1,2,3,4,5].map(v=>`<option value="${v}" ${S.set.trep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
   <label>ごほうび げんそカード（クリアでカードを1枚）<input type="checkbox" id="sRew" ${S.set.reward?'checked':''}></label>
   <label>すべてのステージを選べるようにする<input type="checkbox" id="sAll" ${S.set.all?'checked':''}></label>
   <label>最初の入力方法<select id="sIn"><option value="pen" ${S.set.input==='pen'?'selected':''}>手書き（タッチペン・指）</option><option value="key" ${S.set.input==='key'?'selected':''}>ボタン</option></select></label>
@@ -1052,6 +1105,8 @@ function parent(){
  <p class="note">保存先：${dbDoc?'このClaudeアカウント（同じアカウントでログインすれば、保護者のスマホなど別の端末からも記録を確認できます）':'この端末のブラウザ'}</p>`);
  $('#sGr').onchange=e=>{S.set.grade=+e.target.value;homeGr=null;save()};
  $('#sCo').onchange=e=>{S.set.course=e.target.value;save()};
+ $('#sRep').onchange=e=>{S.set.rep=+e.target.value;save()};
+ $('#sTrep').onchange=e=>{S.set.trep=+e.target.value;save()};
  $('#sRew').onchange=e=>{S.set.reward=e.target.checked;save()};
  $('#sAll').onchange=e=>{S.set.all=e.target.checked;save()};
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
@@ -1077,6 +1132,8 @@ app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.go!==undefined){startSet(+b.dataset.go);return}
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
+ if(b.dataset.tu!==undefined){startTest(b.dataset.tid,b.dataset.tu);return}
+ if(b.dataset.test!==undefined){testView(b.dataset.test);return}
  if(b.dataset.card!==undefined){cardView(+b.dataset.card);return}
  if(b.dataset.ec!==undefined){ecView(+b.dataset.ec);return}
  if(b.dataset.mon!==undefined){monView(+b.dataset.mon);return}
