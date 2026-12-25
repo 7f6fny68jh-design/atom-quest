@@ -250,7 +250,7 @@ h3.ph{margin:10px 0 0}
 .opk{display:inline-flex;gap:4px;vertical-align:middle;margin:0 4px}
 .opk button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:22px;font-weight:900;cursor:pointer}
 .opk button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.edesc{margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(31,91,255,.08);font-size:15px;line-height:1.7;font-weight:700}.edesc b{margin-right:2px}
+.edesc{margin:8px 0 12px;padding:10px 14px 12px;border:2px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(10,30,120,.35);font-size:15px;line-height:1.7;font-weight:700}.edesc p{margin:0}.edesc .edh{font-size:13px;color:#ffd84d;letter-spacing:.05em;margin-bottom:4px;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.35)}
 .ln.cmp .opk{gap:10px;margin:0 10px}.ln.cmp .opk button{min-width:76px;height:68px;font-size:34px;border-radius:14px}
 .mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
 .mimg.tr img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
@@ -957,7 +957,7 @@ function monTile(i){const c=EC[i],m=mOf(c),no='No.'+String(c.n).padStart(3,'0');
 function monView(i){const c=EC[i],m=mOf(c);if(!m)return zukan();const st=mStat(c,m.lv),mx=[400,130,130,130],inP=S.party.includes(c.s);
  show('monview',`<div class="mv"><div class="mvpic r${c.r}">${monImg(c,'big')}<span class="rr">${'★'.repeat(c.r)}</span></div>
  <div class="mvt"><p class="kick">No.${String(c.n).padStart(3,'0')}・${esc(c.e)}（${c.s}）・${esc(c.a)}</p><h2>${esc(c.m)}</h2>
- ${ED[c.s]?`<p class="edesc">${esc(edT(ED[c.s],homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))))}</p>`:''}
+ ${ED[c.s]?(g=>`<div class="edesc"><p class="edh">${esc(c.e)}の ${g>=4?'特ちょう':'とくちょう'}</p><p>${esc(edT(ED[c.s],g))}</p></div>`)(homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))):''}
  <p class="lvbig">Lv.<b>${m.lv}</b>${m.lv<MX?`<small>つぎの レベルまで ${xpNeed(m.lv)-m.xp}</small>`:'<small>さいだい レベル！</small>'}</p><div class="xb big"><i style="width:${xpBar(m)}%"></i></div>
  ${S.set.battle===false?'':`<dl class="stats">${st.map((v,k)=>`<dt>${STK[k]}</dt><dd><b>${v}</b><span class="sb"><i style="width:${Math.min(100,v/mx[k]*100)}%"></i></span></dd>`).join('')}</dl>`}
  <div class="acts">${inP?`<button class="sec" data-pt="${i}">パーティから はずす</button>`:`<button class="pri" data-pt="${i}" ${S.party.length>=3?'data-full="1"':''}>パーティに いれる</button>`}<button class="sec" data-ec="${i}">カードを みる</button><button class="sec" data-act="zukan">もどる</button></div>
