@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="アトムクエスト">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="claude:search" content="Atom Quest, a Japanese elementary arithmetic drill app with an anime-style title logo, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
+<meta name="claude:search" content="Atom Quest, a Japanese elementary arithmetic drill app with a dark starry space look, a glossy title and the child's lead monsters on a glowing orbit, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -253,6 +253,98 @@ h3.ph{margin:10px 0 0}
 .mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
 .mimg.tr img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
 .mimg.tr.big{aspect-ratio:4/3}
+/* 見た目の仕上げ：アプリ全体を夜空のゲーム画面に、問題と書く所は白い紙に */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:light-dark(#eef2f8,#080d1f);--ink:light-dark(#111827,#eef2ff);--sub:light-dark(#5b6478,#9fb0d6);--card:light-dark(#ffffff,#131c38);--line:light-dark(#dfe5f0,#26325a);--grid:light-dark(#e4eaf6,#253152);--glass:linear-gradient(180deg,#18234a 0,#111a36 100%);--edge:rgba(160,185,255,.14);--sh:0 1px 0 rgba(255,255,255,.06) inset,0 10px 28px -12px rgba(0,0,0,.7)}
+body{background:radial-gradient(900px 520px at 85% -8%,rgba(46,84,255,.28),transparent 70%),radial-gradient(700px 480px at -12% 38%,rgba(0,170,255,.12),transparent 70%),radial-gradient(1px 1px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 70% 60%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff5,transparent),#080d1f;background-attachment:fixed;background-size:auto,auto,320px 320px,260px 260px,380px 380px,auto}
+header{background:rgba(8,13,31,.78);background-image:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:20;box-shadow:0 8px 24px -16px #000}
+header .in{padding:10px 18px}
+header .brand{color:#ffc400;letter-spacing:.22em;font-size:.72rem}
+header h1{font-size:24px;text-shadow:0 2px 0 #0b1a7a}
+header button{background:rgba(255,255,255,.08);border:1px solid var(--edge);border-radius:999px;padding:6px 18px}
+button{border-radius:14px;transition:transform .12s ease,box-shadow .12s ease,background-color .12s}
+button:not(:disabled):active{transform:translateY(1px) scale(.99)}
+.pri{background:linear-gradient(180deg,#ff7a3d 0,#ff4d14 100%);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 10px 24px -8px rgba(255,90,31,.7);text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.pri:disabled{opacity:1;background:#2a3456;color:#7f8bb0;box-shadow:none;text-shadow:none}
+.sec{border:2px solid var(--edge);background:rgba(255,255,255,.04)}
+main{padding:20px 18px 40px}
+.logo{border-radius:24px;box-shadow:0 0 0 1px var(--edge),0 24px 60px -28px rgba(40,80,255,.8)}
+.hero{border-radius:24px;background:linear-gradient(135deg,#132256 0,#0c1430 100%);box-shadow:0 0 0 1px var(--edge),var(--sh)}
+.hero:before{background:linear-gradient(160deg,#ffd23f 0,#ffb300 100%)}
+.tabs{gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:999px;padding:5px;display:inline-flex;margin:26px 0 16px}
+.tabs button{border:0;border-radius:999px;background:transparent;color:var(--sub);font-size:17px;min-height:44px;padding:6px 20px}
+.tabs button[aria-selected=true]{background:linear-gradient(180deg,#3b5cff,#1f3fd6);color:#fff;box-shadow:0 6px 16px -6px rgba(47,80,255,.9)}
+.units{gap:14px}
+.unit,.set,.kpis div,.nlist li,.rar span,.bars,.future,.zk .mt{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh)}
+.unit{border-radius:20px;padding:14px;gap:10px}
+.unit h3{font-size:17px}
+.unit h3 span{background:linear-gradient(180deg,#ffd23f,#ffb300);color:#1a1300}
+.lv{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-left:0;border-radius:14px;padding:12px 14px 12px 20px;position:relative;overflow:hidden}
+.lv:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);box-shadow:0 0 14px var(--c)}
+.lv:not(.lock):hover{background:rgba(255,255,255,.07)}
+.lv .st i{color:#2d3a63}
+.lv.lock{opacity:.5}.lv.lock:before{background:var(--line);box-shadow:none}
+.more{gap:12px}
+.more button{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh);border-radius:20px}
+.more button svg{filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.dots i{border-radius:2px;background:#26325a}
+.dots i.on{background:#3b82f6;box-shadow:0 0 8px #3b82f6}.dots i.cur{background:var(--or);box-shadow:0 0 8px var(--or)}
+.dtop .ttl{color:#dfe6ff}
+.qbox,.padw,.paperw,.memo,.sheet,.figw{color-scheme:light;--ink:#111827;--sub:#5b6478;--card:#fff;--line:#e3e8f2;--grid:#e6ecf7;color:#111827}
+.qbox{border:0;border-radius:22px;background:linear-gradient(180deg,#fff 0,#f7f9fd 100%);box-shadow:0 0 0 1px rgba(255,255,255,.6) inset,0 18px 40px -18px rgba(0,0,0,.8)}
+.qbox .ab{color:var(--blue)}
+.figw{border:1px solid #e6ebf4;background:#fbfcff}
+.padw,.paperw{border:0;border-radius:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);background-color:#fff}
+.memo{border:1.5px dashed #cdd6e6;background:#fbfcff}
+.memo .mtog{color:#5b6478}.memo canvas{background-color:#fff}
+.kp button,.tools button{background:var(--glass);border:1px solid var(--edge);box-shadow:var(--sh)}
+.kp button{font-family:"Dela Gothic One",sans-serif;font-weight:400;border-radius:18px}
+.sheet{border:0;border-radius:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.rew,.mv{background:linear-gradient(160deg,#16265e 0,#0b1330 100%);border-radius:24px;box-shadow:0 0 0 1px var(--edge),var(--sh)}
+.set{border-radius:20px}.set select{background:#0d1530;border:1px solid var(--edge)}
+.kpis div{border-radius:18px}.kpis b{color:#8fb0ff}
+.bars{border-radius:18px}.bar i{background:linear-gradient(180deg,#ff8a4c,#ff4d14);border-radius:4px 4px 0 0}
+.tbl{background:transparent}.tbl th{color:var(--sub);font-weight:700}
+.scroll:has(.tbl){background:var(--glass);border:1px solid var(--edge);border-radius:18px;padding:4px 8px}
+.zk .mt{border-radius:16px;border:2px solid var(--rc,var(--edge))}
+.zk .mt.lock{background:rgba(255,255,255,.04);border:1px dashed var(--edge)}
+.nlist li{border-radius:16px}
+.rar span{border-radius:14px}
+.opk button{background:#fff;border-color:#dfe5f0;color:#111827}
+.opk button.on{background:var(--blue);color:#fff}
+h2{letter-spacing:.02em}
+
+.hx{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:8px 28px;min-height:440px;padding:28px clamp(20px,4vw,44px);border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 20% 110%,#1b3bbd 0,transparent 55%),radial-gradient(80% 70% at 85% 10%,#16307f 0,transparent 60%),linear-gradient(160deg,#0f1c4d 0,#070c22 100%);box-shadow:0 0 0 1px var(--edge),0 30px 70px -34px rgba(40,80,255,.9)}
+.hx:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 72%,#fffa,transparent),radial-gradient(1.5px 1.5px at 58% 12%,#fffc,transparent),radial-gradient(1px 1px at 88% 64%,#fff9,transparent),radial-gradient(1px 1px at 46% 46%,#fff8,transparent),radial-gradient(2px 2px at 76% 30%,#bfe9ff,transparent)}
+.hxp{position:relative;order:2;height:100%;min-height:340px;display:grid;place-items:center}
+.orb{position:absolute;inset:0;width:100%;height:100%}
+.plat{position:absolute;left:14%;right:14%;bottom:9%;height:15%;border-radius:50%;background:radial-gradient(closest-side,rgba(127,216,255,.55),rgba(127,216,255,.12) 60%,transparent);box-shadow:0 0 0 1.5px rgba(127,216,255,.35) inset}
+.hxl{position:relative;z-index:2;background:none;border:0;padding:0;min-height:0;width:min(78%,360px);display:grid;justify-items:center}
+.hxm{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px rgba(0,0,0,.55))}
+.hxm1,.hxm2{position:absolute;z-index:1;width:min(38%,170px);bottom:16%;opacity:.95;filter:drop-shadow(0 10px 12px rgba(0,0,0,.5)) saturate(.85) brightness(.8)}
+.hxm1{left:0}.hxm2{right:0}
+.hxn{margin-top:-6px;background:rgba(5,9,28,.72);border:1px solid var(--edge);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:900;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hxn b{color:#ffd23f;font-weight:900}
+.hxt{position:relative;z-index:2;display:grid;gap:22px}
+.wm{margin:0;display:grid;line-height:1;font-size:clamp(46px,7.2vw,88px);letter-spacing:.02em;filter:drop-shadow(0 6px 18px rgba(30,70,255,.55))}
+.wm span{background:linear-gradient(180deg,#ffffff 0,#dfe8ff 55%,#9fb6ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm span+span{margin-left:.5em;background:linear-gradient(180deg,#fff1b0 0,#ffd23f 45%,#ff9f1a 100%);-webkit-background-clip:text;background-clip:text}
+.mis{background:rgba(9,15,40,.62);border:1px solid var(--edge);border-radius:22px;padding:18px 20px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;gap:4px}
+.mis p{margin:0}
+.mk2{font-size:13px;font-weight:900;color:#7fd8ff}
+.mu{font-family:"Dela Gothic One",sans-serif;font-size:clamp(26px,3.4vw,36px);line-height:1.15;color:#fff}
+.mtt{font-size:18px;font-weight:900;color:#c9d6ff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px!important}
+.chips span{font-size:13px;font-weight:700;color:#dfe6ff;background:rgba(255,255,255,.07);border:1px solid var(--edge);border-radius:999px;padding:3px 12px}
+.mis .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.mis .pri.big{clip-path:none;border-radius:999px;padding:10px 54px}
+.mis .sec{border-radius:999px}
+@media (max-width:700px){.hx{grid-template-columns:1fr;min-height:0;padding:20px 18px 22px}.hxp{order:0;min-height:250px}.hxl{width:min(62%,250px)}.hxt{text-align:center}.wm{justify-items:center}.wm span+span{margin-left:0}.mis .row,.chips{justify-content:center}}
+.tabs{width:fit-content;max-width:100%;flex-wrap:nowrap}.tabs button{flex:1 1 auto;white-space:nowrap;padding:6px clamp(12px,3vw,20px)}
+header h1{font-style:normal;font-size:20px;letter-spacing:.04em;text-shadow:none}
+.pri{clip-path:none;border-radius:999px}
+.qbox .pri:disabled{background:#e8ecf4;color:#9aa3b8}
+.zk .mt.lock{aspect-ratio:auto;min-height:150px}
 </style>
 </head>
 <body>
@@ -664,10 +756,20 @@ function home(){
  const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot();
  if(homeGr===null)homeGr=Math.min(3,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
- show('home',`${LOGO}
- <section class="hero"><div class="pic">${hc&&mOf(hc)?`<button class="hm r${hc.r}" data-mon="${EC.indexOf(hc)}">${monImg(hc,'big')}<span class="hl">${esc(hc.m)} Lv.${mOf(hc).lv}</span></button>`:art(CH[12])}</div>
-  <div class="ht"><p class="kick">つぎの ミッション</p><h2>${esc(L.u)}<br><span>${esc(L.t)}</span></h2><p>${L.gr}ねんせい ・ ${S.set.per}もん ・ ${rc?`まちがいノート ${rc}もん たいき中`:'まちがい ゼロ！'}</p>
-  <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div></section>
+ const shw=[...new Set([...S.party,'Fe','Au','U','Ne','C'])].map(ecBy).filter(c=>c&&NEWART.has(c.s)).slice(0,3);
+ const mimg=(c,k)=>`<img class="hxm hxm${k}" src="img/n/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}">`;
+ show('home',`<section class="hx">
+ <div class="hxp" aria-hidden="false"><svg class="orb" viewBox="0 0 400 300" aria-hidden="true"><defs><radialGradient id="hxg"><stop offset="0" stop-color="#5b7cff" stop-opacity=".55"/><stop offset="1" stop-color="#5b7cff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="150" r="150" fill="url(#hxg)"/><g fill="none" stroke-width="1.5"><ellipse cx="200" cy="150" rx="185" ry="58" transform="rotate(-14 200 150)" stroke="#7fd8ff" stroke-opacity=".5"/><ellipse cx="200" cy="150" rx="175" ry="52" transform="rotate(18 200 150)" stroke="#ffd23f" stroke-opacity=".4"/></g><circle cx="27" cy="190" r="5" fill="#7fd8ff"/><circle cx="364" cy="88" r="4" fill="#ffd23f"/></svg>
+  <div class="plat"></div>
+  ${shw[1]?mimg(shw[1],1):''}${shw[2]?mimg(shw[2],2):''}
+  ${shw[0]?`<button class="hxl" ${mOf(shw[0])?`data-mon="${EC.indexOf(shw[0])}"`:'disabled'}>${mimg(shw[0],0)}${mOf(shw[0])?`<span class="hxn">${esc(shw[0].m)} <b>Lv.${mOf(shw[0]).lv}</b></span>`:''}</button>`:art(CH[12])}
+ </div>
+ <div class="hxt">
+  <h2 class="wm" aria-label="アトム・クエスト"><span>アトム</span><span>クエスト</span></h2>
+  <div class="mis"><p class="mk2">つぎの ミッション</p><p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>
+   <p class="chips"><span>${L.gr}ねんせい</span><span>${S.set.per}もん</span><span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
+   <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
+ </div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
  `<div class="units">${units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>`).join('')}</div>`}
