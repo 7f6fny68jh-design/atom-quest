@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>アトム・クエスト｜N-z Lab</title>
+<title>算数ドリル ELEMENTIA｜N-z Lab</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f3fd6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="アトムクエスト">
+<meta name="apple-mobile-web-app-title" content="ELEMENTIA">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<meta name="claude:search" content="Atom Quest, a Japanese elementary arithmetic drill app with a dark starry space look, a glossy title and the child's lead monsters on a glowing orbit, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
+<meta name="claude:search" content="Sansu Drill ELEMENTIA (formerly Atom Quest), a Japanese elementary arithmetic drill app with a bright blue sky-and-space look, a glossy title and the child's lead monsters on a glowing orbit, for grades 1 to 3, organized by curriculum units such as addition, subtraction, times tables, clocks, length and volume units, shapes, graphs, fractions and decimals. Children answer short sets by handwriting digits with a stylus or by keypad, get red-pen marking, redo mistakes, and missed problems come back later. Passing a set earns a collectible element animal card for one of 118 chemical elements, drawn by rarity from R1 to R5 and kept in a card album, a battle mode lets a party of three collected animals attack enemies when sums are solved, and a press-and-hold parent page shows progress charts and weak problems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0d1220);--ink:light-dark(#111827,#e8edf7);--sub:light-dark(#5b6478,#9aa6bf);--card:light-dark(#ffffff,#171f33);--line:light-dark(#d5dcea,#2a3550);--blue:#1f3fd6;--blued:#132a99;--or:#ff5a1f;--ord:#c2410c;--yl:#ffc400;--red:#e11d48;--grid:light-dark(#dbe3f3,#253152)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -345,10 +345,45 @@ header h1{font-style:normal;font-size:20px;letter-spacing:.04em;text-shadow:none
 .pri{clip-path:none;border-radius:999px}
 .qbox .pri:disabled{background:#e8ecf4;color:#9aa3b8}
 .zk .mt.lock{aspect-ratio:auto;min-height:150px}
+/* 明るめの色味 */
+:root{--card:light-dark(#ffffff,#2547b8);--line:light-dark(#dfe5f0,#4a68cc);--sub:light-dark(#5b6478,#c9d6ff);--glass:linear-gradient(180deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.08) 100%);--edge:rgba(255,255,255,.24);--sh:0 1px 0 rgba(255,255,255,.18) inset,0 12px 28px -14px rgba(6,20,80,.55)}
+body{background:radial-gradient(900px 560px at 85% -10%,rgba(120,200,255,.55),transparent 70%),radial-gradient(800px 520px at -10% 40%,rgba(80,140,255,.45),transparent 70%),linear-gradient(180deg,#3d6bef 0,#2a52d6 40%,#2346c0 100%);background-attachment:fixed}
+header{background:rgba(28,58,180,.72);border-bottom:1px solid rgba(255,255,255,.2)}
+.hx{background:radial-gradient(120% 90% at 20% 110%,#4f8bff 0,transparent 55%),radial-gradient(80% 70% at 85% 10%,#6fc3ff 0,transparent 60%),linear-gradient(160deg,#3360f0 0,#1d3db8 100%);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 30px 60px -30px rgba(10,30,120,.8)}
+.mis{background:rgba(18,40,140,.45);border-color:rgba(255,255,255,.28)}
+.mk2{color:#bff0ff}
+.lv{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14)}
+.lv:not(.lock):hover{background:rgba(255,255,255,.18)}
+.lv .ex{color:#d7e2ff}.lv .st i{color:rgba(255,255,255,.28)}
+.lv .st small{color:#d7e2ff}
+.dots i{background:rgba(255,255,255,.28)}
+.zk .mt.lock{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.3)}.zk .mt.lock .q{color:rgba(255,255,255,.75)}
+.rew,.mv{background:linear-gradient(160deg,#3360f0 0,#1d3db8 100%)}
+.set select{background:rgba(10,30,110,.5)}
+.pri:disabled{background:rgba(255,255,255,.18);color:rgba(255,255,255,.6)}
+.qbox .pri:disabled{background:#e8ecf4;color:#9aa3b8}
+.tabs{background:rgba(255,255,255,.12)}.tabs button{color:#e3ebff}
+.tabs button[aria-selected=true]{background:#fff;color:#1f3fd6;box-shadow:0 6px 16px -6px rgba(0,0,40,.5)}
+.unit h3 em.light{background:rgba(255,255,255,.2);color:#fff}
+/* ELEMENTIAロゴ */
+body{background-attachment:scroll}
+html{background:#2346c0}
+.hwm{font-family:"Cinzel",serif!important;font-weight:900!important;font-size:21px!important;letter-spacing:.16em!important;background:linear-gradient(180deg,#fff 0,#ffe7a3 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm{display:grid;gap:10px;filter:drop-shadow(0 6px 18px rgba(10,30,140,.55))}
+.wm .wl{font-family:"Cinzel",serif;font-weight:900;font-size:clamp(44px,6.6vw,80px);letter-spacing:.08em;line-height:1;background:linear-gradient(180deg,#ffffff 0,#fff3c4 46%,#ffc93a 54%,#ffe9a0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.wm .wr{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:clamp(14px,1.6vw,17px);letter-spacing:.6em;background:none;-webkit-text-fill-color:#e6eeff;color:#e6eeff;margin:0;padding-left:.3em;display:flex;align-items:center;gap:12px}
+.wm .wr:before,.wm .wr:after{content:"";height:1px;flex:1;max-width:60px;background:linear-gradient(90deg,transparent,#ffe08a)}
+.wm .wr:after{background:linear-gradient(90deg,#ffe08a,transparent)}
+.pm{background:rgba(18,40,140,.55)}
+@media (max-width:700px){.wm .wr{justify-content:center}}
+.hwm small{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;margin-right:10px;-webkit-text-fill-color:#e6eeff;vertical-align:3px}
+.wm .wr{letter-spacing:.5em;font-size:clamp(16px,1.9vw,20px)}
+.wm .wl{font-size:clamp(34px,5.2vw,76px);letter-spacing:.05em;white-space:nowrap}
+@media (max-width:700px){.wm .wl{font-size:clamp(34px,11vw,60px)}}
 </style>
 </head>
 <body>
-<header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1>アトム<b>・クエスト</b></h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
+<header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>ELEMENTIA</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
 <script src="battle.js"></script>
 <script>
@@ -607,7 +642,7 @@ function ecard(i,big){const c=EC[i],k=S.ec[c.s]||0,no='No.'+String(c.n).padStart
 const LOGO=(()=>{const T=(x,y,s,len,t,extra)=>`<text x="${x}" y="${y}" font-size="${s}" textLength="${len}" lengthAdjust="spacingAndGlyphs" ${extra}>${t}</text>`;
  const word=(x,y,s,len,t)=>T(x+7,y+9,s,len,t,'fill="#03061a" stroke="#03061a" stroke-width="26" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="#0b1240" stroke="#0b1240" stroke-width="24" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"')+T(x,y,s,len,t,'fill="url(#lgG)" stroke="#ff3d00" stroke-width="1.5"')+T(x,y,s,len,t,'fill="url(#lgH)"');
  let rays='';for(let k=0;k<24;k++)rays+=`<path d="M450 140L${450+700*Math.cos(k*Math.PI/12-.06)} ${140+700*Math.sin(k*Math.PI/12-.06)}L${450+700*Math.cos(k*Math.PI/12+.06)} ${140+700*Math.sin(k*Math.PI/12+.06)}Z"/>`;
- return `<div class="logo"><svg viewBox="0 0 900 280" role="img" aria-label="アトム・クエスト">
+ return `<div class="logo"><svg viewBox="0 0 900 280" role="img" aria-label="ELEMENTIA">
 <defs><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6a8"/><stop offset=".45" stop-color="#ffd000"/><stop offset=".55" stop-color="#ff9d00"/><stop offset="1" stop-color="#ff4d00"/></linearGradient>
 <linearGradient id="lgH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -765,7 +800,7 @@ function home(){
   ${shw[0]?`<button class="hxl" ${mOf(shw[0])?`data-mon="${EC.indexOf(shw[0])}"`:'disabled'}>${mimg(shw[0],0)}${mOf(shw[0])?`<span class="hxn">${esc(shw[0].m)} <b>Lv.${mOf(shw[0]).lv}</b></span>`:''}</button>`:art(CH[12])}
  </div>
  <div class="hxt">
-  <h2 class="wm" aria-label="アトム・クエスト"><span>アトム</span><span>クエスト</span></h2>
+  <h2 class="wm" aria-label="算数ドリル ELEMENTIA"><span class="wr">算数ドリル</span><span class="wl">ELEMENTIA</span></h2>
   <div class="mis"><p class="mk2">つぎの ミッション</p><p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>
    <p class="chips"><span>${L.gr}ねんせい</span><span>${S.set.per}もん</span><span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
    <div class="row"><button class="pri big" data-go="${cur}">スタート</button>${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
