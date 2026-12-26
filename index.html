@@ -474,6 +474,10 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 .tfoe.down img{transform:scale(.4) rotate(20deg);opacity:.15;filter:brightness(3);transition-delay:1.6s}
 .tbat .tfoe{text-align:left}.tbat{display:grid;justify-items:center;gap:6px;margin:0 auto 8px}.tbat .tfoe{width:min(560px,100%)}.tbm{margin:0;font-weight:900;font-size:17px}.tbm .zg{font-style:normal;color:#ff5a1f}
 .tcard:has(.tci){grid-template-columns:auto minmax(0,1fr)}.tcard .tci{grid-row:1/4;width:84px;height:84px;object-fit:contain}.tcard:has(.tci)>:not(.tci){grid-column:2}.tcard:has(.tci)>b{justify-self:start}.tcard.lock .tci{filter:grayscale(1) brightness(.4)}
+.zkt{display:flex;gap:10px;margin:0 0 14px}.zkt button{min-height:44px}
+.zk.fz .fzc{cursor:default}.zk.fz .fzc img{width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(circle at 50% 60%,#ffffff22,transparent 70%)}
+.tfp{display:block;font-size:13px;font-weight:800;color:var(--sub,#5b6478)}.tfoe .tfp{color:#dfe6ff;font-size:14px}.tfp rt{font-size:.62em}
+.zk.fz small .zt{margin-left:6px}
 </style>
 </head>
 <body>
@@ -1176,10 +1180,10 @@ function tMigrate(){if(S.tstm>=2)return;const g=S.set.grade,old=S.tstm||Object.k
 function nextTest(){for(const t of tests(S.set.grade)){if(tDone(t))continue;const T=S.tst[t.id]||{};if(T.grand)continue;if(tAvail(t))return t;return null}return null}
 function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const k of t.us)if(secSt(t,k)==='rev'||secSt(t,k)==='retry')t.sec[k].forEach(u=>r.add(u));return r}
 /* テストの あいて：学期末は 上位、学年末は ボス。学年ごとに ちがう。ごうかく したあと もういちど うけると、べつの あいてが でる */
-const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02','e03','e08'];
+const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16','e32','e40','e41','e44'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02','e03','e08'];
 function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%BOSSES.length]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
 const tFoe=t=>battle&&S.set.battle!==false&&battle.ene?battle.ene(tFoeId(t)):null;
-function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}<small data-nokj>${battle.city(f.k,f.y)}</small></b>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
+function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp" data-nokj>${battle.place(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
@@ -1200,8 +1204,9 @@ function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;co
 function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const f=battle.ene(D.test.fid);if(!f)return;
  const n=t.us.length,okA=t.us.filter(k=>secSt(t,k)==='ok').length,b=D.test.again||D.test.wasOk?1:1-D.test.okB/n,a=D.test.again||D.test.wasOk?(D.secOk?0:Math.max(.08,1-ok/need)):1-okA/n;
  const pm=S.party.map(ecBy).filter(Boolean),best=pm.map(c=>zMul(zOf(c),f.z)),hi=Math.max(...best,1),lo=Math.min(...best,1);
- let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${esc(f.n)}を たおした！`:`${esc(f.n)}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
+ let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${esc(f.n)}を たおして ゲット！`:`${esc(f.n)}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
   for(const c of pm){const x=Math.round(10*zMul(zOf(c),f.z)),r=addXP(c.s,x),e=(D.xp||[]).find(l=>l.s===c.s);if(e&&r){e.to=r.to;e.x+=x}}
+  if(a<=0){const G=S.foes||(S.foes={});G[f.id]=(G[f.id]||0)+1}
   if(D.test.again){const T=tOf(t.id);T.again=(T.again||0)+1}}
  else msg=`${esc(f.n)}は まだ げんき！ ${lo<1&&hi<=1?'ぞくせいも ふりだった。':''}ふくしゅう してから もういちど ちょうせん しよう`;
  D.tb={f,b,a,msg}}
@@ -1880,7 +1885,13 @@ function reward(k){
 
 /* ---------- other screens ---------- */
 function zukan(){const got=ecGot();
- show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2><h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div>${S.set.battle===false?'':zRule()}<div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
+ show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2>${battle&&S.set.battle!==false?`<div class="zkt"><button class="pri" data-act="zukan">なかま</button><button class="sec" data-act="foes">てき ${foeGot()} / ${battle.list().length}</button></div>`:''}<h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div>${S.set.battle===false?'':zRule()}<div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
+const foeGot=()=>Object.keys(S.foes||{}).filter(k=>S.foes[k]>0).length;
+const RK={boss:'ボス',upper:'上位',mid:'中級',low:'下位'};
+/* てき ずかん：バトルや テストで たおした てきを あつめる。県庁所在地の ある 都道府県も のる */
+function foeZukan(){if(!battle){zukan();return}const O=['boss','upper','mid','low'],L=battle.list().sort((x,y)=>O.indexOf(x.r)-O.indexOf(y.r)),G=S.foes||{};
+ show('zukan',`<h2>てき ずかん　${foeGot()} / ${L.length}</h2><div class="zkt"><button class="sec" data-act="zukan">なかま</button><button class="pri" data-act="foes">てき</button></div><p class="note">ふだんの バトルで たおすと、下位と 中級の てきが ゲットできるよ。上位は 学期末テスト、ボスは 学年末テストで たおすと ゲット！ てきは どれも、都道府県の 県庁所在地が モチーフだよ。</p>${zRule()}
+ <div class="zk fz">${L.map(f=>{const n=G[f.id]||0;return n?`<div class="mt fzc">${'<img src="'+f.img+'" alt="" loading="lazy">'}<b>${esc(f.n)}</b><span class="tfp" data-nokj>${battle.place(f)}</span><small>${RK[f.r]}${zTag(f.z)}　×${n}</small></div>`:`<div class="mt lock"><span class="q">?</span><small>${RK[f.r]}${f.hide?'・じゅんび中':''}</small></div>`}).join('')}</div>`)}
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
@@ -1994,6 +2005,7 @@ app.addEventListener('click',e=>{
  else if(a==='note')note();
  else if(a==='noteGo')startSet('note');
  else if(a==='zukan')zukan();
+ else if(a==='foes')foeZukan();
  else if(a==='battle'){if(battle&&S.set.battle!==false)battle.open()}
  else if(a==='gate')gate();
  else if(a==='home')home();
