@@ -476,7 +476,31 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 .tcard:has(.tci){grid-template-columns:auto minmax(0,1fr)}.tcard .tci{grid-row:1/4;width:84px;height:84px;object-fit:contain}.tcard:has(.tci)>:not(.tci){grid-column:2}.tcard:has(.tci)>b{justify-self:start}.tcard.lock .tci{filter:grayscale(1) brightness(.4)}
 .zkt{display:flex;gap:10px;margin:0 0 14px}.zkt button{min-height:44px}
 .zk.fz .fzc{cursor:default}.zk.fz .fzc img{width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(circle at 50% 60%,#ffffff22,transparent 70%)}
-.tfp{display:block;font-size:13px;font-weight:800;color:var(--sub,#5b6478)}.tfoe .tfp{color:#dfe6ff;font-size:14px}.tfp rt{font-size:.62em}
+.tfp{display:block;font-size:13px;font-weight:800;color:var(--sub,#5b6478)}.tfoe .tfp{color:#dfe6ff;font-size:14px}
+.zk .mt.fzc{align-content:start}
+.tfp .rd,.fvh .rd{display:block}.fvh .rd{font-size:15px;opacity:.9}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;margin-bottom:18px}
+@media(max-width:760px){.fv{grid-template-columns:1fr}}
+.fvc{display:grid;justify-items:center;gap:6px;padding:18px;border-radius:20px;background:radial-gradient(circle at 50% 32%,color-mix(in srgb,var(--a) 55%,transparent),transparent 68%),rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);text-align:center}
+.fvc img{width:min(100%,340px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));animation:fvf 3s ease-in-out infinite}
+@keyframes fvf{50%{transform:translateY(-8px)}}
+.fvc b{font-family:"Dela Gothic One";font-size:30px;line-height:1.2}
+.fvc p{margin:0;font-weight:800}
+.fvh{font-size:18px;line-height:1.5;padding:8px 14px;border-radius:12px;background:rgba(0,0,0,.22)}
+.fvm{padding:14px 14px 10px;border-radius:20px;background:#0d2a66;border:1px solid rgba(255,255,255,.22)}
+.fvt{font-weight:800;margin:0 0 6px;font-size:17px}
+.fvl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:800;margin:8px 0 0;color:#dfe6ff}
+.lg1,.lg2{display:inline-block;width:16px;height:16px;border-radius:4px;background:#ff8a3d}.lg2{border-radius:50%;background:#e8263d;border:2px solid #fff;margin-left:10px}
+.jpm{width:100%;height:auto;display:block}
+.jpm path{fill:#5f86c9;stroke:#0d2a66;stroke-width:1.1;stroke-linejoin:round}
+.jpm path.on{fill:#ff8a3d}
+.jpm path.top{stroke:#fff;stroke-width:2.4;animation:fvp 1.4s ease-in-out infinite}
+@keyframes fvp{50%{fill:#ffd24a}}
+.jpm .ib{fill:none;stroke:#8fb0ea;stroke-width:1.5;stroke-dasharray:5 4}
+.jpm .cp{fill:#e8263d;stroke:#fff;stroke-width:2.5}
+.jpm .rg{fill:none;stroke:#ff4d5e;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:fvr 1.6s ease-out infinite}
+@keyframes fvr{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fvc img,.jpm path.top,.jpm .rg{animation:none}}.tfp rt{font-size:.62em}
 .zk.fz small .zt{margin-left:6px}
 </style>
 </head>
@@ -1183,7 +1207,7 @@ function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const k of 
 const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16','e32','e40','e41','e44'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02','e03','e08'];
 function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%BOSSES.length]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
 const tFoe=t=>battle&&S.set.battle!==false&&battle.ene?battle.ene(tFoeId(t)):null;
-function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp" data-nokj>${battle.place(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
+function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
@@ -1891,7 +1915,9 @@ const RK={boss:'ボス',upper:'上位',mid:'中級',low:'下位'};
 /* てき ずかん：バトルや テストで たおした てきを あつめる。県庁所在地の ある 都道府県も のる */
 function foeZukan(){if(!battle){zukan();return}const O=['boss','upper','mid','low'],L=battle.list().sort((x,y)=>O.indexOf(x.r)-O.indexOf(y.r)),G=S.foes||{};
  show('zukan',`<h2>てき ずかん　${foeGot()} / ${L.length}</h2><div class="zkt"><button class="sec" data-act="zukan">なかま</button><button class="pri" data-act="foes">てき</button></div><p class="note">ふだんの バトルで たおすと、下位と 中級の てきが ゲットできるよ。上位は 学期末テスト、ボスは 学年末テストで たおすと ゲット！ てきは どれも、都道府県の 県庁所在地が モチーフだよ。</p>${zRule()}
- <div class="zk fz">${L.map(f=>{const n=G[f.id]||0;return n?`<div class="mt fzc">${'<img src="'+f.img+'" alt="" loading="lazy">'}<b>${esc(f.n)}</b><span class="tfp" data-nokj>${battle.place(f)}</span><small>${RK[f.r]}${zTag(f.z)}　×${n}</small></div>`:`<div class="mt lock"><span class="q">?</span><small>${RK[f.r]}${f.hide?'・じゅんび中':''}</small></div>`}).join('')}</div>`)}
+ <div class="zk fz">${L.map(f=>{const n=G[f.id]||0;return n?`<button class="mt fzc" data-foe="${f.id}">${'<img src="'+f.img+'" alt="" loading="lazy">'}<b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span><small>${RK[f.r]}${zTag(f.z)}　×${n}</small></button>`:`<div class="mt lock"><span class="q">?</span><small>${RK[f.r]}${f.hide?'・じゅんび中':''}</small></div>`}).join('')}</div>`)}
+function foeView(id){const f=battle.list().find(x=>x.id===id);if(!f){foeZukan();return}const n=(S.foes||{})[id]||0;
+ show('foeview',`<div class="fv"><div class="fvc" style="--a:${f.c[0]};--b:${f.c[1]}"><img src="${f.img}" alt="${esc(f.n)}"><b>${esc(f.n)}</b><p>${RK[f.r]}${zTag(f.z)}　ゲット ×${n}</p><p class="fvh">${battle.habit(f)}</p></div><div class="fvm"><p class="fvt">ここに すんでいるよ</p>${battle.mapSvg(f)}<p class="fvl"><span class="lg1"></span>すんでいる 都道府県　<span class="lg2"></span>県庁所在地</p></div></div><div class="acts center"><button class="pri" data-act="foes">てき ずかんに もどる</button></div>`)}
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
@@ -1984,6 +2010,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.kg!==undefined){const [g,u]=b.dataset.kg.split('|'),ls=LV.map((l,i)=>l.gr==g&&l.u===u&&unlocked(i)?i:-1).filter(i=>i>=0);kangae(b.dataset.kg,ls.length?(ls.find(i=>!mastered(i))??ls[0]):null);return}
  if(b.dataset.tu!==undefined){startTest(b.dataset.tid,b.dataset.tu);return}
  if(b.dataset.test!==undefined){testView(b.dataset.test);return}
+ if(b.dataset.foe!==undefined){foeView(b.dataset.foe);return}
  if(b.dataset.card!==undefined){cardView(+b.dataset.card);return}
  if(b.dataset.ec!==undefined){ecView(+b.dataset.ec);return}
  if(b.dataset.mon!==undefined){monView(+b.dataset.mon);return}
