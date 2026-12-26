@@ -500,7 +500,19 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 .jpm .cp{fill:#e8263d;stroke:#fff;stroke-width:2.5}
 .jpm .rg{fill:none;stroke:#ff4d5e;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:fvr 1.6s ease-out infinite}
 @keyframes fvr{from{transform:scale(.3);opacity:1}to{transform:scale(1.7);opacity:0}}
-@media(prefers-reduced-motion:reduce){.fvc img,.jpm path.top,.jpm .rg{animation:none}}.tfp rt{font-size:.62em}
+.tpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(820px,100%)}.tpair .tfoe{max-width:none;margin:6px 0 12px}
+@media(max-width:620px){.tpair{grid-template-columns:1fr}}
+.tbat .tpair{margin:0 auto}
+.tfoe.ult{max-width:760px;width:100%;flex-direction:column;text-align:center;background:radial-gradient(circle at 50% 38%,#ffcf5a66,transparent 62%),linear-gradient(#2a1450,#0f1a3d);border:2px solid #ffd24a;box-shadow:0 0 28px #ffb40080}
+.tfoe.ult img,.tfoe.big.ult img{width:min(520px,82vw);height:auto;aspect-ratio:1;animation:ulf 3.2s ease-in-out infinite;filter:drop-shadow(0 0 24px #ffb400aa)}
+.tfoe.ult>div{width:100%;justify-items:center}.tfoe.ult b{font-family:"Dela Gothic One";font-size:34px}.tfoe.ult .tfk{font-size:16px}.tfoe.ult .zt{justify-self:center}.tfoe.ult .bt-bar{width:100%;height:16px}
+.tfoe.ult.down img{animation:none}
+@keyframes ulf{50%{transform:translateY(-10px) scale(1.03)}}
+.fv.ult .fvc{background:radial-gradient(circle at 50% 32%,#ffcf5a88,transparent 66%),linear-gradient(#2a1450,#14205a);border:2px solid #ffd24a}
+.fv.ult .fvc img{width:min(100%,520px)}.fv.ult .fvc b{font-size:38px}
+.fv.ult{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}@media(max-width:760px){.fv.ult{grid-template-columns:1fr}}
+.jpm.all path.top{stroke:#fff;stroke-width:1}
+@media(prefers-reduced-motion:reduce){.tfoe.ult img,.fvc img,.jpm path.top,.jpm .rg{animation:none}}.tfp rt{font-size:.62em}
 .zk.fz small .zt{margin-left:6px}
 </style>
 </head>
@@ -1204,14 +1216,15 @@ function tMigrate(){if(S.tstm>=2)return;const g=S.set.grade,old=S.tstm||Object.k
 function nextTest(){for(const t of tests(S.set.grade)){if(tDone(t))continue;const T=S.tst[t.id]||{};if(T.grand)continue;if(tAvail(t))return t;return null}return null}
 function revUnits(gr){const r=new Set();for(const t of tests(gr))for(const k of t.us)if(secSt(t,k)==='rev'||secSt(t,k)==='retry')t.sec[k].forEach(u=>r.add(u));return r}
 /* テストの あいて：学期末は 上位、学年末は ボス。学年ごとに ちがう。ごうかく したあと もういちど うけると、べつの あいてが でる */
-const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16','e32','e40','e41','e44'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02','e03','e08'];
-function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%BOSSES.length]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
-const tFoe=t=>battle&&S.set.battle!==false&&battle.ene?battle.ene(tFoeId(t)):null;
-function foeBox(f,left,big){if(!f)return '';return `<div class="tfoe${big?' big':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
+/* 1〜6年に ボスが 1体ずつ。1〜5年の 学年末は その学年の ボス。6年の 学期末は ボス2体ずつ（1学期末=1・2年、2学期末=3・4年、3学期末=5・6年の ボス）、6年の 学年末は 最強ボス */
+const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16','e32','e40','e41','e44','e03','e08'],T_BOSS={1:'e01',2:'e05',3:'e07',4:'e06',5:'e04',6:'e02'},BOSSES=['e01','e05','e07','e06','e04','e02'],T_ULT='e48';
+function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.gr===6&&t.year)return T_ULT;if(t.gr===6&&t.k>=1&&t.k<=3)return [T_BOSS[2*t.k-1],T_BOSS[2*t.k]].join(',');if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%(t.gr<6?5:6)]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
+const tFoes=id=>id.split(',').map(x=>battle.ene(x)).filter(Boolean),tFoe=t=>{if(!(battle&&S.set.battle!==false&&battle.ene))return null;const L=tFoes(tFoeId(t));return L.length?L:null};
+function foeBox(f,left,big){if(!f)return '';const L=Array.isArray(f)?f:[f],ul=L[0].r==='ult';if(L.length>1)return `<div class="tpair">${L.map(x=>foeBox(x,left,big)).join('')}</div>`;f=L[0];return `<div class="tfoe${big?' big':''}${ul?' ult':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${ul?'さいきょう ボス':f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
- return `<button class="tcard${done?' done':''}${av?'':' lock'}${t.year?' year':''}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}>${f?`<img class="tci" src="${f.img}" alt="">`:''}<span class="tk">${t.kind}</span><span class="tn">${t.year?'1ねんぶんの まとめ・':''}${t.us.length}こうもく・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
+ return `<button class="tcard${done?' done':''}${av?'':' lock'}${t.year?' year':''}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}>${f?`<img class="tci" src="${f[0].img}" alt="">`:''}<span class="tk">${t.kind}</span><span class="tn">${t.year?'1ねんぶんの まとめ・':''}${t.us.length}こうもく・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
 function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;const T=S.tst[t.id]||{};const done=tDone(t),f=tFoe(t),okN=t.us.filter(u=>secSt(t,u)==='ok').length;
  show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2>${f?foeBox(f,done&&!T.again?0:1-okN/t.us.length,1):''}<p class="note">${t.year?`1ねんかんの まとめ。がっきごとに ${TQ}もん、その がっきの どの たんげんからも でるよ。`:`こうもくごとに ${TQ}もん。`}ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。${f?' ごうかくした こうもくの ぶんだけ、あいてに ダメージ！':''}</p>
  ${done?`<p class="msg">ごうかく！${t.k<3?' つぎの がっきの たんげんに すすめるよ':''} なんどでも うけなおせるよ</p>`:''}
@@ -1225,15 +1238,15 @@ function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;co
  shuffleArr(items);save();const T=tOf(id);D={lv:'test',test:{id,u,kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
 /* テストの バトル：ごうかくした こうもくの ぶんだけ HPが へる。ごうかくは 点数だけで きまり、ぞくせいでは かわらない。
    ぞくせいが ゆうりな なかまには けいけんちの ボーナス（ふりなら すこし へる） */
-function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const f=battle.ene(D.test.fid);if(!f)return;
+function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const fs=tFoes(D.test.fid);if(!fs.length)return;const f=fs[0],fn=fs.map(x=>esc(x.n)).join('と '),zM=c=>Math.max(...fs.map(x=>zMul(zOf(c),x.z)));
  const n=t.us.length,okA=t.us.filter(k=>secSt(t,k)==='ok').length,b=D.test.again||D.test.wasOk?1:1-D.test.okB/n,a=D.test.again||D.test.wasOk?(D.secOk?0:Math.max(.08,1-ok/need)):1-okA/n;
- const pm=S.party.map(ecBy).filter(Boolean),best=pm.map(c=>zMul(zOf(c),f.z)),hi=Math.max(...best,1),lo=Math.min(...best,1);
- let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${esc(f.n)}を たおして ゲット！`:`${esc(f.n)}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
-  for(const c of pm){const x=Math.round(10*zMul(zOf(c),f.z)),r=addXP(c.s,x),e=(D.xp||[]).find(l=>l.s===c.s);if(e&&r){e.to=r.to;e.x+=x}}
-  if(a<=0){const G=S.foes||(S.foes={});G[f.id]=(G[f.id]||0)+1}
+ const pm=S.party.map(ecBy).filter(Boolean),best=pm.map(zM),hi=Math.max(...best,1),lo=Math.min(...best,1);
+ let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${fn}を たおして ゲット！`:`${fn}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
+  for(const c of pm){const x=Math.round(10*zM(c)),r=addXP(c.s,x),e=(D.xp||[]).find(l=>l.s===c.s);if(e&&r){e.to=r.to;e.x+=x}}
+  if(a<=0){const G=S.foes||(S.foes={});for(const x of fs)G[x.id]=(G[x.id]||0)+1}
   if(D.test.again){const T=tOf(t.id);T.again=(T.again||0)+1}}
- else msg=`${esc(f.n)}は まだ げんき！ ${lo<1&&hi<=1?'ぞくせいも ふりだった。':''}ふくしゅう してから もういちど ちょうせん しよう`;
- D.tb={f,b,a,msg}}
+ else msg=`${fn}は まだ げんき！ ${lo<1&&hi<=1?'ぞくせいも ふりだった。':''}ふくしゅう してから もういちど ちょうせん しよう`;
+ D.tb={f:fs,b,a,msg}}
 const revCount=()=>Object.keys(S.rev).length;
 const starsH=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function units(gr){const us=[];LV.forEach((l,i)=>{if(l.gr!==gr||!vis(l))return;let u=us[us.length-1];if(!u||u.n!==l.u){u={n:l.u,ls:[]};us.push(u)}u.ls.push(i)});return us}
@@ -1888,7 +1901,7 @@ function mark(){
 function finish(){if(D.lv==='test'){if(D.testPass&&S.set.reward)return reward(2);return result()}if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
 function result(){
  if(D.lv==='test'){const t=testById(D.test.id),F=D.tb;show('result',`<div class="rew">${F?`<div class="tbat">${foeBox(F.f,F.b)}<p class="tbm">${F.msg}</p></div>`:`<div class="stage">${art(CH[D.secOk?12:0])}</div>`}<h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?(t.k<3?'つぎの がっきの たんげんに すすめるよ':'よく がんばったね！'):`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);
-  if(F)requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=document.querySelector('.tbat .bt-bar i');if(i)i.style.width=Math.round(F.a*100)+'%';if(F.a<=0){const m=document.querySelector('.tbat .tfoe');m&&m.classList.add('down')}}));return}
+  if(F)requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.tbat .bt-bar i').forEach(i=>i.style.width=Math.round(F.a*100)+'%');if(F.a<=0)document.querySelectorAll('.tbat .tfoe').forEach(m=>m.classList.add('down'))}));return}
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
  show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
@@ -1911,13 +1924,13 @@ function reward(k){
 function zukan(){const got=ecGot();
  show('zukan',`<h2>モンスター ずかん　${got} / ${EC.length}</h2>${battle&&S.set.battle!==false?`<div class="zkt"><button class="pri" data-act="zukan">なかま</button><button class="sec" data-act="foes">てき ${foeGot()} / ${battle.list().length}</button></div>`:''}<h3 class="ph">パーティ（${S.party.length} / 3）</h3>${partyStrip()}<p class="note">ドリルを とくと パーティの なかまに けいけんちが はいるよ（1もん せいかいで 3、ぜんもん せいかいで +10）。ミッション クリアで あたらしい なかまが くるよ。おなじ なかまが きたら パワーアップ！ なかまを おすと くわしく みられるよ。</p><div class="rar">${[1,2,3,4,5].map(r=>{const cs=EC.filter(c=>c.r===r);return `<span class="r${r}"><b>R${r}</b>${cs.filter(c=>S.ec[c.s]).length} / ${cs.length}<small>でやすさ ${RATE[r]}%</small></span>`}).join('')}</div>${S.set.battle===false?'':zRule()}<div class="zk">${EC.map((c,i)=>monTile(i)).join('')}</div>`)}
 const foeGot=()=>Object.keys(S.foes||{}).filter(k=>S.foes[k]>0).length;
-const RK={boss:'ボス',upper:'上位',mid:'中級',low:'下位'};
+const RK={ult:'最強ボス',boss:'ボス',upper:'上位',mid:'中級',low:'下位'};
 /* てき ずかん：バトルや テストで たおした てきを あつめる。県庁所在地の ある 都道府県も のる */
-function foeZukan(){if(!battle){zukan();return}const O=['boss','upper','mid','low'],L=battle.list().sort((x,y)=>O.indexOf(x.r)-O.indexOf(y.r)),G=S.foes||{};
- show('zukan',`<h2>てき ずかん　${foeGot()} / ${L.length}</h2><div class="zkt"><button class="sec" data-act="zukan">なかま</button><button class="pri" data-act="foes">てき</button></div><p class="note">ふだんの バトルで たおすと、下位と 中級の てきが ゲットできるよ。上位は 学期末テスト、ボスは 学年末テストで たおすと ゲット！ てきは どれも、都道府県の 県庁所在地が モチーフだよ。</p>${zRule()}
+function foeZukan(){if(!battle){zukan();return}const O=['ult','boss','upper','mid','low'],L=battle.list().sort((x,y)=>O.indexOf(x.r)-O.indexOf(y.r)),G=S.foes||{};
+ show('zukan',`<h2>てき ずかん　${foeGot()} / ${L.length}</h2><div class="zkt"><button class="sec" data-act="zukan">なかま</button><button class="pri" data-act="foes">てき</button></div><p class="note">ふだんの バトルで たおすと、下位と 中級の てきが ゲットできるよ。上位は 学期末テスト、ボスは 学年末テスト（6年は 学期末テストにも 2体ずつ）で たおすと ゲット！ 6年の 学年末テストには 最強ボスが でるよ。てきは どれも、都道府県の 県庁所在地が モチーフだよ。</p>${zRule()}
  <div class="zk fz">${L.map(f=>{const n=G[f.id]||0;return n?`<button class="mt fzc" data-foe="${f.id}">${'<img src="'+f.img+'" alt="" loading="lazy">'}<b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span><small>${RK[f.r]}${zTag(f.z)}　×${n}</small></button>`:`<div class="mt lock"><span class="q">?</span><small>${RK[f.r]}${f.hide?'・じゅんび中':''}</small></div>`}).join('')}</div>`)}
 function foeView(id){const f=battle.list().find(x=>x.id===id);if(!f){foeZukan();return}const n=(S.foes||{})[id]||0;
- show('foeview',`<div class="fv"><div class="fvc" style="--a:${f.c[0]};--b:${f.c[1]}"><img src="${f.img}" alt="${esc(f.n)}"><b>${esc(f.n)}</b><p>${RK[f.r]}${zTag(f.z)}　ゲット ×${n}</p><p class="fvh">${battle.habit(f)}</p></div><div class="fvm"><p class="fvt">ここに すんでいるよ</p>${battle.mapSvg(f)}<p class="fvl"><span class="lg1"></span>すんでいる 都道府県　<span class="lg2"></span>県庁所在地</p></div></div><div class="acts center"><button class="pri" data-act="foes">てき ずかんに もどる</button></div>`)}
+ show('foeview',`<div class="fv${f.r==='ult'?' ult':''}"><div class="fvc" style="--a:${f.c[0]};--b:${f.c[1]}"><img src="${f.img}" alt="${esc(f.n)}"><b>${esc(f.n)}</b><p>${RK[f.r]}${zTag(f.z)}　ゲット ×${n}</p><p class="fvh">${battle.habit(f)}</p></div><div class="fvm"><p class="fvt">${f.r==='ult'?'日本じゅうに すんでいるよ':'ここに すんでいるよ'}</p>${battle.mapSvg(f)}${f.r==='ult'?'<p class="fvl">47都道府県 ぜんぶが すみかだよ</p>':'<p class="fvl"><span class="lg1"></span>すんでいる 都道府県　<span class="lg2"></span>県庁所在地</p>'}</div></div><div class="acts center"><button class="pri" data-act="foes">てき ずかんに もどる</button></div>`)}
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
@@ -2000,7 +2013,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
