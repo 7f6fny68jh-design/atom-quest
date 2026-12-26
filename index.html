@@ -87,6 +87,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .qbox{container-type:inline-size;background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:center;position:relative;border:2px solid var(--line);min-height:250px}
 .qtag{align-self:flex-start;background:var(--red);color:#fff;border-radius:6px;padding:2px 12px;font-size:15px;font-weight:900}
 .qp{margin:0;font-size:21px;font-weight:900;line-height:1.45}
+.figw svg.wide{width:100%;height:auto}
 .figw{background:#fff;border-radius:12px;padding:10px;display:flex;justify-content:center;border:2px solid var(--line)}
 .fig{width:100%;height:auto;max-height:240px}
 .ln{font-size:clamp(26px,8cqi,44px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:wrap;line-height:1.2;font-variant-numeric:tabular-nums;text-align:center}
@@ -507,9 +508,14 @@ function clockF(h,m){let s=`<circle cx="100" cy="100" r="92" fill="#fff" stroke=
  const ha=((h%12)+m/60)*30*Math.PI/180,ma=m*6*Math.PI/180;
  s+=`<line x1="100" y1="100" x2="${N1(100+44*Math.sin(ha))}" y2="${N1(100-44*Math.cos(ha))}" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><line x1="100" y1="100" x2="${N1(100+72*Math.sin(ma))}" y2="${N1(100-72*Math.cos(ma))}" stroke="#1f5bff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="6" fill="#ff5a1f"/>`;
  return svg(200,200,s)}
-function rulerF(mm){const k=2.6,x0=14;let s=`<rect x="${x0}" y="10" width="${N1(mm*k)}" height="22" rx="3" fill="#ffd000" stroke="${INK}" stroke-width="2"/><rect x="4" y="44" width="${120*k+20}" height="58" rx="6" fill="#f6f8fc" stroke="${INK}" stroke-width="2"/>`;
- for(let i=0;i<=120;i++){const x=N1(x0+i*k),l=i%10?(i%5?8:13):20;s+=`<line x1="${x}" y1="44" x2="${x}" y2="${44+l}" stroke="${INK}" stroke-width="${i%10?1:1.8}"/>`;if(i%10===0)s+=`<text x="${x}" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="${INK}">${i/10}</text>`}
- return svg(120*k+28,108,s)}
+/* ものさし：テープの長さに合わせて ものさしを みじかくし（4〜12cm）、そのぶん 目もりを 大きく する。
+   1cmごとに 色を かえ、5mmの 目もりは 長く、テープの はしから 赤い 点線を 目もりまで おろす */
+function rulerF(mm){const L=Math.min(12,Math.max(4,Math.floor(mm/10)+2)),k=Math.min(10,620/(L*10)),x0=20,y=58,W=N1(L*10*k+x0*2),H=150;
+ let s=`<rect x="${x0-12}" y="${y}" width="${N1(L*10*k+24)}" height="76" rx="8" fill="#fffdf2" stroke="${INK}" stroke-width="2.5"/>`;
+ for(let c=0;c<L;c++)if(c%2===0)s+=`<rect x="${N1(x0+c*10*k)}" y="${y+2}" width="${N1(10*k)}" height="44" fill="#e3efff"/>`;
+ for(let i=0;i<=L*10;i++){const x=N1(x0+i*k),l=i%10?(i%5?14:24):36;s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+l}" stroke="${INK}" stroke-width="${i%10?(i%5?1.4:2):2.6}"/>`;if(i%10===0)s+=`<text x="${x}" y="${y+64}" text-anchor="middle" font-size="22" font-weight="800" fill="${INK}">${i/10}</text>`}
+ const e=N1(x0+mm*k);s+=`<rect x="${x0}" y="14" width="${N1(mm*k)}" height="30" rx="4" fill="#ffd000" stroke="${INK}" stroke-width="2.5"/><line x1="${e}" y1="44" x2="${e}" y2="${y+40}" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="${x0}" y1="44" x2="${x0}" y2="${y}" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+ return svg(W,H,s).replace('<svg class="fig"','<svg class="fig wide"')}
 function lineF(start,step,idx){let s=`<line x1="16" y1="50" x2="384" y2="50" stroke="${INK}" stroke-width="3"/>`;
  for(let i=0;i<=10;i++){const x=20+i*36,b=i%5===0;s+=`<line x1="${x}" y1="${b?38:42}" x2="${x}" y2="${b?62:58}" stroke="${INK}" stroke-width="${b?3:2}"/>`;if(b)s+=`<text x="${x}" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="${INK}">${start+i*step}</text>`}
  const x=20+idx*36;s+=`<path d="M${x-9} 12H${x+9}L${x} 30Z" fill="#ff5a1f"/>`;return svg(400,92,s)}
