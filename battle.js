@@ -119,7 +119,7 @@ const CSS=`
 .bt-msg{text-align:center;margin:6px 0 0;min-height:1.4em;font-weight:700;color:#b9c5ea}
 .bt-kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .bt-kp button{min-height:clamp(40px,7vh,72px);font-size:26px;padding:0;background:#24356f;color:#fff}
-.bt-kp .ok{background:#ff5a1f;font-size:clamp(13px,1.7vw,18px);white-space:nowrap}.bt-kp .del{font-size:16px}
+.bt-kp .ok{background:#ff5a1f;font-size:clamp(12px,1.7vw,18px);white-space:normal;line-height:1.1;letter-spacing:-.04em}.bt-kp .del{font-size:16px}
 .bt-over{position:absolute;inset:0;z-index:20;background:#070d28e8;display:grid;place-items:center;padding:18px;overflow:auto;text-align:center}
 .bt-over h2{margin:0 0 6px;font-size:clamp(28px,6vw,52px);line-height:1.1}.bt-over p{margin:0 0 14px}
 .bt-win{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:12px;margin:14px 0 20px;font-weight:900}

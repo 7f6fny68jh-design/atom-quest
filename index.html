@@ -107,6 +107,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .padph{position:absolute;inset:auto 0 10px;text-align:center;color:var(--sub);font-size:14px;pointer-events:none}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kp button{font-size:32px;min-height:72px;border:2px solid var(--line)}
+button{overflow-wrap:anywhere}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .bsil{position:relative;width:min(240px,60vw);aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
 .bsil img{width:100%;height:100%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 14px #7fa8ff) drop-shadow(0 0 2px #cfe0ff);opacity:.92;animation:fvf 3.2s ease-in-out infinite}
@@ -117,7 +118,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .ssb{width:min(460px,100%);background:linear-gradient(160deg,#fffdf3,#fff1c9);color:#16235e;border:3px solid #ffc94a;border-radius:22px;padding:18px 18px 14px;display:grid;gap:8px;text-align:center;box-shadow:0 20px 50px #000a;margin-bottom:env(safe-area-inset-bottom)}
 @media(min-width:701px){.ssh{place-items:center}}
 .ssb h3{margin:0;font-family:"Dela Gothic One",sans-serif;font-size:24px;color:#16235e}.ssu{margin:0;font-weight:900;color:#3d4c8f;font-size:14px}.sss{margin:0;font-size:24px;color:#f5a400}.sss i{font-style:normal;color:#d9cfa8}
-.ssa{display:grid;gap:10px;margin-top:6px}.ssa button{width:100%;white-space:nowrap;min-height:56px;font-size:19px}.ssa .sec{color:#16235e;background:#fff;border:2px solid #16235e33}.ssa .sec:disabled{opacity:.55}
+.ssa{display:grid;gap:10px;margin-top:6px}.ssa button{width:100%;white-space:normal;line-height:1.25;min-height:56px;font-size:clamp(16px,4.8vw,19px);padding:8px 12px}.ssa button small{display:block;font-size:.72em;opacity:.8}.ssa .sec{color:#16235e;background:#fff;border:2px solid #16235e33}.ssa .sec:disabled{opacity:.55}
 .ssa .bt{background:linear-gradient(#ffcf3d,#ff9d00);color:#16235e}
 .ssx{justify-self:center;border:0;background:none;color:#3d4c8f;font:inherit;font-weight:900;padding:6px 14px;min-height:40px}
 .mjump{display:none}
@@ -131,7 +132,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
  .kp button{font-size:22px;min-height:46px;border-radius:12px;padding:0}
  .kp [data-k="1"]{order:1}.kp [data-k="2"]{order:2}.kp [data-k="3"]{order:3}.kp [data-k="4"]{order:4}.kp [data-k="5"]{order:5}.kp [data-k="del"]{order:6}
  .kp [data-k="6"]{order:7}.kp [data-k="7"]{order:8}.kp [data-k="8"]{order:9}.kp [data-k="9"]{order:10}.kp [data-k="0"]{order:11}.kp [data-k="clr"],.kp [data-k="."]{order:12;font-size:15px}
- .tools{gap:6px;flex-wrap:nowrap}.tools button{min-height:40px;font-size:13px;padding:4px 6px;white-space:nowrap;letter-spacing:-.03em}
+ .tools{gap:6px;flex-wrap:nowrap}.tools button{min-height:40px;font-size:13px;padding:4px 6px;white-space:normal;line-height:1.2;min-width:0}
  #memow{scroll-margin-top:76px}
  .inbox{gap:6px}
  .memo.below{margin-top:14px}
@@ -521,7 +522,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 .zk .mt.fzc{align-content:start}
 .zk.tpk .mt{position:relative}.tpn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#ff6a2b;color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 6px #0006}
 .tpg{font-style:normal;color:#ffc400;font-weight:900}.tpw{font-style:normal;color:#9fb0e0}
-.tpa{position:sticky;bottom:10px;z-index:5;justify-content:center;width:fit-content;max-width:100%;margin:14px auto 0;padding:8px;border-radius:999px;background:rgba(10,20,70,.85);box-shadow:0 6px 20px #0008;flex-wrap:nowrap}.tpa button{white-space:nowrap}
+.tpa{position:sticky;bottom:10px;z-index:5;justify-content:center;width:fit-content;max-width:100%;box-sizing:border-box;margin:14px auto 0;padding:8px;border-radius:24px;background:rgba(10,20,70,.85);box-shadow:0 6px 20px #0008;flex-wrap:nowrap;gap:8px}.tpa button{white-space:normal;line-height:1.2;font-size:clamp(14px,4.2vw,18px);padding:8px clamp(10px,3.5vw,24px);min-width:0}
 .tfp .rd,.fvh .rd{display:block}.fvh .rd{font-size:15px;opacity:.9}
 .fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;margin-bottom:18px}
 @media(max-width:760px){.fv{grid-template-columns:1fr}}
@@ -563,7 +564,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798361248"></script>
+<script src="battle.js?v=1798362704"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -829,7 +830,13 @@ const LV=[
  {id:'f3',gr:2,u:'はこの かたち',g:'ずけい',t:'めん・へん・ちょうてん',ex:'めんは □こ',sec:8,f:()=>{const fig=boxF(),dc=cubeF(0,false);return pick([P('□こ',6,{q:'はこの めんは いくつ？',fig}),P('□ほん',12,{q:'はこの へんは なんぼん？',fig}),P('□こ',8,{q:'はこの ちょうてんは いくつ？',fig}),P('□ほん',4,{q:'この はこで、おなじ ながさの へんは なんぼんずつ ある？',fig}),P('□こ',2,{q:'この はこで、おなじ かたちの めんは いくつずつ ある？',fig}),P('□ほん',4,{q:'はこの 1つの めんには、へんが なんぼん ある？',fig}),P('□ほん',3,{q:'はこの 1つの ちょうてんに あつまる へんは なんぼん？',fig}),P('□こ',6,{q:'さいころの かたちの めんは いくつ？',fig:dc}),P('□ほん',12,{q:'さいころの かたちで、おなじ ながさの へんは なんぼん？',fig:dc}),P('□こ',6,{q:'さいころの かたちで、おなじ かたちの めんは いくつ？',fig:dc}),P('□こ',8,{q:'ひごと ねんど玉で はこの かたちを つくります。ねんど玉は なんこ いる？',fig}),P('□ほん',12,{q:'ひごと ねんど玉で さいころの かたちを つくります。ひごは なんぼん いる？',fig:dc}),(()=>{const [a,b,c]=pickN([3,4,5,6,7,8,9],3),q=pick([a,b,c]);return P('□ほん',4,{q:`ひごで この はこの かたちを つくります。${q}cmの ひごは なんぼん いる？`,fig:boxD(a,b,c)})})(),(()=>{const a=R(3,9);return P('□cm',a*12,{q:`${a}cmの ひごで さいころの かたちを つくります。ひごは ぜんぶで なんcm？`,fig:dc})})()])}},
  {id:'wp2',gr:2,u:'ぶんしょうもんだい',g:'かけざん',t:'たしざん・ひきざん・かけざんの しき',ex:'しき □ ◯ □ ＝ □',sec:35,f:()=>wp(2)},
  // ===== 3年 =====
- {id:'m6',gr:3,u:'かけざんの きまり',g:'かけざん',t:'かけざんの きまり',ex:'6 × 7 = 6 × 6 + □',sec:8,f:()=>{const a=R(2,9),b=R(2,9);return one(()=>P(`${a} × ${b} = ${a} × ${b-1} + □`,a),()=>P(`${a} × ${b} = ${b} × □`,a),()=>P(`${a} × 10 = □`,a*10),()=>P(`0 × ${a} = □`,0),()=>P(`${a} × □ = ${a*b}`,b))}},
+ {id:'m6',gr:3,u:'かけざんの きまり',g:'かけざん',t:'かけざんの きまり',ex:'6 × 7 = 6 × 6 + □',sec:8,f:()=>{const a=R(2,9),b=R(2,8),c=R(1,5),s=R(1,b-1);
+ /* 教科書・県の教材に出る形だけ（埼玉県・千葉県・香川県・札幌市の教材で確認） */
+ const F=[()=>P(`${a} × ${b+1} = ${a} × ${b} + □`,a),()=>P(`${a} × ${b} = ${a} × ${b+1} − □`,a),()=>P(`${a} × ${b} = ${b} × □`,a),
+  ()=>P(`${a} × □ = ${a*b}`,b),()=>P(`□ × ${b} = ${a*b}`,a),()=>P(`${a} × ${10+c} = ${a} × 10 + ${a} × □`,c),
+  ()=>P(`${a} × ${b+1} = ${a} × ${s} + ${a} × □`,b+1-s),()=>{const x=R(1,a-1);return P(`${a} × ${b} = ${x} × ${b} + □ × ${b}`,a-x)},
+  ()=>P(`${a} × 10 = □`,a*10),()=>one(()=>P(`0 × ${a} = □`,0),()=>P(`${a} × 0 = □`,0))];
+ return one(...F)}},
  {id:'c4',gr:3,u:'じこくと じかん',g:'とけい',t:'じかんの けいさん',ex:'なんぷんかん？',sec:14,f:()=>{const h=R(1,10),m=R(0,11)*5,d=R(3,11)*5;return one(()=>{const [h2,m2]=clockAns(h*60+m+d);return P('□ふん',d,{q:`${h}じ${m}ふん から ${h2}じ${m2}ふん まで なんぷん？`})},()=>P('1ぷん = □びょう',60),()=>{const s=R(61,179);return P(`${s}びょう = □ふん □びょう`,[Math.floor(s/60),s%60])},()=>P('□じ □ふん',clockAns(h*60+m-d),{q:`${h}じ${m}ふんの ${d}ぷん まえは？`}))}},
  {id:'d1',gr:3,u:'わりざん',g:'わりざん',t:'九九で わりざん',ex:'42 ÷ 6',sec:5,f:()=>{const b=R(2,9),q=R(1,9);return one(()=>div(b*q,b),()=>div(b*q,b),()=>P(`あめ ${b*q}こを ${b}にんで おなじ かずずつ わけると 1にん □こ`,q))}},
  {id:'d5',gr:3,u:'わりざん',g:'わりざん',t:'何十・2けたの わり算',ex:'69 ÷ 3',sec:8,f:()=>{const b=R(2,4),t=R(1,Math.floor(9/b)),o=R(0,Math.floor(9/b)),q=t*10+o;return P(`${b*q} ÷ ${b} = □`,q)}},
@@ -1229,7 +1236,7 @@ const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
 const bOn=()=>!!(battle&&S.set.battle!==false&&S.party.some(s=>S.mon[s])),BPF=3,bPhase=i=>bOn()&&pfNeed(LV[i])>BPF&&pfOf(i)>=BPF&&pfOf(i)<pfNeed(LV[i]);
 function goStage(i){const l=LV[i],s=S.lv[l.id]||{},nU=Object.values(S.rev).filter(r=>{const x=lvById(r.lv);return x&&x.gr===l.gr&&x.u===l.u}).length,bp=bPhase(i);
  document.querySelector('.ssh')?.remove();const d=document.createElement('div');d.className='ssh';d.innerHTML=`<div class="ssb" role="dialog" aria-label="${esc(l.t)}"><p class="ssu">${esc(l.u)}</p><h3>${esc(l.t)}</h3><p class="sss">${pfH(s.pf||0,pfNeed(l))}</p>
- <div class="ssa"><button class="pri" data-go="${i}">${curGr()>=3?'練習開始':'れんしゅう かいし'}</button>${bp?`<button class="pri bt" data-sb="${i}">バトルで ☆を あつめる</button>`:''}<button class="sec" data-nu="${l.gr}|${esc(l.u)}" ${nU?'':'disabled'}>間違いノート${nU?`（${nU}もん）`:'（まちがい なし）'}</button></div><button class="ssx" data-act="ssx" aria-label="とじる">とじる</button></div>`;
+ <div class="ssa"><button class="pri" data-go="${i}">${curGr()>=3?'練習開始':'れんしゅう かいし'}</button>${bp?`<button class="pri bt" data-sb="${i}">バトルで ☆を あつめる</button>`:''}<button class="sec" data-nu="${l.gr}|${esc(l.u)}" ${nU?'':'disabled'}>間違いノート<small>${nU?`${nU}もん`:'まちがいは ないよ'}</small></button></div><button class="ssx" data-act="ssx" aria-label="とじる">とじる</button></div>`;
  app.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.remove()})}
 const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
 const played=i=>((S.lv[LV[i].id]||{}).plays||0)>0;
@@ -1963,10 +1970,10 @@ function mark(){
 }
 function finish(){if(D.lv==='test'){if(D.testPass&&S.set.reward)return reward(2);return result()}if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
 function result(){
- if(D.lv==='test'){const t=testById(D.test.id),F=D.tb;show('result',`<div class="rew">${F?`<div class="tbat">${foeBox(F.f,F.b)}<p class="tbm">${F.msg}</p></div>`:`<div class="stage">${art(CH[D.secOk?12:0])}</div>`}<h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?(t.k<3?'つぎの がっきの たんげんに すすめるよ':'よく がんばったね！'):`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);
+ if(D.lv==='test'){const t=testById(D.test.id),F=D.tb;show('result',`<div class="rew">${F?`<div class="tbat">${foeBox(F.f,F.b)}<p class="tbm">${F.msg}</p></div>`:`<div class="stage">${bossSil()}</div>`}<h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?(t.k<3?'つぎの がっきの たんげんに すすめるよ':'よく がんばったね！'):`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);
   if(F)requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.tbat .bt-bar i').forEach(i=>i.style.width=Math.round(F.a*100)+'%');if(F.a<=0)document.querySelectorAll('.tbat .tfoe').forEach(m=>m.classList.add('down'))}));return}
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
- show('result',`<div class="rew"><div class="stage">${D.lv==='note'?bossSil():art(CH[D.pass?12:0])}</div>
+ show('result',`<div class="rew"><div class="stage">${bossSil()}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
  ${partyStrip(D.xp)}
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
