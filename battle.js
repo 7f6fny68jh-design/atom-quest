@@ -71,7 +71,7 @@ ${FAR}<path d="M0 398Q260 366 500 384T1000 392V600H0z" fill="url(#bt-gr)"/>
 <g fill="#7f9cff" opacity=".35"><ellipse cx="250" cy="500" rx="265" ry="62"/><ellipse cx="790" cy="505" rx="215" ry="54"/></g>${NEAR}</svg>`;
 
 const CSS=`
-.bt{display:grid;grid-template-rows:minmax(250px,1fr) auto auto;height:calc(100dvh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:560px;border-radius:18px;overflow:hidden;background:#0f1a3d;color:#fff;position:relative}
+.bt{display:grid;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);grid-template-rows:minmax(130px,1fr) auto auto;height:calc(100dvh - 104px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:0;border-radius:18px;overflow:hidden;background:#0f1a3d;color:#fff;position:relative}
 .bt .d{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
 .bt-stage{position:relative;overflow:hidden;container-type:size;background:#2443c9}
 .bt-stage>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -95,6 +95,7 @@ const CSS=`
 .bt-fb b small{display:inline-block;margin-left:.55em;padding:0 .45em;border-radius:6px;background:#ffffff1f;font-size:.74em;font-weight:800;color:#dfe6ff;vertical-align:.08em}.bt-fb b small rt{font-size:.62em;color:#c7d2fe}
 .bt .zt{margin-left:.4em;font-size:.72em;vertical-align:.1em}.bt-pc .zt{margin:0 .4em 0 0;font-size:12px}
 .bt-pf{display:block;margin:1px 0 4px;font-size:clamp(12px,1.9cqw,15px);font-weight:800;color:#dfe6ff}.bt-pf rt{font-size:.62em;color:#c7d2fe}
+@media(max-height:620px) and (max-width:700px){.bt-q{font-size:30px!important}.bt-msg{font-size:12px;min-height:1.2em}.bt-party{padding:6px 10px;gap:6px}.bt-pc{padding:3px 6px}.bt-in{gap:4px!important}}
 .bt-sw{font-size:30px;letter-spacing:.08em;color:#ffc400;margin:4px 0}.bt-sw i{font-style:normal;color:#ffffff40}
 .bt-pf .rd{display:inline}
 @container (max-width:640px){.bt-snd{top:auto!important;bottom:6px;right:8px;min-height:34px!important;padding:2px 10px;font-size:12px}.bt-fb{width:60cqw!important}.bt-foe{bottom:16%;width:min(36cqw,52cqh)}.bt-h{--w:min(25cqw,40cqh)}.bt-h0{left:31%;bottom:4%}.bt-h1{left:1%;bottom:4%}.bt-h2{left:15%;bottom:45%;--w:min(23cqw,36cqh)}.bt-fb{width:56cqw}.bt-pf{font-size:12px;line-height:1.35}.bt-pf .rd{display:block;font-size:11px}}
@@ -110,14 +111,14 @@ const CSS=`
 .bt-pc{border-radius:10px;padding:5px 10px;background:#1b2a5c;border:3px solid transparent;font-weight:900}
 .bt-pc.now{border-color:#ffc400}
 .bt-pc b{display:block;font-size:clamp(13px,1.9vw,17px);line-height:1.25}
-.bt-pc span{font-size:13px;color:#b9c5ea}.bt-pc .bt-bar{height:9px}.bt-pc .bt-bar i{background:#35d07f}
+.bt-pc span{font-size:13px;color:#b9c5ea;white-space:nowrap}.bt-pc .bt-hp{display:block;margin-top:2px;font-variant-numeric:tabular-nums}.bt-pc .bt-lv{margin-left:.2em}.bt-pc .bt-bar{height:9px}.bt-pc .bt-bar i{background:#35d07f}
 .bt-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:center;padding:4px 14px 12px}
 .bt-q{font-size:clamp(30px,5.4vw,60px);line-height:1.1;display:flex;flex-wrap:wrap;gap:.25em;justify-content:center;align-items:center;font-weight:900;font-variant-numeric:tabular-nums}
 .bt-q.long{font-size:clamp(26px,3.8vw,42px)}
 .bt-q i{font-style:normal;min-width:2.1em;height:1.3em;display:inline-grid;place-items:center;border-bottom:6px solid #ff5a1f;background:#ffffff14;color:#ffc400}
 .bt-msg{text-align:center;margin:6px 0 0;min-height:1.4em;font-weight:700;color:#b9c5ea}
 .bt-kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.bt-kp button{min-height:clamp(50px,7.5vh,72px);font-size:26px;padding:0;background:#24356f;color:#fff}
+.bt-kp button{min-height:clamp(40px,7vh,72px);font-size:26px;padding:0;background:#24356f;color:#fff}
 .bt-kp .ok{background:#ff5a1f;font-size:clamp(13px,1.7vw,18px);white-space:nowrap}.bt-kp .del{font-size:16px}
 .bt-over{position:absolute;inset:0;z-index:20;background:#070d28e8;display:grid;place-items:center;padding:18px;overflow:auto;text-align:center}
 .bt-over h2{margin:0 0 6px;font-size:clamp(28px,6vw,52px);line-height:1.1}.bt-over p{margin:0 0 14px}
@@ -128,7 +129,7 @@ const CSS=`
 .bt-win em{display:block;font-style:normal;color:#ffc400}
 .bt-over .acts{justify-content:center}.bt-over .sec{color:#fff}
 .bt-snd{position:absolute;right:12px;bottom:10px;z-index:4;min-height:44px;padding:4px 12px;background:#0a1230d9;color:#fff;font-size:14px}
-@media(max-width:700px){.bt{margin:-10px;height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.bt-in{grid-template-columns:minmax(0,1fr);gap:8px}.bt-q{font-size:40px}.bt-q.long{font-size:28px}.bt-msg{margin:2px 0 0}.bt-fb{width:48cqw}.bt-pc{padding:5px 6px}.bt-pc b{font-size:12.5px;letter-spacing:-.06em;white-space:nowrap;overflow:hidden}.bt-pc .bt-lv{display:none}.bt-win{font-size:13px}.bt-kp .ok{letter-spacing:-.06em}.bt-kp button{min-height:48px}}
+@media(max-width:700px){.bt{margin:-10px;height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.bt-in{grid-template-columns:minmax(0,1fr);gap:8px}.bt-q{font-size:40px}.bt-q.long{font-size:28px}.bt-msg{margin:2px 0 0}.bt-fb{width:48cqw}.bt-pc{padding:5px 6px}.bt-pc b{font-size:12.5px;letter-spacing:-.06em;white-space:nowrap;overflow:hidden}.bt-pc .bt-lv{display:none}.bt-win{font-size:13px}.bt-kp .ok{letter-spacing:-.06em}.bt-kp button{min-height:clamp(40px,6.4vh,52px)}}
 `;
 
 /* ---------- いまの がめん ---------- */
@@ -140,6 +141,8 @@ let ac;
 function tone(fs,type='square',d=.09,v=.05){if(st().mute||!E.root.isConnected)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();let t=ac.currentTime;for(const f of fs){const o=ac.createOscillator(),n=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(type==='sawtooth')o.frequency.exponentialRampToValueAtTime(f/4,t+d);n.gain.setValueAtTime(v,t);n.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(n).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch(e){}}
 
 /* ---------- エフェクト ---------- */
+/* 画面の 高さに ぴったり おさめる（アドレスバーや ホームバーが あっても 下が きれないように） */
+const fitH=()=>{const r=E.root;if(!r||!r.isConnected){removeEventListener('resize',fitH);window.visualViewport&&visualViewport.removeEventListener('resize',fitH);return}const vh=(window.visualViewport?visualViewport.height:innerHeight),top=r.getBoundingClientRect().top+scrollY;r.style.height=Math.max(380,Math.floor(vh-top-6))+'px'};
 const fit=()=>{if(!cv.isConnected){ro.disconnect();return}const r=E.stage.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;g.setTransform(d,0,0,d,0,0)};
 const add=p=>{ps.push({t:0,...p});if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 function loop(now){const dt=Math.min(.04,(now-last)/1000);last=now;g.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>(p.t+=dt)<p.life);for(const p of ps)draw(p,dt);raf=ps.length?requestAnimationFrame(loop):0;if(!raf)g.clearRect(0,0,cv.width,cv.height)}
@@ -175,20 +178,22 @@ function ask(){let p;for(let i=0;i<8;i++){p=draw1(pool[R(0,pool.length-1)]);if(p
 /* ---------- すすみぐあい ---------- */
 const alive=()=>P.filter(p=>p.hp>0),zm=(a,d)=>ctx.zMul?ctx.zMul(a,d):1;
 function hud(){P.forEach((p,i)=>{H(i).classList.toggle('out',p.hp<=0);H(i).classList.toggle('now',i===turn&&!busy)});
- E.party.innerHTML=P.map((p,i)=>`<div class="bt-pc${i===turn?' now':''}"><b>${esc(p.c.m)}</b><span>${ctx.zTag?ctx.zTag(p.z):''}<span class="bt-lv">Lv.${p.lv}　</span>HP ${p.hp} / ${p.max}</span><span class="bt-bar"><i style="width:${p.hp/p.max*100}%"></i></span></div>`).join('');
+ E.party.style.gridTemplateColumns=`repeat(${P.length},minmax(0,1fr))`;E.party.innerHTML=P.map((p,i)=>`<div class="bt-pc${i===turn?' now':''}"><b>${esc(p.c.m)}</b><span>${ctx.zTag?ctx.zTag(p.z):''}<span class="bt-lv">Lv.${p.lv}</span><span class="bt-hp">HP ${p.hp} / ${p.max}</span></span><span class="bt-bar"><i style="width:${p.hp/p.max*100}%"></i></span></div>`).join('');
  {const f=FOE[wi];E.fn.innerHTML=esc(f.n)+(ctx.zTag?ctx.zTag(f.z):'')+(f.e?`<span class="bt-pf">${habit(f.e)}</span>`:'');E.foe.classList.toggle('pinch',F.hp>0&&F.hp/F.max<.3)}E.fh.style.width=F.hp/F.max*100+'%';
  E.wave.innerHTML=(MODE!=null?`${esc(ctx.LV[MODE].t)} `:`ステージ ${st().st+1}`)+FOE.map((_,i)=>`<i class="${i<=wi?'on':''}"></i>`).join('');
  const a=E.q.querySelector('i');if(a)a.textContent=val;for(const b of E.kp.children)b.disabled=busy}
 /* 敵のつよさ：ステージごとに上がる。ただし なかまの へいきんレベル+3 まで（長くなりすぎないように） */
 const foeF=()=>1+(Math.min(st().st+1,Math.round(P.reduce((s,p)=>s+p.lv,0)/P.length)+3)-1)*.09;
 function open(o){MODE=o&&o.lv!=null?o.lv:null;
- const S=ctx.S(),mem=S.party.map(ctx.ecBy).filter(c=>c&&S.mon[c.s]).slice(0,3);
+ /* バトルに でる なかまは、あつめた なかまの 中から まいかい ランダムで 2たい */
+ const S=ctx.S(),own=Object.keys(S.mon||{}).map(ctx.ecBy).filter(c=>c&&S.mon[c.s]);for(let i=own.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[own[i],own[j]]=[own[j],own[i]]}const mem=own.slice(0,2);
  if(!document.getElementById('bt-css')){const s=document.createElement('style');s.id='bt-css';s.textContent=CSS;document.head.append(s)}
  if(!mem.length){ctx.show('battle','<h2>バトル</h2><p class="msg">まずは ミッションを クリアして、なかまを 1ぴき あつめよう！</p><div class="acts"><button class="pri" data-act="home">ホームへ</button></div>');return}
  run++;wi=turn=combo=okN=0;busy=true;ps=[];makePool();makeFoes();
  P=mem.map(c=>{const lv=S.mon[c.s].lv,[hp,at,df]=ctx.mStat(c,lv);return{c,lv,hp,at,df,max:hp,z:ctx.zOf?ctx.zOf(c):'',fx:fxOf(c),col:['#ffe14d','#ff9d00','#ffffff']}});
  ctx.show('battle',`<section class="bt"><div class="bt-stage">${BG}<div class="bt-wave"></div><div class="bt-fb"><b></b><span class="bt-bar"><i></i></span></div><button class="bt-snd"></button>${P.map((p,i)=>{const n=ctx.isNew(p.c);return `<div class="bt-h bt-h${i} r${p.c.r}${n?'':' tile'}${n&&FLIP.has(p.c.s)?' flip':''}"><img src="${ctx.src(p.c)}" alt="${esc(p.c.m)}"></div>`}).join('')}<div class="bt-foe"></div><canvas class="bt-fx"></canvas><div class="bt-call d" aria-live="polite"></div></div><div class="bt-party"></div><div class="bt-in"><div><div class="bt-q"></div><p class="bt-msg"></p></div><div class="bt-kp">${[1,2,3,4,5,'del',6,7,8,9,0,'ok'].map(k=>`<button data-n="${k}" class="${k}">${k==='del'?'けす':k==='ok'?'こうげき':k}</button>`).join('')}</div></div><div class="bt-over" hidden></div></section>`);
  const q=s=>document.querySelector(s);E={root:q('.bt'),stage:q('.bt-stage'),wave:q('.bt-wave'),fn:q('.bt-fb b'),fh:q('.bt-fb i'),foe:q('.bt-foe'),call:q('.bt-call'),party:q('.bt-party'),q:q('.bt-q'),msg:q('.bt-msg'),kp:q('.bt-kp'),over:q('.bt-over'),hs:[...document.querySelectorAll('.bt-h')]};
+ scrollTo(0,0);fitH();addEventListener('resize',fitH);window.visualViewport&&visualViewport.addEventListener('resize',fitH);setTimeout(fitH,300);
  cv=q('.bt-fx');g=cv.getContext('2d');if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(E.stage);
  P.forEach((p,i)=>{const m=H(i).querySelector('img'),f=()=>{p.col=colOf(m,p.c);H(i).style.setProperty('--t',Math.min(1,m.naturalHeight/m.naturalWidth||1))};if(m.complete&&m.naturalWidth)f();else m.onload=f});
  E.kp.onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.n)};
@@ -242,7 +247,7 @@ async function down(id){const e=E.foe,f=FOE[wi],t=mid(e,.5);tone([400,300,200,12
  P.forEach((p,i)=>p.hp>0&&anim(H(i),[{transform:'none'},{transform:'translateY(-22%)'},{transform:'none'},{transform:'translateY(-14%)'},{transform:'none'}],{duration:900,delay:500+i*90}));
  await wait(f.boss?3200:2700);if(gone(id))return;if(wi<FOE.length-1){wi++;next();spawn(id)}else win()}
 function win(){run++;tone([523,523,523,698,880,784,880,1047],'square',.14,.06);const x=okN*3+10,up=P.map(p=>ctx.addXP(p.c.s,x)),sw=MODE!=null&&ctx.stageWin?ctx.stageWin(MODE):null,n=sw?st().st:st().st+1;if(!sw)st().st=n;ctx.save();
- E.over.innerHTML=`<div><h2 class="d">しょうり！</h2>${sw?`<p>${okN}もん せいかい！ ☆を 1こ ゲット！</p><p class="bt-sw">${sw.h}</p><p>${sw.done?'この テーマは マスター！ つぎの テーマが ひらいたよ':`あと ${sw.left}かい かつと マスター！`}</p>`:`<p>${okN}もん せいかい！ ステージ ${n}を クリアしたよ。</p>`}<div class="bt-win">${P.map((p,i)=>`<div><img src="${ctx.src(p.c)}" alt="">${esc(p.c.m)}<em>+${x} けいけんち</em>${up[i]&&up[i].to>up[i].from?`<em>Lv.${up[i].to}に アップ！</em>`:''}</div>`).join('')}</div>${(FOE.got||[]).length?`<p class="bt-gt">ゲットした てき</p><div class="bt-gl">${FOE.got.map(g=>`<div><img src="img/e/${g.f.id}.webp" alt="">${esc(g.f.n)}${g.nw?'<em>NEW!</em>':''}</div>`).join('')}</div>`:''}<div class="acts">${sw?(sw.done?`<button class="pri" data-sg="${sw.next}">つぎの テーマへ</button>`:`<button class="pri" data-sb="${MODE}">もういちど バトル</button>`):'<button class="pri" data-act="battle">つぎの ステージへ</button>'}<button class="sec" data-act="foes">てき ずかん</button><button class="sec" data-act="zukan">なかまを かえる</button><button class="sec" data-act="home">ホームへ</button></div></div>`;E.over.hidden=false;E.over.querySelector('button').focus()}
+ E.over.innerHTML=`<div><h2 class="d">しょうり！</h2>${sw?`<p>${okN}もん せいかい！ ☆を 1こ ゲット！</p><p class="bt-sw">${sw.h}</p><p>${sw.done?'この テーマは マスター！ つぎの テーマが ひらいたよ':`あと ${sw.left}かい かつと マスター！`}</p>`:`<p>${okN}もん せいかい！ ステージ ${n}を クリアしたよ。</p>`}<div class="bt-win">${P.map((p,i)=>`<div><img src="${ctx.src(p.c)}" alt="">${esc(p.c.m)}<em>+${x} けいけんち</em>${up[i]&&up[i].to>up[i].from?`<em>Lv.${up[i].to}に アップ！</em>`:''}</div>`).join('')}</div>${(FOE.got||[]).length?`<p class="bt-gt">ゲットした てき</p><div class="bt-gl">${FOE.got.map(g=>`<div><img src="img/e/${g.f.id}.webp" alt="">${esc(g.f.n)}${g.nw?'<em>NEW!</em>':''}</div>`).join('')}</div>`:''}<div class="acts">${sw?(sw.done?`<button class="pri" data-sg="${sw.next}">つぎの テーマへ</button>`:`<button class="pri" data-sb="${MODE}">もういちど バトル</button>`):'<button class="pri" data-act="battle">つぎの ステージへ</button>'}<button class="sec" data-act="foes">てき ずかん</button><button class="sec" data-act="zukan">なかま ずかん</button><button class="sec" data-act="home">ホームへ</button></div></div>`;E.over.hidden=false;E.over.querySelector('button').focus()}
 function key(k){if(busy)return;if(k==='ok')return submit();val=k==='del'?val.slice(0,-1):(val+k).slice(0,4);tone([500],'square',.04,.03);E.q.querySelector('i').textContent=val}
 document.addEventListener('keydown',e=>{if(!E.root||!E.root.isConnected||!E.over.hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter'&&!e.target.closest('.bt-snd,header')){e.preventDefault();key('ok')}});
 return{open,place,habit,mapSvg,list:()=>ENE.map(e=>({...e,img:'img/e/'+e.id+'.webp'})),ene,city:ctx.city,daily:g=>{const D=DAILY(g);return [...D.low,...D.mid].map(e=>e.id)}}};

@@ -485,6 +485,9 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 .zk.fz .fzc{cursor:default}.zk.fz .fzc img{width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(circle at 50% 60%,#ffffff22,transparent 70%)}
 .tfp{display:block;font-size:13px;font-weight:800;color:var(--sub,#5b6478)}.tfoe .tfp{color:#dfe6ff;font-size:14px}
 .zk .mt.fzc{align-content:start}
+.zk.tpk .mt{position:relative}.tpn{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:#ff6a2b;color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 2px 6px #0006}
+.tpg{font-style:normal;color:#ffc400;font-weight:900}.tpw{font-style:normal;color:#9fb0e0}
+.tpa{position:sticky;bottom:10px;z-index:5;justify-content:center;width:fit-content;max-width:100%;margin:14px auto 0;padding:8px;border-radius:999px;background:rgba(10,20,70,.85);box-shadow:0 6px 20px #0008;flex-wrap:nowrap}.tpa button{white-space:nowrap}
 .tfp .rd,.fvh .rd{display:block}.fvh .rd{font-size:15px;opacity:.9}
 .fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;margin-bottom:18px}
 @media(max-width:760px){.fv{grid-template-columns:1fr}}
@@ -526,7 +529,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798358047"></script>
+<script src="battle.js?v=1798359893"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1037,9 +1040,10 @@ const monImg=(c,cls='')=>NEWART.has(c.s)?`<span class="mimg tr r${c.r} ${cls}"><
 const ecBy=sym=>EC.find(c=>c.s===sym);
 function addXP(sym,x){const m=S.mon[sym];if(!m)return null;const from=m.lv;m.xp+=x;while(m.lv<MX&&m.xp>=xpNeed(m.lv)){m.xp-=xpNeed(m.lv);m.lv++}if(m.lv>=MX)m.xp=0;return {s:sym,from,to:m.lv,x}}
 function join(sym){if(!S.mon[sym]){S.mon[sym]={lv:1,xp:0};if(S.party.length<3)S.party.push(sym);return true}return false}
-function gainXP(ok,n){const x=ok*3+(ok===n?10:0);return S.party.map(sym=>addXP(sym,x)).filter(Boolean)}
+const curTeam=()=>D&&D.lv==='test'&&D.test&&D.test.team?D.test.team:S.party;
+function gainXP(ok,n){const x=ok*3+(ok===n?10:0);return curTeam().map(sym=>addXP(sym,x)).filter(Boolean)}
 const xpBar=m=>m.lv>=MX?100:Math.round(m.xp/xpNeed(m.lv)*100);
-function partyStrip(log){const ps=S.party.map(ecBy).filter(Boolean);if(!ps.length)return '';
+function partyStrip(log){const ps=curTeam().map(ecBy).filter(Boolean);if(!ps.length)return '';
  return `<div class="pstrip">${ps.map(c=>{const m=mOf(c),g=(log||[]).find(l=>l.s===c.s);return `<button class="pm" data-mon="${EC.indexOf(c)}">${monImg(c)}<b>${esc(c.m)}</b><span class="lvl">${S.set.battle===false?'':zTag(zOf(c))}Lv.${m.lv}${g&&g.to>g.from?' <em>レベルアップ！</em>':''}</span><span class="xb"><i style="width:${xpBar(m)}%"></i></span>${g?`<small>+${g.x} けいけんち</small>`:''}</button>`}).join('')}</div>`}
 function monTile(i){const c=EC[i],m=mOf(c),no='No.'+String(c.n).padStart(3,'0');
  if(!m)return `<div class="mt lock"><span class="q">?</span><small>${no}・R${c.r}</small></div>`;
@@ -1242,15 +1246,24 @@ function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;cons
   const low=ls.slice().sort((a,b)=>pfOf(a)-pfOf(b))[0];
   return `<li class="ts ${st}"><span class="tu">${esc(u)}${t.year?`<small>${t.sec[u].length}たんげん</small>`:''}${sc.best!=null?`<small>さいこう ${sc.best} / ${TQ}</small>`:''}</span>${st==='ok'?`<span class="tact"><b class="tok">ごうかく</b><button class="sec" data-tid="${t.id}" data-tu="${esc(u)}">もういちど</button></span>`:st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
  <div class="acts"><button class="sec" data-act="home">ホームへ</button></div></div>`)}
+/* テストの まえに、いっしょに たたかう なかまを 2たい えらぶ */
+let TP=null;
+const ownMons=()=>EC.filter(c=>S.mon[c.s]);
+function teamPick(id,u){const t=testById(id),fs=tFoe(t);if(!t||!fs||!ownMons().length){startTest(id,u);return}
+ if(!TP||TP.tid!==id||TP.u!==u){const pre=(S.tparty||S.party||[]).filter(s=>S.mon[s]);TP={tid:id,u,sel:pre.slice(0,2)};if(!TP.sel.length)TP.sel=ownMons().slice(0,2).map(c=>c.s)}
+ const beat=c=>fs.some(f=>zMul(zOf(c),f.z)>1),weak=c=>fs.every(f=>zMul(zOf(c),f.z)<1),L=ownMons().slice().sort((a,b)=>(beat(b)-beat(a))||(mOf(b).lv-mOf(a).lv));
+ show('team',`<div class="tview"><h2>いっしょに たたかう なかまを えらぼう</h2>${foeBox(fs,1,1)}<p class="note">2たいまで えらべるよ。あいての ぞくせいに つよい なかまを えらぶと、こうかは ばつぐん！ いま ${TP.sel.length} / 2たい</p>
+ <div class="zk tpk">${L.map(c=>{const on=TP.sel.includes(c.s);return `<button class="mt tpc${on?' inp':''}" data-tp="${c.s}">${monImg(c)}<b>${esc(c.m)}</b><small>${zTag(zOf(c))}Lv.${mOf(c).lv}${beat(c)?' <em class="tpg">つよい！</em>':weak(c)?' <em class="tpw">にがて</em>':''}</small>${on?`<span class="tpn">${TP.sel.indexOf(c.s)+1}</span>`:''}</button>`}).join('')}</div>
+ <div class="acts tpa"><button class="pri" data-act="tgo" ${TP.sel.length?'':'disabled'}>この なかまで ちょうせん</button><button class="sec" data-test="${id}">もどる</button></div></div>`)}
 function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;const by=t.sec[u].map(x=>uStages(t.gr,x)).filter(a=>a.length);if(!by.length)return;
  S.sid++;const items=[],keys=new Set();let k=0,tries=0;const o=Math.floor(Math.random()*by.length);
  while(items.length<TQ&&tries++<400){const a=by[(k+o)%by.length],L=LV[a[Math.floor(Math.random()*a.length)]];const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p);k++}
- shuffleArr(items);save();const T=tOf(id);D={lv:'test',test:{id,u,kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
+ shuffleArr(items);save();const T=tOf(id);D={lv:'test',test:{id,u,team:(TP&&TP.tid===id&&TP.sel.length?TP.sel:S.party).slice(0,2),kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
 /* テストの バトル：ごうかくした こうもくの ぶんだけ HPが へる。ごうかくは 点数だけで きまり、ぞくせいでは かわらない。
    ぞくせいが ゆうりな なかまには けいけんちの ボーナス（ふりなら すこし へる） */
 function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const fs=tFoes(D.test.fid);if(!fs.length)return;const f=fs[0],fn=fs.map(x=>esc(x.n)).join('と '),zM=c=>Math.max(...fs.map(x=>zMul(zOf(c),x.z)));
  const n=t.us.length,okA=t.us.filter(k=>secSt(t,k)==='ok').length,b=D.test.again||D.test.wasOk?1:1-D.test.okB/n,a=D.test.again||D.test.wasOk?(D.secOk?0:Math.max(.08,1-ok/need)):1-okA/n;
- const pm=S.party.map(ecBy).filter(Boolean),best=pm.map(zM),hi=Math.max(...best,1),lo=Math.min(...best,1);
+ const pm=curTeam().map(ecBy).filter(Boolean),best=pm.map(zM),hi=Math.max(...best,1),lo=Math.min(...best,1);
  let msg;if(D.secOk){const c=pm[best.indexOf(Math.max(...best))]||pm[0];msg=`${c?esc(c.m)+'の こうげき！ ':''}${hi>1?'<em class="zg">こうかは ばつぐん！</em> ':''}${a<=0?`${fn}を たおして ゲット！`:`${fn}に ダメージ！ あと ${Math.round(a*n)}こうもく`}`;
   for(const c of pm){const x=Math.round(10*zM(c)),r=addXP(c.s,x),e=(D.xp||[]).find(l=>l.s===c.s);if(e&&r){e.to=r.to;e.x+=x}}
   if(a<=0){const G=S.foes||(S.foes={});for(const x of fs)G[x.id]=(G[x.id]||0)+1}
@@ -2034,7 +2047,8 @@ app.addEventListener('click',e=>{
  if(b.dataset.sb!==undefined){if(bOn())battle.open({lv:+b.dataset.sb});else startSet(+b.dataset.sb);return}
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
  if(b.dataset.kg!==undefined){const [g,u]=b.dataset.kg.split('|'),ls=LV.map((l,i)=>l.gr==g&&l.u===u&&unlocked(i)?i:-1).filter(i=>i>=0);kangae(b.dataset.kg,ls.length?(ls.find(i=>!mastered(i))??ls[0]):null);return}
- if(b.dataset.tu!==undefined){startTest(b.dataset.tid,b.dataset.tu);return}
+ if(b.dataset.tu!==undefined){teamPick(b.dataset.tid,b.dataset.tu);return}
+ if(b.dataset.tp!==undefined&&TP){const k=b.dataset.tp,i=TP.sel.indexOf(k);if(i>=0)TP.sel.splice(i,1);else{TP.sel.push(k);if(TP.sel.length>2)TP.sel.shift()}const y=scrollY;teamPick(TP.tid,TP.u);scrollTo(0,y);return}
  if(b.dataset.test!==undefined){testView(b.dataset.test);return}
  if(b.dataset.foe!==undefined){foeView(b.dataset.foe);return}
  if(b.dataset.card!==undefined){cardView(+b.dataset.card);return}
@@ -2059,6 +2073,7 @@ app.addEventListener('click',e=>{
  else if(a==='noteGo')startSet('note');
  else if(a==='zukan')zukan();
  else if(a==='foes')foeZukan();
+ else if(a==='tgo'&&TP&&TP.sel.length){S.tparty=TP.sel.slice();save();startTest(TP.tid,TP.u)}
  else if(a==='battle'){if(battle&&S.set.battle!==false)battle.open()}
  else if(a==='gate')gate();
  else if(a==='home')home();
