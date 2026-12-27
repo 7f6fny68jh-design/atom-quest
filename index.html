@@ -1068,7 +1068,7 @@ Object.assign(ADD,{
 });
 /* ===== 5年 ===== */
 /* 合同な 四角形：左 アイウエ、右は 回した／うら返した カキクケ。ls=左の 辺の 長さ・角の 表示 */
-function cong4F(m,ls,as){const Q=[[30,26],[18,128],[142,128],[112,44]],L=['ア','イ','ウ','エ'],M=['カ','キ','ク','ケ'],ct=p=>[p.reduce((a,q)=>a+q[0],0)/4,p.reduce((a,q)=>a+q[1],0)/4],R2=Q.map(([x,y])=>m===0?[380-x,154-y]:m===1?[380-x,y]:[220+x,154-y]);
+function cong4F(m,ls,as){const Q=[[54,26],[42,128],[166,128],[136,44]],L=['ア','イ','ウ','エ'],M=['カ','キ','ク','ケ'],ct=p=>[p.reduce((a,q)=>a+q[0],0)/4,p.reduce((a,q)=>a+q[1],0)/4],R2=Q.map(([x,y])=>m===0?[404-x,154-y]:m===1?[404-x,y]:[196+x,154-y]);
  const d=(p,N,sl,al)=>{const c=ct(p);let s=`<path d="M${p.map(q=>q.join(' ')).join('L')}Z" ${GS}/>`;p.forEach((q,i)=>{const n=p[(i+1)%4],o=(x,y,k)=>{const dx=x-c[0],dy=y-c[1],l=Math.hypot(dx,dy);return [x+dx/l*k,y+dy/l*k]},v=o(q[0],q[1],13);s+=TX(v[0],v[1]+5,N[i],14);if(sl&&sl[i]!=null){const t=o((q[0]+n[0])/2,(q[1]+n[1])/2,17);s+=GT(t[0],t[1]+5,sl[i],'font-size="13"')}if(al&&al[i]!=null){const t=o(q[0],q[1],-24);s+=GT(t[0],t[1]+5,al[i],'font-size="13"')}});return s};
  return svg(400,160,d(Q,L,ls,as)+d(R2,M))}
 /* 直方体の 展開図でなく、円柱の 展開図 */
