@@ -352,7 +352,7 @@ h2{letter-spacing:.02em}
 .mis .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .mis .pri.big{clip-path:none;border-radius:999px;padding:10px 54px}
 .mis .sec{border-radius:999px}
-@media (max-width:700px){.hx{grid-template-columns:1fr;min-height:0;padding:20px 18px 22px}.hxp{order:0;min-height:250px}.hxl{width:min(62%,250px)}.hxt{text-align:center}.wm{justify-items:center}.wm span+span{margin-left:0}.mis .row,.chips{justify-content:center}}
+@media (max-width:700px){.hx{grid-template-columns:1fr;min-height:0;padding:20px 18px 22px}.hxp{order:0;min-height:250px}.hxl{width:min(62%,250px)}.hxt{text-align:center}.mis .mk2{justify-self:center}.wm{justify-items:center}.wm span+span{margin-left:0}.mis .row,.chips{justify-content:center}}
 .tabs{width:fit-content;max-width:100%;flex-wrap:nowrap}.tabs button{flex:1 1 auto;white-space:nowrap;padding:6px clamp(12px,3vw,20px)}
 header h1{font-style:normal;font-size:20px;letter-spacing:.04em;text-shadow:none}
 .pri{clip-path:none;border-radius:999px}
@@ -363,8 +363,15 @@ header h1{font-style:normal;font-size:20px;letter-spacing:.04em;text-shadow:none
 body{background:radial-gradient(900px 560px at 85% -10%,rgba(120,200,255,.55),transparent 70%),radial-gradient(800px 520px at -10% 40%,rgba(80,140,255,.45),transparent 70%),linear-gradient(180deg,#3d6bef 0,#2a52d6 40%,#2346c0 100%);background-attachment:fixed}
 header{background:rgba(28,58,180,.72);border-bottom:1px solid rgba(255,255,255,.2)}
 .hx{background:radial-gradient(120% 90% at 20% 110%,#4f8bff 0,transparent 55%),radial-gradient(80% 70% at 85% 10%,#6fc3ff 0,transparent 60%),linear-gradient(160deg,#3360f0 0,#1d3db8 100%);box-shadow:0 0 0 1px rgba(255,255,255,.3),0 30px 60px -30px rgba(10,30,120,.8)}
-.mis{background:rgba(18,40,140,.45);border-color:rgba(255,255,255,.28)}
-.mk2{color:#bff0ff}
+.mis{background:linear-gradient(160deg,#fffdf3 0%,#fff1c9 100%);border:3px solid #ffc94a;box-shadow:0 10px 30px rgba(8,16,60,.35),0 0 0 6px rgba(255,201,74,.18);-webkit-backdrop-filter:none;backdrop-filter:none;color:#16235e}
+.mis .mk2{justify-self:start;color:#fff;background:#ff6a2b;border-radius:999px;padding:3px 14px;font-size:14px;letter-spacing:.06em}
+.mis .mu{color:#16235e}.mis .mtt{color:#3d4c8f}
+.mis .chips span{color:#16235e;background:#fff;border:1px solid #f3c35a}
+.mis .pri.big{white-space:nowrap;word-break:keep-all;padding:10px clamp(28px,7vw,54px);font-size:clamp(20px,5.6vw,24px)}
+.mis .sec{white-space:nowrap;color:#16235e;background:#fff;border:2px solid #16235e33}
+.mis .row{flex-wrap:nowrap}
+.sbk{display:block;font-size:11px;font-weight:900;color:#ffc400;letter-spacing:0;white-space:nowrap;text-align:right}
+.msg.tob{color:#ffc400;font-weight:900}
 .lv{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.14)}
 .lv:not(.lock):hover{background:rgba(255,255,255,.18)}
 .lv .ex{color:#d7e2ff}.lv .st i{color:rgba(255,255,255,.28)}
@@ -519,7 +526,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798356871"></script>
+<script src="battle.js?v=1798358047"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1180,6 +1187,9 @@ const vis=l=>!exam()||!EXAM_OFF.has(l.gr+'|'+l.u);
 const exam=()=>S.set.course==='exam',tierOf=l=>!exam()?'mid':CORE_U.has(l.u)?'core':LIGHT_U.has(l.u)?'light':'mid';
 const pfNeed=l=>S.set.rep>0?S.set.rep:({core:8,mid:5,light:1})[tierOf(l)];
 const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
+/* ☆が 3こ そろったら、のこりの ☆は その テーマの バトルで あつめる（バトルを オフにしているときや なかまが いないときは ドリルで） */
+const bOn=()=>!!(battle&&S.set.battle!==false&&S.party.some(s=>S.mon[s])),BPF=3,bPhase=i=>bOn()&&pfNeed(LV[i])>BPF&&pfOf(i)>=BPF&&pfOf(i)<pfNeed(LV[i]);
+function goStage(i){if(bPhase(i))battle.open({lv:i});else startSet(i)}
 const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
 const played=i=>((S.lv[LV[i].id]||{}).plays||0)>0;
 const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||played(i)||(LV[i].gr===S.set.grade&&!testBlock(i)&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
@@ -1727,13 +1737,13 @@ function home(){
  </div>
  <div class="hxt">
   <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr" data-nokj>算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
-  <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.gr}ねんせい・${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
-   <p class="chips">${nt?`<span>${nt.us.length}こうもく</span><span>1こうもく ${TQ}もん</span><span>9わりで ごうかく</span>`:`<span>${L.gr}ねんせい</span><span>${S.set.per}もん</span>`}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
-   <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-go="${cur}">スタート</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
+  <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
+   <p class="chips">${nt?`<span>9わりで ごうかく</span>`:bPhase(cur)?`<span>バトルで ☆を あつめよう</span>`:''}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
+   <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-sg="${cur}">${bPhase(cur)?'バトル':'スタート'}</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
  </div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
- `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-go="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l)):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
+ `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-sg="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l))+(bPhase(i)?`<small class="sbk">バトルで あと${pfNeed(l)-pfOf(i)}こ</small>`:''):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ぜんもん せいかい ${i>0?pfNeed(LV[i-1]):PF}かい`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
@@ -1882,7 +1892,8 @@ function mark(){
  if(D.lv==='test'){const t=testById(D.test.id),T=tOf(D.test.id),sc=T.sec[D.test.u]||(T.sec[D.test.u]={});sc.best=Math.max(sc.best||0,ok);D.secOk=ok>=need;if(D.secOk)sc.ok=true;else if(!sc.ok){sc.rv=0;sc.fail=(sc.fail||0)+1}if(t&&!T.pass&&t.us.every(u=>(T.sec[u]||{}).ok)){T.pass=true;D.testPass=true}}
  else if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);if(D.sko)s.sko=(s.sko||0)+D.sko;
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
-  if(ok===n){const b=s.pf||0;s.pf=b+1;const N=pfNeed(L);D.newClear=b<N&&s.pf===N}
+  if(ok===n){const b=s.pf||0,N=pfNeed(L);if(!(bOn()&&N>BPF&&b>=BPF)){s.pf=b+1;D.newClear=b<N&&s.pf===N}}
+  D.toBattle=bPhase(D.lv)
   if(ok>=need)for(const t of tests(L.gr)){const key=secOfU(t,L.u);if(!key)continue;const sc=((S.tst[t.id]||{}).sec||{})[key];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
  D.xp=gainXP(ok,n);if(D.lv==='test')testFoeAfter(ok,need);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
  const L=D.lv==='note'||D.lv==='test'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
@@ -1907,9 +1918,9 @@ function result(){
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
  ${partyStrip(D.xp)}
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
- ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}${D.rvMsg?`<p class="msg">${D.rvMsg}</p>`:''}
- <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
- <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):`<button class="pri" data-go="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`}<button class="sec" data-act="home">ホームへ</button></div></div>`);
+ ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}${D.toBattle?`<p class="msg tob">☆が ${BPF}こ そろったね！ のこりの ☆${pfNeed(L)-(s.pf||0)}こは、この テーマの バトルで あつめよう！</p>`:''}${D.rvMsg?`<p class="msg">${D.rvMsg}</p>`:''}
+ <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':D.toBattle?'':`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
+ <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):(D.toBattle?`<button class="pri" data-sb="${D.lv}">バトルへ！</button><button class="sec" data-go="${D.lv}">ドリルで れんしゅう</button>`:`<button class="pri" data-sg="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`)}<button class="sec" data-act="home">ホームへ</button></div></div>`);
 }
 function reward(k){
  const pks=[];for(let j=0;j<k;j++)pks.push(drawEC(pks));
@@ -2013,12 +2024,14 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.go!==undefined){startSet(+b.dataset.go);return}
+ if(b.dataset.sg!==undefined){goStage(+b.dataset.sg);return}
+ if(b.dataset.sb!==undefined){if(bOn())battle.open({lv:+b.dataset.sb});else startSet(+b.dataset.sb);return}
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
  if(b.dataset.kg!==undefined){const [g,u]=b.dataset.kg.split('|'),ls=LV.map((l,i)=>l.gr==g&&l.u===u&&unlocked(i)?i:-1).filter(i=>i>=0);kangae(b.dataset.kg,ls.length?(ls.find(i=>!mastered(i))??ls[0]):null);return}
  if(b.dataset.tu!==undefined){startTest(b.dataset.tid,b.dataset.tu);return}
