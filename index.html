@@ -297,7 +297,7 @@ h3.ph{margin:10px 0 0}
 .opk button{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:22px;font-weight:900;cursor:pointer}
 .opk button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .edesc{margin:8px 0 12px;padding:10px 14px 12px;border:2px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(10,30,120,.35);font-size:15px;line-height:1.7;font-weight:700}.edesc p{margin:0}.edesc .edh{font-size:13px;color:#ffd84d;letter-spacing:.05em;margin-bottom:4px;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.35)}
-.ln.cmp .opk{gap:10px;margin:0 10px}.ln.cmp .opk button{min-width:76px;height:68px;font-size:34px;border-radius:14px}
+.ln.cmp .opk{gap:10px;margin:0 10px}.ln.cho .opk{flex-wrap:wrap}.ln.cmp.cho .opk button{font-size:24px;height:60px;padding:0 14px}.ln.cmp .opk button{min-width:76px;height:68px;font-size:34px;border-radius:14px}
 .mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
 .mimg.tr{position:relative}.pm .mimg.tr{aspect-ratio:4/3}.mimg.tr img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;display:block}
 .mimg.tr.big{aspect-ratio:4/3}
@@ -920,6 +920,40 @@ const LV=[
  {id:'dt2',gr:6,u:'データの 調べ方',g:'グラフ',t:'ドットプロット・柱状グラフ',ex:'□人',sec:14,f:()=>one(()=>{const v=Array.from({length:R(12,18)},()=>R(15,22));const c={};v.forEach(x=>c[x]=(c[x]||0)+1);const mx=Math.max(...Object.values(c)),modes=Object.keys(c).filter(k=>c[k]===mx);if(modes.length>1){v.push(+modes[0]);c[modes[0]]++}return P('□',+modes[0],{q:'ソフトボール投げの 記録（m）を ドットプロットに 表しました。最頻値は？',fig:dotF(v,15,22)})},()=>{const bins=Array.from({length:5},()=>R(1,8)),w0=pick([10,15,20]),j=R(0,4);return one(()=>P('□人',bins[j],{q:`柱状グラフで、${w0+j*5}m以上 ${w0+j*5+5}m未満の 人は 何人？`,fig:histF(bins,w0,5,'m')}),()=>P('□人',bins.reduce((a,b)=>a+b),{q:'柱状グラフに 表した 人は、全部で 何人？',fig:histF(bins,w0,5,'m')}))})},
  {id:'wp6',gr:6,u:'文章問題',g:'わりあい',t:'6年の 文章問題',ex:'しき □ ◯ □ ＝ □',sec:45,f:()=>wp(6)},
 ];
+/* ---------- 教材に出る形を足す：ADD[ステージ]=[足した形を出す わりあい, 形…] ----------
+   もとの f は f0 に のこす（まちがいノートの 古い 記録を よみだすため） */
+const CHO=(q,ops,op,o)=>P('こたえ ◯',[],Object.assign({q,w:{op,ops,cmp:1,cho:1}},o||{}));
+const seqQ=(v,hide,q)=>P(v.map((x,i)=>hide.includes(i)?'□':x).join('、'),hide.map(i=>v[i]),{q:q||'かずが じゅんに ならんで います。□に はいる かずは？'});
+const AIU=['ア','イ','ウ','エ'];
+/* かぞえる 図：10の たばと ばら */
+function bundF(t,o){let s='';for(let i=0;i<t;i++){const x=12+(i%5)*62,y=10+Math.floor(i/5)*62;for(let k=0;k<10;k++)s+=`<line x1="${x+k*5}" y1="${y}" x2="${x+k*5}" y2="${y+48}" stroke="#ff8a3d" stroke-width="3.4"/>`;s+=`<rect x="${x-4}" y="${y+19}" width="53" height="10" rx="4" fill="#1f5bff"/>`}
+ const y0=t?10+Math.ceil(t/5)*62:10;for(let k=0;k<o;k++)s+=`<line x1="${16+k*16}" y1="${y0}" x2="${16+k*16}" y2="${y0+48}" stroke="#ff8a3d" stroke-width="3.4"/>`;return svg(326,y0+(o?56:0),s)}
+function dotsF(n){let s='';for(let i=0;i<n;i++)s+=`<circle cx="${26+(i%5)*40+(Math.floor(i/5)%2?0:0)}" cy="${26+Math.floor(i/5)*40}" r="14" fill="#1f5bff" stroke="${INK}" stroke-width="2"/>`;return svg(212,12+Math.ceil(n/5)*40,s)}
+/* テープを ますめの 上に ならべる（はしは そろえない） */
+function tapesF(v){const c=20,W=13;let s='';const cs=['#1f5bff','#ff5a1f','#16a34a','#ffb000'];v.forEach((n,r)=>{const y=12+r*34,o=R(0,Math.min(3,W-n));s+=TX(14,y+16,AIU[r],16);for(let i=0;i<W;i++)s+=`<rect x="${30+i*c}" y="${y}" width="${c}" height="${c}" fill="none" stroke="#c9d2e3"/>`;s+=`<rect x="${30+o*c}" y="${y+4}" width="${n*c}" height="${c-8}" rx="3" fill="${cs[r]}"/>`});return svg(40+W*c,16+v.length*34,s)}
+/* さんかくの いた：1ます＝2まい。w は ますの ならび（1=しかく、2〜5=はんぶん） */
+const TILE=[[[1]],[[1,1]],[[3,2]],[[3,1,2]],[[3,1,4]],[[1,1],[1,1]],[[3,2],[1,1]],[[3,2],[5,4]],[[1,1,1]],[[1,2]],[[3,1]]];
+function tileF(g){const c=54;let s='',W=g[0].length;g.forEach((row,r)=>row.forEach((k,i)=>{const x=20+i*c,y=16+r*c,A=`${x} ${y}`,B=`${x+c} ${y}`,C=`${x+c} ${y+c}`,D=`${x} ${y+c}`,p={1:[A,B,C,D],2:[A,C,D],3:[B,C,D],4:[A,B,D],5:[A,B,C]}[k];s+=`<path d="M${p.join('L')}Z" fill="#ffd27a" stroke="#ffd27a" stroke-width="1"/>`}));
+ for(let r=0;r<=g.length;r++)for(let i=0;i<=W;i++)s+=`<circle cx="${20+i*c}" cy="${16+r*c}" r="3" fill="${INK}"/>`;const x=60+W*c;s+=TX(x+30,24,'いた 1まい',13)+`<path d="M${x} 90H${x+c}V36Z" fill="#ff5a1f" stroke="${INK}" stroke-width="2"/>`;return svg(x+90,Math.max(104,32+g.length*c),s)}
+const tileN=g=>g.flat().reduce((a,k)=>a+(k===1?2:1),0);
+function origF(two){return svg(150,150,`<rect x="15" y="15" width="120" height="120" fill="#ffd27a" stroke="${INK}" stroke-width="3"/><path d="M15 15L135 135${two==='x'?'M135 15L15 135':''}" stroke="${INK}" stroke-width="2.5" stroke-dasharray="7 5"/>`)}
+const ADD={
+ k1:[.4,()=>{const n=R(3,10);return P('□こ',n,{q:'まるは なんこ ありますか？',fig:dotsF(n)})},()=>{const n=R(5,10),a=R(1,n-1);return P(`${n} は □ と ${a}`,n-a)},()=>{const a=R(1,9);return P(`${a} は あと □ で 10`,10-a)}],
+ a2:[.25,()=>{const a=R(0,10);return add(a,0)},()=>add(0,R(1,10)),()=>{const a=R(3,9),b=R(1,10-a>0?10-a:1);return P('□こ',a+b,{q:`りんごが ${a}こ、みかんが ${b}こ あります。あわせて なんこ？`})},()=>{const a=R(2,8),b=R(1,10-a);return P('□だい',a+b,{q:`くるまが ${a}だい とまって います。${b}だい くると、ぜんぶで なんだい？`})}],
+ s1:[.25,()=>sub(R(1,10),0),()=>{const a=R(4,10),b=R(1,a-1);return P('□まい',a-b,{q:`せんべいが ${a}まい あります。${b}まい たべると、のこりは なんまい？`})},()=>{const a=R(4,10),b=R(1,a-1);return P('□わ',a-b,{q:`あかい とりが ${a}わ、あおい とりが ${b}わ います。ちがいは なんわ？`})}],
+ cp1:[.4,()=>{const v=pickN([3,4,5,6,7,8,9],3),l=R(0,1),t=l?Math.max(...v):Math.min(...v);return CHO(`いちばん ${l?'ながい':'みじかい'} テープは どれ？ ますめの かずで くらべよう。`,AIU.slice(0,3),AIU[v.indexOf(t)],{fig:tapesF(v)})},()=>{const [a,b,c]=pickN([3,4,5,6,7,8,9],3),v=pickN([a,a,b,c],4),i=v.indexOf(a),j=v.lastIndexOf(a),w=pickN([0,1,2,3].filter(k=>k!==i),3).sort(),o=w.includes(j)?w:[j,...w.slice(1)].sort();return CHO(`${AIU[i]}と おなじ ながさの テープは どれ？`,o.map(k=>AIU[k]),AIU[j],{fig:tapesF(v)})},()=>{let a=R(3,9),b=R(3,9);while(a===b)b=R(3,9);return CHO('みずを おなじ コップに いれました。おおく はいって いたのは どちら？',['ア','イ'],a>b?'ア':'イ',{fig:cmpF(a,b,'cup')})},()=>{let x=R(5,12),y=R(5,12);while(x===y)y=R(5,12);return CHO('あおと あか、ひろいのは どちら？',['あお','あか'],x>y?'あお':'あか',{fig:areaCmpF(x,y)})}],
+ k3:[.5,()=>{const s=R(8,16),r=R(0,1),v=[0,1,2,3,4].map(i=>s+i);if(r)v.reverse();return seqQ(v,[R(1,3)])},()=>{const s=pick([2,4,6,8,10,12]),v=[0,1,2,3,4].map(i=>s+i*2);return seqQ(v,[R(1,4)])},()=>{const n=R(11,20);return P('□ほん',n,{q:'ぼうは なんぼん ありますか？',fig:bundF(Math.floor(n/10),n%10)})},()=>{const v=R(11,20);return P(`□と ${v-10} で ${v}`,10)},()=>{const w=R(13,20),d=R(1,3);return P(`${w} より ${d} ちいさい かずは □`,w-d)}],
+ c1:[.3,()=>{const h=R(1,12);return P('□',h,{q:`${h}じの とけいで、みじかい はりは どの すうじを さしますか？`})},()=>{const h=R(1,12),f=R(0,1);return P('□',f?6:12,{q:`${h}じ${f?'はん':''}の とけいで、ながい はりは どの すうじを さしますか？`})}],
+ k4:[.45,()=>{const a=R(4,10),b=R(1,a-1),c=R(1,10-(a-b));return P(`${a} − ${b} + ${c} = □`,a-b+c)},()=>{const a=R(3,8),b=10-a,c=R(1,9);return P(`${a} + ${b} − ${c} = □`,10-c)},()=>{const a=R(3,6),b=R(1,a-1),c=R(1,4);return P('□にん',a-b+c,{q:`バスに ${a}にん のって います。${b}にん おりて、${c}にん のりました。いま なんにん？`})},()=>{const a=R(2,5),b=R(1,4),c=R(1,3);return P('□ひき',a+b+c,{q:`ねこが ${a}ひき います。${b}ひき きて、また ${c}ひき きました。ぜんぶで なんびき？`})}],
+ a3:[.35,()=>{const a=R(3,9),s=R(11,a+9);return P(`${a} + □ = ${s}`,s-a)},()=>{const a=R(6,9),b=R(11-a,9),d=10-a,r=b-d;return r>0?P(`${b}を ${d}と □に わける。\n${a} + ${d} = 10、10 + □ = □`,[r,r,a+b],{q:`${a} + ${b} の けいさんの しかた`}):P(`${a} + ${b} = □`,a+b)},()=>{const a=R(5,9),b=R(11-a,9);return P('□にん',a+b,{q:`こどもが ${a}にん います。${b}にん くると、みんなで なんにん？`})}],
+ s2:[.35,()=>{const a=R(11,17),b=R(a-9,9);return P(`10から ${b}を ひいて □。\n□ + ${a-10} = □`,[10-b,10-b,a-b],{q:`${a} − ${b} の けいさんの しかた。${a}は 10と ${a-10}`})},()=>{const a=R(11,17),b=R(a-9,9);return P('□こ',a-b,{q:`いちごが ${a}こ、りんごが ${b}こ あります。いちごは りんごより なんこ おおい？`})},()=>{const a=R(11,17),r=R(a-9,9);return P(`${a} − □ = ${r}`,a-r)}],
+ f1:[.6,()=>{const g=pick(TILE);return P('□まい',tileN(g),{q:'おなじ さんかくの いたを ならべて つくりました。いたは なんまい？',fig:tileF(g)})},()=>{const x=R(0,1);return P('□こ',x?4:2,{q:'おりがみを、てんせんの ところで きりました。さんかくは なんこ できる？',fig:origF(x?'x':'')})},()=>{const [q,a]=pick([['どこから みても まるい かたちは？','ボール'],['ころがらない かたちは？','はこ'],['うえに つむことも、ころがすことも できる かたちは？','つつ'],['たいらな ところが ない かたちは？','ボール'],['かみに うつすと、まるが かける かたちは？','つつ'],['かみに うつすと、しかくが かける かたちは？','はこ']]);return CHO(q,q.includes('うつすと')?['はこ','つつ']:['はこ','つつ','ボール'],a)},()=>{const k=R(0,1);return P('□こ',k?4:3,{q:`${k?'しかく':'さんかく'}には、かどが なんこ ありますか？`})}],
+ k5:[.65,()=>{const t=R(2,9),o=R(1,9);return P('□ほん',t*10+o,{q:'ぼうは なんぼん ありますか？',fig:bundF(t,o)})},()=>{const t=R(1,9),o=R(0,9);return P('一のくらいは □、十のくらいは □',[o,t],{q:`${t*10+o}の くらいの すうじを かこう。`})},()=>{const s=R(2,9)*10+R(-5,4),v=[0,1,2,3,4].map(i=>s+i).map(x=>Math.min(x,100));return v[4]>=100&&v[3]>=100?seqQ([96,97,98,99,100],[R(1,4)]):seqQ(v,[R(1,3)])},()=>{const s=R(0,5)*10,v=[1,2,3,4,5].map(i=>s+i*10);if(R(0,1))v.reverse();return seqQ(v,[R(1,3)])},()=>P(...pick([['10が 10こで □',100],['100は 10が □こ',10]])),()=>{const a=R(21,99),b=a+pick([1,-1,10,-10]);const d=b-a;return b>0&&b<=100?P(`${a}より ${Math.abs(d)} ${d>0?'おおきい':'ちいさい'} かずは □`,b):P(`${a}より 1 ちいさい かずは □`,a-1)},()=>{let a=R(21,99),b=R(21,99);while(a===b)b=R(21,99);return P('□',Math.max(a,b),{q:`${a}と ${b}、おおきい ほうの かずは？`})},()=>{const t=R(2,9),o=R(1,9);return pick([()=>add(t*10,o),()=>sub(t*10+o,o)])()},()=>{const t=R(2,9),o=R(1,8),b=R(1,9-o);return R(0,1)?add(t*10+o,b):sub(t*10+o+b,b)},()=>{const a=R(2,9),b=R(1,a-1);return sub(a*10,b*10)},()=>{const a=R(1,9);return P(`${a*10} + □ = 100`,100-a*10)},()=>{const t=R(1,9),o=R(1,9);return P('□えん',t*10+o,{q:`10えんだまが ${t}まいと、1えんだまが ${o}まい あります。ぜんぶで なんえん？`})}],
+ k8:[.5,()=>{const s=R(96,115),v=[0,1,2,3,4].map(i=>s+i);if(R(0,1))v.reverse();return seqQ(v,[R(1,3)])},()=>{const d=R(1,9);return R(0,1)?P(`100より ${d} おおきい かずは □`,100+d):P(`100より ${d} ちいさい かずは □`,100-d)},()=>{const v=pick([[80,90,100,110,120],[60,80,100,120],[95,100,105,110,115],[100,105,110,115,120]]);return seqQ(R(0,1)?v.slice().reverse():v,[R(1,v.length-1)])},()=>{let a=R(90,120),b=R(90,120);while(a===b)b=R(90,120);return P('□',Math.max(a,b),{q:`${a}と ${b}、おおきい ほうの かずは？`})}],
+ c2:[.4,()=>{const m=R(1,11);return P('□',m,{q:`${R(1,12)}じ ${m*5}${m%2?'ふん':'ぷん'}の とけいで、ながい はりは どの すうじを さしますか？`})},()=>{const h=R(1,12),m=pick([...Array(59).keys()].map(i=>i+1).filter(x=>x%5));return P(`□じ □${[1,3,4,6,8,0].includes(m%10)?'ぷん':'ふん'}`,[h,m],{q:'なんじ なんぷん？',fig:clockF(h,m)})},()=>{const h=R(5,8),[a,b]=pickN([5,10,15,20,25,35,40,45,50,55],2),f=x=>`${h}じ ${x}${x%10?'ふん':'ぷん'}`;return CHO(`けんさんは ${f(a)}、みおさんは ${f(b)}に おきました。はやく おきたのは どちら？`,['けん','みお'],a<b?'けん':'みお')}],
+ wp1:[.25,()=>{const k=R(2,5),n=pick([2,3]);return P('1人 □こ',k,{q:`あめが ${k*n}こ あります。${n}人で おなじ かずずつ わけると、1人 なんこ？`})},()=>{const k=R(2,3),n=R(2,4);return P('□こ',k*n,{q:`${n}人に みかんを ${k}こずつ あげます。みかんは ぜんぶで なんこ いりますか？`})}],
+};
+for(const L of LV){const m=ADD[L.id];if(!m)continue;const [w,...fs]=m,f=L.f;L.f0=f;L.f=()=>RNG()<w?pick(fs)():f()}
 const GR=[1,2,3,4,5,6];
 const FUTURE=['ちゅうがくせい：せいと ふの かず・もじしき・ほうていしき・かんすう','こうこう じゅけん たいさく：けいさん もんだいの しあげ'];
 const lvById=id=>LV.find(l=>l.id===id);
@@ -966,8 +1000,8 @@ function wp(gr){if(gr===5)return wp5();if(gr===6)return wp6();
  else if(op==='×'){a=R(2,9);b=R(2,9);c=a*b}
  else{b=R(2,9);c=R(2,9);a=b*c}
  const [q,u]=pick(gr===3&&WPB[3][op]?WPB[3][op]:WPT[op])(a,b);return P(`しき　□ ◯ □ ＝ □\nこたえ　□${u}`,[a,b,c,c],{q,w:{op,ops}})}
-function gen(L,seed){RNG=mb(seed);let p;try{p=L.f()}finally{RNG=Math.random}
- p.seed=seed;p.lv=L.id;p.txt=(p.q?p.q+' ':'')+p.t;p.k=p.txt+'|'+p.a.join(',');p.big=!p.q&&!p.fig;return p}
+function gen(L,seed,old){RNG=mb(seed);let p;try{p=(old&&L.f0||L.f)()}finally{RNG=Math.random}
+ p.seed=seed;p.lv=L.id;p.txt=(p.q?p.q+' ':'')+p.t;p.k=p.txt+'|'+p.a.join(',')+(p.w&&p.w.cho?p.w.op:'');p.big=!p.q&&!p.fig;return p}
 /* ---------- characters (original designs) ---------- */
 const EL={ほのお:'#ff5a1f',かみなり:'#ffc400',みず:'#1f9bff',こおり:'#38bdf8',かぜ:'#22c55e',だいち:'#b45309',かげ:'#7c3aed'};
 const CH=[
@@ -1218,7 +1252,7 @@ function lineHTML(t,f){let h=esc(t),k=0;
  return h.replace(/□/g,()=>f(k++)).replace(/\n/g,'<span class="lbr"></span>')}
 const ansText=p=>lineHTML(p.t,j=>`<b>${esc(fmt(p.a[j]))}</b>`).replace('◯',p.w?`<b>${p.w.op}</b>`:'◯');
 const fmt=x=>typeof x==='number'?String(Math.round(x*1e6)/1e6):String(x);
-function regen(r){const L=lvById(r.lv);if(r.seed!=null&&L){const p=gen(L,r.seed);if(p.k===r.k||!r.k)return p}
+function regen(r){const L=lvById(r.lv);if(r.seed!=null&&L){const p=gen(L,r.seed);if(p.k===r.k||!r.k)return p;if(L.f0){const o=gen(L,r.seed,1);if(o.k===r.k)return o}}
  if(r.q!=null&&typeof r.a==='number')return {t:r.q+' = □',a:[r.a],txt:r.q+' = □',k:r.q+' = □|'+r.a,lv:r.lv,big:true};
  return null}
 const unitFirst=i=>i===0||LV[i-1].u!==LV[i].u||LV[i-1].gr!==LV[i].gr;
@@ -1819,10 +1853,21 @@ function startSet(i){
  else{const L=LV[i];
   const due=Object.values(S.rev).filter(r=>r.lv===L.id&&r.last<S.sid).sort((a,b)=>(b.miss||0)-(a.miss||0)).map(regen).filter(Boolean).slice(0,per);
   for(const p of due){p.rv=true;items.push(p);keys.add(p.k)}
-  let tries=0;while(items.length<per&&tries++<400){const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p)}}
- shuffleArr(items);save();
+  /* 出す 形の わりあいを そろえる：ためしに つくって 形ごとの わりあいを しらべ、すくない 形から えらぶ */
+  const share={},cnt={},mk=()=>gen(L,Math.floor(Math.random()*2147483647));for(let t=0;t<160;t++){const k=kata(mk());share[k]=(share[k]||0)+1}
+  for(const p of items)cnt[kata(p)]=(cnt[kata(p)]||0)+1;
+  let miss=0;while(items.length<per){let best=null,bs=1e9,p;for(let t=0;t<12;t++){p=mk();if(keys.has(p.k))continue;const k=kata(p),c=(cnt[k]||0)/(share[k]||1);if(c<bs){best=p;bs=c}}
+   if(!best){if(++miss<20)continue;best=p}keys.add(best.k);const k=kata(best);cnt[k]=(cnt[k]||0)+1;items.push(best)}}
+ items=spread(items);save();
  D={lv:i,items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill();
 }
+/* もんだいの 形：かずの ちがいを のぞいた 文 */
+const KATX=new RegExp([...FR,...SP,'(?:正|長)方形','正[三五六]角形','二等辺三角形','平行四辺形','ひし形','[三四五六七八]角柱'].sort((a,b)=>b.length-a.length).join('|'),'g');
+const kata=p=>p.txt.replace(KATX,'○').replace(/\d+(\.\d+)?/g,'0');
+/* おなじ 形が つづかないように ならべる（のこりの おおい 形から） */
+function spread(a){const g={};for(const p of shuffleArr(a))(g[kata(p)]=g[kata(p)]||[]).push(p);const out=[];let last='';
+ while(out.length<a.length){let ks=Object.keys(g).filter(k=>g[k].length&&k!==last);if(!ks.length)ks=[last];const rest=a.length-out.length,mx=Math.max(...ks.map(k=>g[k].length)),must=ks.filter(k=>g[k].length===mx&&mx*2>=rest);
+  const pool=must.length?must:ks.flatMap(k=>g[k].map(()=>k));last=pool[Math.floor(Math.random()*pool.length)];out.push(g[last].pop())}return out}
 function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let strokes=[],cur=null,penSeen=false,recT=null,inMode=S.set.input,cv,ctx,dpr=1,ro=null,vals=[],act=0;
 const curP=()=>D.mode==='fix'?D.items[D.fix[D.fi]]:D.items[D.i];
@@ -1839,9 +1884,9 @@ function drill(){
  <div class="dgrid">
   <div class="qbox" id="qbox">${p.rv&&!isFix?'<span class="qtag">ふくしゅう</span>':''}${isFix?'<span class="qtag">なおし</span>':''}
    ${p.q?`<p class="qp">${esc(p.q)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
-   <div class="ln${p.big?' big':''}${p.w&&p.w.cmp?' cmp':''}" id="ln"></div>
+   <div class="ln${p.big?' big':''}${p.w&&p.w.cmp?' cmp':''}${p.w&&p.w.cho?' cho':''}" id="ln"></div>
    ${hs?'':`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
-   <div class="hint" id="hint">${p.w&&p.w.cmp?'おおきい ほうに ひらいた ＞ か ＜ の ボタンを おしてね':p.w?'しきを つくって、さいごに こたえを かこう。きごうは ボタンで えらんでね':hs?'ひっさんで とこう！ こたえは きいろの ますに 1けたずつ かいてね。くりあがりは どこに かいても いいよ':p.a.length>1?'□を おすと こたえる ばしょを えらべるよ':inMode==='pen'?'したの ますに こたえを かいてね':'ボタンで こたえを いれてね'}</div>
+   <div class="hint" id="hint">${p.w&&p.w.cho?'ただしい ものを ボタンで えらんでね':p.w&&p.w.cmp?'おおきい ほうに ひらいた ＞ か ＜ の ボタンを おしてね':p.w?'しきを つくって、さいごに こたえを かこう。きごうは ボタンで えらんでね':hs?'ひっさんで とこう！ こたえは きいろの ますに 1けたずつ かいてね。くりあがりは どこに かいても いいよ':p.a.length>1?'□を おすと こたえる ばしょを えらべるよ':inMode==='pen'?'したの ますに こたえを かいてね':'ボタンで こたえを いれてね'}</div>
    <button class="pri wide" id="ok" data-act="ok">できた！</button>
    <div class="flash" id="flash"></div>
   </div>
