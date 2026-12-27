@@ -108,6 +108,18 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .kp button{font-size:32px;min-height:72px;border:2px solid var(--line)}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
+.bsil{position:relative;width:min(240px,60vw);aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
+.bsil img{width:100%;height:100%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 14px #7fa8ff) drop-shadow(0 0 2px #cfe0ff);opacity:.92;animation:fvf 3.2s ease-in-out infinite}
+.bsil span{position:absolute;font-family:"Dela Gothic One",sans-serif;font-size:56px;color:#ffc400;text-shadow:0 0 12px #000}
+.bsil.nh{width:min(180px,46vw);margin:4px auto 0}
+.ssh{position:fixed;inset:0;z-index:50;background:rgba(5,10,35,.6);display:grid;place-items:end center;padding:12px;animation:ssf .18s ease-out}
+@keyframes ssf{from{opacity:0}}
+.ssb{width:min(460px,100%);background:linear-gradient(160deg,#fffdf3,#fff1c9);color:#16235e;border:3px solid #ffc94a;border-radius:22px;padding:18px 18px 14px;display:grid;gap:8px;text-align:center;box-shadow:0 20px 50px #000a;margin-bottom:env(safe-area-inset-bottom)}
+@media(min-width:701px){.ssh{place-items:center}}
+.ssb h3{margin:0;font-family:"Dela Gothic One",sans-serif;font-size:24px;color:#16235e}.ssu{margin:0;font-weight:900;color:#3d4c8f;font-size:14px}.sss{margin:0;font-size:24px;color:#f5a400}.sss i{font-style:normal;color:#d9cfa8}
+.ssa{display:grid;gap:10px;margin-top:6px}.ssa button{width:100%;white-space:nowrap;min-height:56px;font-size:19px}.ssa .sec{color:#16235e;background:#fff;border:2px solid #16235e33}.ssa .sec:disabled{opacity:.55}
+.ssa .bt{background:linear-gradient(#ffcf3d,#ff9d00);color:#16235e}
+.ssx{justify-self:center;border:0;background:none;color:#3d4c8f;font:inherit;font-weight:900;padding:6px 14px;min-height:40px}
 .mjump{display:none}
 @media (max-width:700px) and (max-height:720px){.qbox .ln.big{font-size:32px}.qbox .pri{min-height:40px;font-size:16px}.kp button{min-height:42px}}
 @media (max-width:700px){
@@ -551,7 +563,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798360214"></script>
+<script src="battle.js?v=1798361248"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1215,7 +1227,10 @@ const pfNeed=l=>S.set.rep>0?S.set.rep:({core:8,mid:5,light:1})[tierOf(l)];
 const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
 /* ☆が 3こ そろったら、のこりの ☆は その テーマの バトルで あつめる（バトルを オフにしているときや なかまが いないときは ドリルで） */
 const bOn=()=>!!(battle&&S.set.battle!==false&&S.party.some(s=>S.mon[s])),BPF=3,bPhase=i=>bOn()&&pfNeed(LV[i])>BPF&&pfOf(i)>=BPF&&pfOf(i)<pfNeed(LV[i]);
-function goStage(i){if(bPhase(i))battle.open({lv:i});else startSet(i)}
+function goStage(i){const l=LV[i],s=S.lv[l.id]||{},nU=Object.values(S.rev).filter(r=>{const x=lvById(r.lv);return x&&x.gr===l.gr&&x.u===l.u}).length,bp=bPhase(i);
+ document.querySelector('.ssh')?.remove();const d=document.createElement('div');d.className='ssh';d.innerHTML=`<div class="ssb" role="dialog" aria-label="${esc(l.t)}"><p class="ssu">${esc(l.u)}</p><h3>${esc(l.t)}</h3><p class="sss">${pfH(s.pf||0,pfNeed(l))}</p>
+ <div class="ssa"><button class="pri" data-go="${i}">${curGr()>=3?'練習開始':'れんしゅう かいし'}</button>${bp?`<button class="pri bt" data-sb="${i}">バトルで ☆を あつめる</button>`:''}<button class="sec" data-nu="${l.gr}|${esc(l.u)}" ${nU?'':'disabled'}>間違いノート${nU?`（${nU}もん）`:'（まちがい なし）'}</button></div><button class="ssx" data-act="ssx" aria-label="とじる">とじる</button></div>`;
+ app.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)d.remove()})}
 const pfH=(n,N=PF)=>{n=Math.min(n,N);return '★'.repeat(n)+'<i>'+'★'.repeat(N-n)+'</i>'};
 const played=i=>((S.lv[LV[i].id]||{}).plays||0)>0;
 const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||played(i)||(LV[i].gr===S.set.grade&&!testBlock(i)&&(unitFirst(i)||mastered(i-1)||stOf(i-1)>=3));
@@ -1772,9 +1787,6 @@ function home(){
  </div>
  <div class="hxt">
   <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr" data-nokj>算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
-  <div class="mis"><p class="mk2">つぎの ミッション</p>${nt?`<p class="mu">${nt.kind}</p><p class="mtt">${nt.us.length}たんげんの まとめ</p>`:`<p class="mu">${esc(L.u)}</p><p class="mtt">${esc(L.t)}</p>`}
-   <p class="chips">${nt?`<span>9わりで ごうかく</span>`:bPhase(cur)?`<span>バトルで ☆を あつめよう</span>`:''}<span>${rc?`まちがいノート ${rc}もん`:'まちがい ゼロ！'}</span></p>
-   <div class="row">${nt?`<button class="pri big" data-test="${nt.id}">ちょうせん</button>`:`<button class="pri big" data-sg="${cur}">${bPhase(cur)?'バトル':'スタート'}</button>`}${rc?`<button class="sec" data-act="note">まちがいノート</button>`:''}</div></div>
  </div></section>
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
@@ -1792,10 +1804,11 @@ const ICON={note:`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height=
  gear:`<svg viewBox="0 0 60 60"><path d="M30 6l5 6 8-2 2 8 8 3-3 8 5 6-7 4v8l-8 1-3 8-8-3-7 5-4-7-8-1 1-8-6-6 6-6-1-8 8-1 4-7z" fill="#94a3b8" stroke="#111827" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="31" r="8" fill="#fff" stroke="#111827" stroke-width="3"/></svg>`};
 
 /* ---------- drill ---------- */
+let NOTEU=null;
 function startSet(i){
  if(typeof i==='number'){const L=LV[i],k=kgKey(L);S.kg=S.kg||{};if(KG[k]&&!S.kg[k]){S.kg[k]=1;save();if(!LV.some(l=>l.gr===L.gr&&l.u===L.u&&((S.lv[l.id]||{}).plays||0)>0)){kangae(k,i);return}}}
  S.sid++;const per=S.set.per;let items=[];const keys=new Set();
- if(i==='note'){items=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0)).map(regen).filter(Boolean).slice(0,per).map(p=>(p.rv=true,p));if(!items.length){home();return}}
+ if(i==='note'){items=Object.values(S.rev).filter(r=>{if(!NOTEU)return true;const l=lvById(r.lv);return l&&l.gr===NOTEU.gr&&l.u===NOTEU.u}).sort((a,b)=>(b.miss||0)-(a.miss||0)).map(regen).filter(Boolean).slice(0,per).map(p=>(p.rv=true,p));if(!items.length){home();return}}
  else{const L=LV[i];
   const due=Object.values(S.rev).filter(r=>r.lv===L.id&&r.last<S.sid).sort((a,b)=>(b.miss||0)-(a.miss||0)).map(regen).filter(Boolean).slice(0,per);
   for(const p of due){p.rv=true;items.push(p);keys.add(p.k)}
@@ -1953,7 +1966,7 @@ function result(){
  if(D.lv==='test'){const t=testById(D.test.id),F=D.tb;show('result',`<div class="rew">${F?`<div class="tbat">${foeBox(F.f,F.b)}<p class="tbm">${F.msg}</p></div>`:`<div class="stage">${art(CH[D.secOk?12:0])}</div>`}<h2>${D.testPass?`${t.kind} ごうかく！`:D.secOk?'この こうもくは ごうかく！':'ふくしゅう して もういちど！'}</h2>${partyStrip(D.xp)}<p>${D.testPass?(t.k<3?'つぎの がっきの たんげんに すすめるよ':'よく がんばったね！'):`${esc(D.test.u)}：${D.score} / ${D.items.length}もん`}</p><div class="acts center"><button class="pri" data-test="${t.id}">テストに もどる</button><button class="sec" data-act="home">ホームへ</button></div></div>`);
   if(F)requestAnimationFrame(()=>requestAnimationFrame(()=>{document.querySelectorAll('.tbat .bt-bar i').forEach(i=>i.style.width=Math.round(F.a*100)+'%');if(F.a<=0)document.querySelectorAll('.tbat .tfoe').forEach(m=>m.classList.add('down'))}));return}
  const L=D.lv==='note'?null:LV[D.lv],s=L?S.lv[L.id]:null,nx=D.newClear&&D.lv+1<LV.length&&unlocked(D.lv+1)?D.lv+1:D.lv;
- show('result',`<div class="rew"><div class="stage">${art(CH[D.pass?12:0])}</div>
+ show('result',`<div class="rew"><div class="stage">${D.lv==='note'?bossSil():art(CH[D.pass?12:0])}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
  ${partyStrip(D.xp)}
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
@@ -1984,8 +1997,11 @@ function foeView(id){const f=battle.list().find(x=>x.id===id);if(!f){foeZukan();
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
 function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
-function note(){const rs=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0));
- show('note',`<h2>まちがいノート</h2><p class="note">まちがえた もんだいは、つぎから ミッションに また でてくるよ。つぎの かいに かならず でるよ。せいかいしたら ノートから はずれるよ。</p>
+/* まちがいノートの キャラ：その学年の 学年末テストに でる ボスの シルエット */
+const yBoss=()=>{const g=Math.min(6,Math.max(1,homeGr&&homeGr<9?homeGr:S.set.grade||1));return g===6?T_ULT:T_BOSS[g]};
+const bossSil=(cls='')=>`<div class="bsil ${cls}"><img src="img/e/${yBoss()}.webp" alt="学年末の ボス" loading="lazy"><span>？</span></div>`;
+function note(){NOTEU=null;const rs=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0));
+ show('note',`${bossSil('nh')}<h2>まちがいノート</h2><p class="note">まちがえた もんだいは、つぎから ミッションに また でてくるよ。つぎの かいに かならず でるよ。せいかいしたら ノートから はずれるよ。</p>
  ${rs.length?`<div class="acts" style="margin:0 0 16px"><button class="pri" data-act="noteGo">ノートの もんだいを とく（${Math.min(rs.length,S.set.per)}もん）</button></div><ul class="nlist">${rs.map(r=>`<li>${revLine(r)}<small>${esc((lvById(r.lv)||{}).u||'')}・まちがい ${r.miss||1}かい・つぎの かいに でるよ</small></li>`).join('')}</ul>`:'<p class="msg">いまは まちがいが ないよ。すごい！</p>'}`)}
 function gate(){
  show('gate',`<div class="gatebox"><h2>保護者の方へ</h2><p>学習の記録と設定のページです。お子さまが誤って開かないよう、下のボタンを<b>2秒間 長押し</b>してください。</p><button class="pri" id="hold"><span id="holdbar"></span><span>長押しで開く</span></button></div>`);
@@ -2070,6 +2086,7 @@ app.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.go!==undefined){startSet(+b.dataset.go);return}
  if(b.dataset.sg!==undefined){goStage(+b.dataset.sg);return}
+ if(b.dataset.nu!==undefined){const [g,u]=b.dataset.nu.split('|');NOTEU={gr:+g,u};startSet('note');return}
  if(b.dataset.sb!==undefined){if(bOn())battle.open({lv:+b.dataset.sb});else startSet(+b.dataset.sb);return}
  if(b.dataset.gr!==undefined){homeGr=+b.dataset.gr;home();return}
  if(b.dataset.kg!==undefined){const [g,u]=b.dataset.kg.split('|'),ls=LV.map((l,i)=>l.gr==g&&l.u===u&&unlocked(i)?i:-1).filter(i=>i>=0);kangae(b.dataset.kg,ls.length?(ls.find(i=>!mastered(i))??ls[0]):null);return}
@@ -2090,6 +2107,7 @@ app.addEventListener('click',e=>{
  else if(a==='clr'){if(HS)HS.clear();else{clearPad();vals[act]='';paint()}}
  else if(a==='memo'){S.set.memo=!S.set.memo;save();const v=vals.slice(),k=act;drill();vals=v;act=k;paint()}
  else if(a==='memoj'){if(!S.set.memo){S.set.memo=true;save();const v=vals.slice(),k=act;drill();vals=v;act=k;paint()}const m=$('#memow');m&&m.scrollIntoView({behavior:'smooth',block:'start'})}
+ else if(a==='ssx'){document.querySelector('.ssh')?.remove()}
  else if(a==='mclr'){if(MEMO)MEMO.clear()}
  else if(a==='mode'){inMode=inMode==='pen'?'key':'pen';const v=vals.slice(),k=act;drill();vals=v;act=k;paint()}
  else if(a==='quit')home();
@@ -2097,7 +2115,7 @@ app.addEventListener('click',e=>{
  else if(a==='finish')finish();
  else if(a==='after')result();
  else if(a==='note')note();
- else if(a==='noteGo')startSet('note');
+ else if(a==='noteGo'){if(NOTEU&&!Object.values(S.rev).some(r=>{const l=lvById(r.lv);return l&&l.gr===NOTEU.gr&&l.u===NOTEU.u}))NOTEU=null;startSet('note')}
  else if(a==='zukan')zukan();
  else if(a==='foes')foeZukan();
  else if(a==='tgo'&&TP&&TP.sel.length){S.tparty=TP.sel.slice();save();startTest(TP.tid,TP.u)}
