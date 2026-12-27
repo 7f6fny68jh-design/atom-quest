@@ -264,7 +264,7 @@ h3.ph{margin:10px 0 0}
 .edesc{margin:8px 0 12px;padding:10px 14px 12px;border:2px solid rgba(255,255,255,.55);border-radius:14px;background:rgba(10,30,120,.35);font-size:15px;line-height:1.7;font-weight:700}.edesc p{margin:0}.edesc .edh{font-size:13px;color:#ffd84d;letter-spacing:.05em;margin-bottom:4px;padding-bottom:4px;border-bottom:1px dashed rgba(255,255,255,.35)}
 .ln.cmp .opk{gap:10px;margin:0 10px}.ln.cmp .opk button{min-width:76px;height:68px;font-size:34px;border-radius:14px}
 .mimg.tr{display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 58%,color-mix(in srgb,var(--rc,#64748b) 55%,#0b1430) 0,#0b1430 72%)}
-.mimg.tr img{height:100%;width:auto;max-width:100%;object-fit:contain;display:block}
+.mimg.tr{position:relative}.pm .mimg.tr{aspect-ratio:4/3}.mimg.tr img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;display:block}
 .mimg.tr.big{aspect-ratio:4/3}
 /* 見た目の仕上げ：アプリ全体を夜空のゲーム画面に、問題と書く所は白い紙に */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -519,7 +519,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js"></script>
+<script src="battle.js?v=1798356871"></script>
 <script>
 {
 const $=s=>document.querySelector(s);

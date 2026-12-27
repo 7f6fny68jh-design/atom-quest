@@ -95,6 +95,8 @@ const CSS=`
 .bt-fb b small{display:inline-block;margin-left:.55em;padding:0 .45em;border-radius:6px;background:#ffffff1f;font-size:.74em;font-weight:800;color:#dfe6ff;vertical-align:.08em}.bt-fb b small rt{font-size:.62em;color:#c7d2fe}
 .bt .zt{margin-left:.4em;font-size:.72em;vertical-align:.1em}.bt-pc .zt{margin:0 .4em 0 0;font-size:12px}
 .bt-pf{display:block;margin:1px 0 4px;font-size:clamp(12px,1.9cqw,15px);font-weight:800;color:#dfe6ff}.bt-pf rt{font-size:.62em;color:#c7d2fe}
+.bt-pf .rd{display:inline}
+@container (max-width:640px){.bt-snd{top:auto!important;bottom:6px;right:8px;min-height:34px!important;padding:2px 10px;font-size:12px}.bt-fb{width:60cqw!important}.bt-foe{bottom:16%;width:min(36cqw,52cqh)}.bt-h{--w:min(25cqw,40cqh)}.bt-h0{left:31%;bottom:4%}.bt-h1{left:1%;bottom:4%}.bt-h2{left:15%;bottom:45%;--w:min(23cqw,36cqh)}.bt-fb{width:56cqw}.bt-pf{font-size:12px;line-height:1.35}.bt-pf .rd{display:block;font-size:11px}}
 .bt-foe.pinch img,.bt-foe.pinch svg{animation:bt-br 2.6s ease-in-out infinite,bt-pin .5s steps(2) infinite}@keyframes bt-pin{50%{filter:drop-shadow(0 0 10px #ff4d6a) brightness(1.15)}}
 .bt-gt{margin:4px 0 6px!important;font-weight:900;color:#ffc400}.bt-gl{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 0 16px;font-weight:900}.bt-gl div{width:120px}.bt-gl img{width:100%;height:90px;object-fit:contain;display:block}.bt-gl em{display:block;font-style:normal;color:#ffc400}
 .bt-bar{display:block;height:12px;border-radius:6px;background:#3a466f;overflow:hidden}
