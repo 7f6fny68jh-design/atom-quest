@@ -110,7 +110,9 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 button{overflow-wrap:anywhere}
 .tools{display:flex;gap:10px;flex-wrap:wrap}
 .bsil{position:relative;width:min(240px,60vw);aspect-ratio:1;display:grid;place-items:center;margin:0 auto}
-.bsil img{width:100%;height:100%;object-fit:contain;filter:brightness(0) drop-shadow(0 0 14px #7fa8ff) drop-shadow(0 0 2px #cfe0ff);opacity:.92;animation:fvf 3.2s ease-in-out infinite}
+.bsil:before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(190,210,255,.35),rgba(120,150,230,.15) 45%,transparent 70%);filter:blur(10px)}
+.bsil img{position:relative;width:100%;height:100%;object-fit:contain;filter:brightness(0) blur(7px);opacity:.6;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 45%,transparent 78%);mask-image:radial-gradient(circle at 50% 50%,#000 45%,transparent 78%);animation:bsf 4s ease-in-out infinite}
+@keyframes bsf{50%{transform:translateY(-6px);opacity:.48;filter:brightness(0) blur(9px)}}
 .bsil span{position:absolute;font-family:"Dela Gothic One",sans-serif;font-size:56px;color:#ffc400;text-shadow:0 0 12px #000}
 .bsil.nh{width:min(180px,46vw);margin:4px auto 0}
 .ssh{position:fixed;inset:0;z-index:50;background:rgba(5,10,35,.6);display:grid;place-items:end center;padding:12px;animation:ssf .18s ease-out}
@@ -564,7 +566,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798364535"></script>
+<script src="battle.js?v=1798365083"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
