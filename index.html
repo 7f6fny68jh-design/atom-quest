@@ -579,7 +579,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798501130"></script>
+<script src="battle.js?v=1798501560"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1507,14 +1507,15 @@ const unlocked=i=>S.set.all||LV[i].gr<S.set.grade||played(i)||(LV[i].gr===S.set.
 /* ---------- 学期末テスト・学年末テスト ----------
    1学期・2学期・3学期の区切りは、一般的な教科書の配当（4〜7月／9〜12月／1〜3月）に合わせて TERM に たんげんの数で書く。
    学期末テストは その学期の たんげんごとに 10もん。学年末テストは 学期ごとに 10もんで、1年分の たんげんから まんべんなく出す。 */
-const TQ=10;
+const TQ=10,tqOf=(t,u)=>t.year?TQ:Math.min(20,Math.max(TQ,2*((t.sec[u]||[]).length)));
 const TERM={1:[5,11],2:[5,12],3:[6,12],4:[5,12],5:[6,12],6:[4,9]};
 const TK=['1学期末テスト','2学期末テスト','3学期末テスト','学年末テスト'],TKK=['1がっきまつ テスト','2がっきまつ テスト','3がっきまつ テスト','がくねんまつ テスト'];
 const tkind=(gr,k)=>(gr<=3?TKK:TK)[k];
 function termUnits(gr){const all=[];LV.forEach(l=>{if(l.gr===gr&&all[all.length-1]!==l.u)all.push(l.u)});const [a,b]=TERM[gr]||[Math.ceil(all.length/3),Math.ceil(all.length*2/3)];return [all.slice(0,a),all.slice(a,b),all.slice(b)]}
 const termOf=(gr,u)=>termUnits(gr).findIndex(a=>a.includes(u));
 function tests(gr){const us=units(gr),V=us.map(u=>u.n),T=termUnits(gr).map(a=>a.filter(u=>V.includes(u))),r=[];
- T.forEach((a,k)=>{if(a.length)r.push({id:`g${gr}t${k+1}`,gr,k:k+1,kind:tkind(gr,k),us:a,sec:Object.fromEntries(a.map(u=>[u,[u]])),after:V.indexOf(a[a.length-1])})});
+ /* 学期末テストは その学期の たんげんを まぜて 1つの テストに する（ならった じゅんに 出す） */
+ T.forEach((a,k)=>{if(a.length){const nm=gr<=3?`${k+1}がっきの たんげん ぜんぶ`:`${k+1}学期の 単元 ぜんぶ`;r.push({id:`g${gr}t${k+1}`,gr,k:k+1,kind:tkind(gr,k),us:[nm],sec:{[nm]:a},after:V.indexOf(a[a.length-1])})}});
  const ys=T.map((a,k)=>[gr<=3?`${k+1}がっきの まとめ`:`${k+1}学期の まとめ`,a]).filter(x=>x[1].length);
  if(ys.length)r.push({id:`g${gr}y`,gr,k:4,kind:tkind(gr,3),year:1,us:ys.map(x=>x[0]),sec:Object.fromEntries(ys),after:V.length-1});return r}
 const testById=id=>{const g=+id[1];return tests(g).find(t=>t.id===id)};
@@ -1547,11 +1548,11 @@ function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.fi
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
  return `<button class="tcard${done?' done':''}${av?'':' lock'}${t.year?' year':''}" data-test="${t.id}" ${av||done||T.grand?'':'disabled'}>${f?`<img class="tci" src="${f[0].img}" alt="">`:''}<span class="tk">${t.kind}</span><span class="tn">${t.year?'1ねんぶんの まとめ・':''}${t.us.length}こうもく・1こうもく ${TQ}もん・ぜんぶ 9わり いじょうで ごうかく</span>${st}</button>`}
 function testView(id){const t=testById(id);if(!t){home();return}kjNext=t.gr;const T=S.tst[t.id]||{};const done=tDone(t),f=tFoe(t),okN=t.us.filter(u=>secSt(t,u)==='ok').length;
- show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2>${f?foeBox(f,done&&!T.again?0:1-okN/t.us.length,1):''}<p class="note">${t.year?`1ねんかんの まとめ。がっきごとに ${TQ}もん、その がっきの どの たんげんからも でるよ。`:`こうもくごとに ${TQ}もん。`}ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！ とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。${f?' ごうかくした こうもくの ぶんだけ、あいてに ダメージ！':''}</p>
+ show('test',`<div class="tview"><h2>${t.gr}ねんせい ${t.kind}</h2>${f?foeBox(f,done&&!T.again?0:1-okN/t.us.length,1):''}<p class="note">${t.year?`1ねんかんの まとめ。がっきごとに ${TQ}もん、その がっきの どの たんげんからも でるよ。ぜんぶの こうもくで 9わり（${Math.ceil(TQ*.9)}もん）いじょう とれたら ごうかく！`:`その がっきの ${t.sec[t.us[0]].length}つの たんげんから まぜて ${tqOf(t,t.us[0])}もん、ならった じゅんに 出るよ。9わり（${Math.ceil(tqOf(t,t.us[0])*.9)}もん）いじょう とれたら ごうかく！`}${f&&S.set.battle!==false?' テストは バトルで たたかうよ！':''} とどかなかった こうもくは、その たんげんを ${S.set.trep}かい ふくしゅう（9わり いじょう）してから もういちど ちょうせん しよう。${f?' ごうかくした こうもくの ぶんだけ、あいてに ダメージ！':''}</p>
  ${done?`<p class="msg">ごうかく！${t.k<3?' つぎの がっきの たんげんに すすめるよ':''} なんどでも うけなおせるよ</p>`:''}
  <ul class="tsecs">${t.us.map(u=>{const st=secSt(t,u),sc=(T.sec||{})[u]||{},ls=sStages(t,u),ok=tAvail(t)||T.grand;
   const low=ls.slice().sort((a,b)=>pfOf(a)-pfOf(b))[0];
-  return `<li class="ts ${st}"><span class="tu">${esc(u)}${t.year?`<small>${t.sec[u].length}たんげん</small>`:''}${sc.best!=null?`<small>さいこう ${sc.best} / ${TQ}</small>`:''}</span>${st==='ok'?`<span class="tact"><b class="tok">ごうかく</b><button class="sec" data-tid="${t.id}" data-tu="${esc(u)}">もういちど</button></span>`:st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
+  return `<li class="ts ${st}"><span class="tu">${esc(u)}${t.year?`<small>${t.sec[u].length}たんげん</small>`:`<small>${t.sec[u].join('・')}</small>`}${sc.best!=null?`<small>さいこう ${sc.best} / ${tqOf(t,u)}</small>`:''}</span>${st==='ok'?`<span class="tact"><b class="tok">ごうかく</b><button class="sec" data-tid="${t.id}" data-tu="${esc(u)}">もういちど</button></span>`:st==='rev'?`<span class="tact"><b class="trv">ふくしゅう あと ${S.set.trep-(sc.rv||0)}かい</b><button class="sec" data-go="${low}">ふくしゅう する</button></span>`:`<button class="pri" ${ok?`data-tid="${t.id}" data-tu="${esc(u)}"`:'disabled'}>${st==='retry'?'もういちど ちょうせん':'ちょうせん'}</button>`}</li>`}).join('')}</ul>
  <div class="acts"><button class="sec" data-act="home">ホームへ</button></div></div>`)}
 /* テストの まえに、いっしょに たたかう なかまを 2たい えらぶ */
 let TP=null;
@@ -1562,10 +1563,18 @@ function teamPick(id,u){const t=testById(id),fs=tFoe(t);if(!t||!fs||!ownMons().l
  show('team',`<div class="tview"><h2>いっしょに たたかう なかまを えらぼう</h2>${foeBox(fs,1,1)}<p class="note">2たいまで えらべるよ。あいての ぞくせいに つよい なかまを えらぶと、こうかは ばつぐん！ いま ${TP.sel.length} / 2たい</p>
  <div class="zk tpk">${L.map(c=>{const on=TP.sel.includes(c.s);return `<button class="mt tpc${on?' inp':''}" data-tp="${c.s}">${monImg(c)}<b>${esc(c.m)}</b><small>${zTag(zOf(c))}Lv.${mOf(c).lv}${beat(c)?' <em class="tpg">つよい！</em>':weak(c)?' <em class="tpw">にがて</em>':''}</small>${on?`<span class="tpn">${TP.sel.indexOf(c.s)+1}</span>`:''}</button>`}).join('')}</div>
  <div class="acts tpa"><button class="pri" data-act="tgo" ${TP.sel.length?'':'disabled'}>この なかまで ちょうせん</button><button class="sec" data-test="${id}">もどる</button></div></div>`)}
+/* テストの 問題：こうもくの たんげんから まんべんなく えらび、ならった じゅん（ステージの じゅん）に ならべる。
+   バトルで うける ときは、こたえが 数だけの 問題を えらぶ */
+const bOK=p=>!p.w&&p.a.every(x=>typeof x==='number'&&x>=0)&&(p.t.match(/□/g)||[]).length===p.a.length;
 function startTest(id,u){const t=testById(id);if(!t||!t.us.includes(u))return;const by=t.sec[u].map(x=>uStages(t.gr,x)).filter(a=>a.length);if(!by.length)return;
- S.sid++;const items=[],keys=new Set();let k=0,tries=0;const o=Math.floor(Math.random()*by.length);
- while(items.length<TQ&&tries++<400){const a=by[(k+o)%by.length],L=LV[a[Math.floor(Math.random()*a.length)]];const p=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(p.k)&&tries<300)continue;keys.add(p.k);items.push(p);k++}
- shuffleArr(items);save();const T=tOf(id);D={lv:'test',test:{id,u,team:(TP&&TP.tid===id&&TP.sel.length?TP.sel:S.party).slice(0,2),kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill()}
+ const useB=!!(battle&&battle.open&&S.set.battle!==false&&battle.ene),N=tqOf(t,u);
+ S.sid++;const items=[],keys=new Set();let k=Math.floor(Math.random()*by.length),tries=0;
+ while(items.length<N&&tries++<600){const a=by[k%by.length];let p=null;for(let j=0;j<30;j++){const L=LV[a[Math.floor(Math.random()*a.length)]],q=gen(L,Math.floor(Math.random()*2147483647));if(keys.has(q.k)&&tries<500)continue;if(useB&&!bOK(q)&&j<29)continue;p=q;break}if(!p)continue;keys.add(p.k);items.push(p);k++}
+ const ix=p=>LV.findIndex(l=>l.id===p.lv);items.forEach((p,i)=>p._o=i);items.sort((a,b)=>ix(a)-ix(b)||a._o-b._o);
+ save();const T=tOf(id);D={lv:'test',test:{id,u,team:(TP&&TP.tid===id&&TP.sel.length?TP.sel:S.party).slice(0,2),kind:t.kind,fid:battle&&S.set.battle!==false&&battle.ene?tFoeId(t):null,again:!!T.pass,okB:t.us.filter(k=>secSt(t,k)==='ok').length,wasOk:secSt(t,u)==='ok'},items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};
+ if(useB&&D.test.fid){const n=t.us.length,full=D.test.again||D.test.wasOk,fs=tFoes(D.test.fid);
+  battle.open({test:{items,foes:fs,team:D.test.team,start:full?1:1-D.test.okB/n,share:full?1:1/n,need:Math.ceil(items.length*.9),title:`${t.kind}${t.year?'・'+u:''}`,onEnd:()=>{D.t1=Date.now();mark()}}});return}
+ drill()}
 /* テストの バトル：ごうかくした こうもくの ぶんだけ HPが へる。ごうかくは 点数だけで きまり、ぞくせいでは かわらない。
    ぞくせいが ゆうりな なかまには けいけんちの ボーナス（ふりなら すこし へる） */
 function testFoeAfter(ok,need){D.tb=null;const t=testById(D.test.id);if(!t||!D.test.fid||!battle||!battle.ene)return;const fs=tFoes(D.test.fid);if(!fs.length)return;const f=fs[0],fn=fs.map(x=>esc(x.n)).join('と '),zM=c=>Math.max(...fs.map(x=>zMul(zOf(c),x.z)));
