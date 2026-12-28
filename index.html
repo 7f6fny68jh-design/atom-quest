@@ -578,7 +578,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798445105"></script>
+<script src="battle.js?v=1798448871"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1421,7 +1421,7 @@ function tone(fs){try{AC=AC||new (window.AudioContext||window.webkitAudioContext
 
 /* ---------- storage ---------- */
 const KEY='sansu-drill-v1';
-const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],mon:{},party:[],set:{per:20,reward:true,all:false,input:'pen',grade:2,rep:0,trep:2}});
+const def=()=>({v:1,upd:0,sid:0,lv:{},rev:{},col:{},ec:{},hist:[],mon:{},party:[],set:{per:20,reward:true,all:false,input:'pen',grade:2,rep:0,trep:2,rui:5}});
 const norm=j=>{const d=def();const s=Object.assign(d,j);s.set=Object.assign(def().set,j.set||{});s.ec=s.ec||{};s.set.per=20;
  if(!s.ecm){let n=Object.values(s.col||{}).filter(Boolean).length;const pool=EC.filter(c=>!s.ec[c.s]);while(n-->0&&pool.length){const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];s.ec[c.s]=1;s.ecLast=c.s}s.ecm=1}
  s.tst=s.tst||{};s.mon=s.mon||{};s.party=(s.party||[]).filter(x=>s.mon[x]);
@@ -2062,12 +2062,12 @@ function shuffleArr(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.ran
 let strokes=[],cur=null,penSeen=false,recT=null,inMode=S.set.input,cv,ctx,dpr=1,ro=null,vals=[],act=0;
 const curP=()=>D.mode==='fix'?D.fq[D.fi]:D.items[D.i];
 /* なおし：まちがえた 問題を もう一度 → おなじ 形で 数の ちがう 類題を 5問 */
-const RUI=5;
+const RUI=()=>{const n=+S.set.rui;return n>=0&&n<=10?n:5};
 const kataT=p=>p.txt.replace(KATX,'○').replace(/\d+(\.\d+)?/g,m=>m==='0'?'z':m==='1'?'i':'n'+m.replace(/\..*/,'').length+(m.includes('.')?'.'+m.split('.')[1].length:''));
 function ruiOf(p){const L=lvById(p.lv);if(!L)return [];const k0=kata(p),t0=kataT(p),ks=new Set([p.k]),out=[];
- for(let t=0;t<500&&out.length<RUI;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kataT(q)!==t0)continue;ks.add(q.k);q.rui=true;out.push(q)}
- for(let t=0;t<400&&out.length<RUI;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kata(q)!==k0)continue;ks.add(q.k);q.rui=true;out.push(q)}
- for(let t=0;t<200&&out.length<RUI;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k))continue;ks.add(q.k);q.rui=true;out.push(q)}
+ for(let t=0;t<500&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kataT(q)!==t0)continue;ks.add(q.k);q.rui=true;out.push(q)}
+ for(let t=0;t<400&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kata(q)!==k0)continue;ks.add(q.k);q.rui=true;out.push(q)}
+ for(let t=0;t<200&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k))continue;ks.add(q.k);q.rui=true;out.push(q)}
  return out}
 function fixQ(){const q=[];for(const i of D.fix){const p=D.items[i];q.push(p,...ruiOf(p))}return q}
 /* スマホ：もんだい・こたえ・ボタンは 1がめんに おさめ、けいさんメモだけ 下に スクロールして つかう */
@@ -2224,7 +2224,7 @@ function mark(){
   <ol class="mlist${wide?' wide':''}">${its.map((it,i)=>`<li style="--d:${300+i*160}ms"><span class="no">${i+1}</span>${it.fig?`<span class="mf">${it.fig}</span>`:''}<span class="mt">${it.q?`<small>${esc(it.q)}</small>`:''}<span>${lineHTML(it.t,j=>`<span class="av">${esc(it.ans[j])}${j===0?(it.ok?okS:ngS):''}</span>`).replace('◯',it.w?`<span class="av">${esc(it.opAns||'？')}${it.w.cmp?(it.ok?okS:ngS):''}</span>`:'◯')}</span></span>${it.rv?'<span class="rt">ふくしゅう</span>':''}</li>`).join('')}</ol>
  </div>
  <p class="msg">${msg}</p>
- <div class="acts">${D.fix.length?`<button class="pri" data-act="fix">なおしを する（${D.fix.length}もん ＋ にた もんだい ${D.fix.length*RUI}もん）</button>`:`<button class="pri" data-act="finish">つぎへ</button>`}</div>`);
+ <div class="acts">${D.fix.length?`<button class="pri" data-act="fix">なおしを する（${D.fix.length}もん${RUI()?` ＋ にた もんだい ${D.fix.length*RUI()}もん`:''}）</button>`:`<button class="pri" data-act="finish">つぎへ</button>`}</div>`);
  setTimeout(()=>tone(ok===n?[523,659,784,1047]:[523,659]),300);
 }
 function finish(){if(D.lv==='test'){if(D.testPass&&S.set.reward)return reward(2);return result()}if(D.pass&&S.set.reward)return reward(D.score===D.items.length?2:1);result()}
@@ -2310,6 +2310,7 @@ function parent(){
   <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}</select></label>
   <label>コース（受験コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>受験コース</option></select></label>
   <label>ステージ合格に必要な「全問正解」の回数（多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・受験 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
+  <label>直しで、まちがえた1問のあとに出す類題（同じ形で数をかえた問題）の数<select id="sRui">${[0,1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rui==v?'selected':''}>${v?v+'問':'出さない（まちがえた問題だけ）'}</option>`).join('')}</select></label>
   <label>テストで9割に届かなかった項目の復習回数（その単元で9割以上のセットを何回やったら再テストできるか）<select id="sTrep">${[1,2,3,4,5].map(v=>`<option value="${v}" ${S.set.trep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
   <label>ごほうび げんそカード（クリアでカードを1枚）<input type="checkbox" id="sRew" ${S.set.reward?'checked':''}></label>
   <label>モンスター バトル（オフにすると バトルの ボタンと つよさの 表示を かくします。記録は 消えません）<input type="checkbox" id="sBat" ${S.set.battle!==false?'checked':''}></label>
@@ -2325,6 +2326,7 @@ function parent(){
  $('#sGr').onchange=e=>{S.set.grade=+e.target.value;homeGr=null;save()};
  $('#sCo').onchange=e=>{S.set.course=e.target.value;save()};
  $('#sRep').onchange=e=>{S.set.rep=+e.target.value;save()};
+ $('#sRui').onchange=e=>{S.set.rui=+e.target.value;save()};
  $('#sTrep').onchange=e=>{S.set.trep=+e.target.value;save()};
  $('#sRew').onchange=e=>{S.set.reward=e.target.checked;save()};
  $('#sAll').onchange=e=>{S.set.all=e.target.checked;save()};
