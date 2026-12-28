@@ -190,7 +190,7 @@ function makePool(){if(MODE!=null){const L=ctx.LV[MODE];if(!L){pool=ctx.LV.filte
  const low=ctx.LV.filter(l=>l.gr===L.gr-1&&plainOK(l));pool=low.length?low.slice(-4):ctx.LV.filter(l=>l.id==='a1');return}
  const S=ctx.S(),nx=ctx.nextLevel(),ok=ctx.LV.filter((l,i)=>l.sec<=10&&l.gr<=S.set.grade&&(i<=nx||(S.lv[l.id]||{}).plays)&&draw1(l));pool=ok.length?ok.slice(-8):ctx.LV.filter(l=>l.id==='a1')}
 function ask(){let p;for(let i=0;i<20;i++){const q=draw1(pool[R(0,pool.length-1)]);if(q)p=q;if(p&&p.k!==lastK)break}if(!p)p={t:'2 + 3 = □',a:[5],k:''};lastK=p.k;Q={a:p.a[0],t0:Date.now()};val='';
- Q.lv=p.lv;Q.dec=!!(p.dec||p.a[0]%1);E.root.classList.toggle('rich',!!(p.fig||p.q));if(p.q||p.fig||/\[|\n/.test(p.t)){E.q.className='bt-q rich';E.q.innerHTML=(p.q?`<p class="bt-qp">${esc(p.q)}</p>`:'')+(p.fig?`<div class="bt-fig">${p.fig}</div>`:'')+`<div class="bt-ln${p.t.length>14?' long':''}">${ctx.lineHTML(p.t,()=>'<i></i>')}</div>`}
+ Q.lv=p.lv;Q.dec=!!(p.dec||p.a[0]%1);E.root.classList.toggle('rich',!!(p.fig||p.q||p.t.length>18));if(p.q||p.fig||/\[|\n/.test(p.t)){E.q.className='bt-q rich';E.q.innerHTML=(p.q?`<p class="bt-qp">${esc(p.q)}</p>`:'')+(p.fig?`<div class="bt-fig">${p.fig}</div>`:'')+`<div class="bt-ln${p.t.length>14?' long':''}">${ctx.lineHTML(p.t,()=>'<i></i>')}</div>`}
  else{const [a,b]=p.t.split('□');E.q.className='bt-q'+(p.t.length>12?' long':'');E.q.innerHTML=`<span>${esc(a.trim())}</span><i></i><span>${esc((b||'').trim())}</span>`}
  const dk=E.kp.querySelector('[data-n="."]');if(dk)dk.disabled=!Q.dec;
  E.msg.textContent=combo===2?'つぎも せいかいで がったい こうげき！':`${P[turn].c.m}の ばん！`;busy=false;hud()}
