@@ -102,6 +102,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .vt .vr i{visibility:hidden;font-style:normal}.vt .vo{margin-right:auto;padding-right:.3em;font-weight:900}
 .vt .vl{align-self:stretch;height:0;border-top:4px solid currentColor;margin:.08em 0 .12em}
 .vt .va .ab{min-width:100%;justify-content:flex-end;letter-spacing:.06em}
+.mwz{margin:12px 0;padding:12px 14px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff26}.mwz .edh{margin:0 0 6px}.mwr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:15px;flex-wrap:wrap}.mwr b{font-weight:900}.mwr .fx{font-style:normal;font-size:13px;padding:2px 10px;border-radius:999px;background:#ffffff1f;white-space:normal}
 .ab.on{border-bottom-color:var(--or);background:light-dark(#fff3ec,#2a1d17)}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.8em}
 .fr>span:first-child{border-bottom:3px solid currentColor;padding:0 .15em}
@@ -578,7 +579,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798461742"></script>
+<script src="battle.js?v=1798461993"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -609,11 +610,24 @@ function clockF(h,m){let s=`<circle cx="100" cy="100" r="92" fill="#fff" stroke=
  return svg(200,200,s)}
 /* ものさし：テープの長さに合わせて ものさしを みじかくし（4〜12cm）、そのぶん 目もりを 大きく する。
    1cmごとに 色を かえ、5mmの 目もりは 長く、テープの はしから 赤い 点線を 目もりまで おろす */
+let RZN=0;
 function rulerF(mm){const L=Math.min(12,Math.max(4,Math.floor(mm/10)+2)),k=Math.min(10,620/(L*10)),x0=20,y=58,W=N1(L*10*k+x0*2),H=150;
  let s=`<rect x="${x0-12}" y="${y}" width="${N1(L*10*k+24)}" height="76" rx="8" fill="#fffdf2" stroke="${INK}" stroke-width="2.5"/>`;
  for(let c=0;c<L;c++)if(c%2===0)s+=`<rect x="${N1(x0+c*10*k)}" y="${y+2}" width="${N1(10*k)}" height="44" fill="#e3efff"/>`;
  for(let i=0;i<=L*10;i++){const x=N1(x0+i*k),l=i%10?(i%5?14:24):36;s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+l}" stroke="${INK}" stroke-width="${i%10?(i%5?1.4:2):2.6}"/>`;if(i%10===0)s+=`<text x="${x}" y="${y+64}" text-anchor="middle" font-size="22" font-weight="800" fill="${INK}">${i/10}</text>`}
  const e=N1(x0+mm*k);s+=`<rect x="${x0}" y="14" width="${N1(mm*k)}" height="30" rx="4" fill="#ffd000" stroke="${INK}" stroke-width="2.5"/><line x1="${e}" y1="44" x2="${e}" y2="${y+40}" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/><line x1="${x0}" y1="44" x2="${x0}" y2="${y}" stroke="#e5383b" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+ /* 5cmを こえる ときは、テープの はしの まわり 2cmぶんを 虫めがねで 大きく して 下に 出す */
+ if(mm>50){const w0=Math.max(0,Math.min(L*10-20,mm-12)),w1=w0+20,K=31,X=N1((W-20*K)/2),Y=H+14,RY=Y+44,ZH=104,lx0=N1(x0+w0*k),lx1=N1(x0+w1*k);
+  s+=`<rect x="${lx0}" y="10" width="${N1(20*k)}" height="${y+80}" rx="6" fill="none" stroke="#1f5bff" stroke-width="3" stroke-dasharray="7 5"/>`;
+  s+=`<path d="M${lx0} ${y+90}L${X} ${Y}M${lx1} ${y+90}L${N1(X+20*K)} ${Y}" stroke="#1f5bff" stroke-width="2" stroke-dasharray="6 5" fill="none"/>`;
+  s+=`<clipPath id="rzc${++RZN}"><rect x="${X}" y="${Y}" width="${20*K}" height="${ZH+44}" rx="10"/></clipPath><g clip-path="url(#rzc${RZN})"><rect x="${X}" y="${Y}" width="${20*K}" height="${ZH+44}" fill="#f4f8ff"/>`;
+  for(let c=Math.floor(w0/10);c*10<w1;c++)if(c%2===0)s+=`<rect x="${N1(X+(c*10-w0)*K)}" y="${RY+2}" width="${10*K}" height="58" fill="#e3efff"/>`;
+  s+=`<rect x="${X-4}" y="${RY}" width="${20*K+8}" height="${ZH}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+  s+=`<rect x="${X-10}" y="${Y+8}" width="${N1((mm-w0)*K+10)}" height="30" fill="#ffd000" stroke="${INK}" stroke-width="2.5"/>`;
+  for(let i=w0;i<=w1;i++){const x=N1(X+(i-w0)*K),l=i%10?(i%5?22:38):56;s+=`<line x1="${x}" y1="${RY}" x2="${x}" y2="${RY+l}" stroke="${INK}" stroke-width="${i%10?(i%5?2:3):4}"/>`;if(i%10===0)s+=`<text x="${x}" y="${RY+88}" text-anchor="middle" font-size="28" font-weight="800" fill="${INK}">${i/10}</text>`}
+  const ze=N1(X+(mm-w0)*K);s+=`<line x1="${ze}" y1="${Y+38}" x2="${ze}" y2="${RY+64}" stroke="#e5383b" stroke-width="3.5" stroke-dasharray="6 4"/></g>`;
+  s+=`<rect x="${X}" y="${Y}" width="${20*K}" height="${ZH+44}" rx="10" fill="none" stroke="#1f5bff" stroke-width="4"/><text x="${N1(X+20*K-10)}" y="${Y+30}" text-anchor="end" font-size="18" font-weight="800" fill="#1f5bff">🔍 おおきく みると</text>`;
+  return svg(W,Y+ZH+52,s).replace('<svg class="fig"','<svg class="fig wide"')}
  return svg(W,H,s).replace('<svg class="fig"','<svg class="fig wide"')}
 function lineF(start,step,idx){let s=`<line x1="16" y1="50" x2="384" y2="50" stroke="${INK}" stroke-width="3"/>`;
  for(let i=0;i<=10;i++){const x=20+i*36,b=i%5===0;s+=`<line x1="${x}" y1="${b?38:42}" x2="${x}" y2="${b?62:58}" stroke="${INK}" stroke-width="${b?3:2}"/>`;if(b)s+=`<text x="${x}" y="84" text-anchor="middle" font-size="${String(start+i*step).length>5?12:15}" font-weight="700" fill="${INK}">${rd(start+i*step)}</text>`}
@@ -1316,8 +1330,9 @@ function monView(i){const c=EC[i],m=mOf(c);if(!m)return zukan();const st=mStat(c
  ${S.set.battle===false?'':`<p class="zline">ぞくせい ${zTag(zOf(c))}<small>${zTag(ZBEAT[zOf(c)])}に つよい・${zTag(Object.keys(ZBEAT).find(k=>ZBEAT[k]===zOf(c)))}に よわい</small></p>`}
  ${ED[c.s]?(g=>`<div class="edesc"><p class="edh" data-nokj>${enm(c,g)}の ${g>=4?'特ちょう':'とくちょう'}</p><p>${esc(edT(ED[c.s],g))}</p></div>`)(homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))):''}
  <p class="lvbig">Lv.<b>${m.lv}</b>${m.lv<MX?`<small>つぎの レベルまで ${xpNeed(m.lv)-m.xp}</small>`:'<small>さいだい レベル！</small>'}</p><div class="xb big"><i style="width:${xpBar(m)}%"></i></div>
+ ${S.set.battle===false||!CD[c.s]?'':(d=>{const g=curGr(),T=v=>esc(edT(v,g));return `<div class="mwz"><p class="edh" data-nokj>わざ</p>${[[d[1],d[2]],[d[3],d[4]]].map(([n,f])=>`<p class="mwr"><b>${T(n)}</b><i class="fx ${ecFx(f)}">${T(f)}</i></p>`).join('')}<p class="mwr"><span>${T('{基本|きほん}{攻撃|こうげき}{力|りょく}')}</span><b>${d[5]}</b></p></div>`})(CD[c.s])}
  ${S.set.battle===false?'':`<dl class="stats">${st.map((v,k)=>`<dt>${STK[k]}</dt><dd><b>${v}</b><span class="sb"><i style="width:${Math.min(100,v/mx[k]*100)}%"></i></span></dd>`).join('')}</dl>`}
- <div class="acts">${inP?`<button class="sec" data-pt="${i}">パーティから はずす</button>`:`<button class="pri" data-pt="${i}" ${S.party.length>=3?'data-full="1"':''}>パーティに いれる</button>`}<button class="sec" data-ec="${i}">カードを みる</button><button class="sec" data-act="zukan">もどる</button></div>
+ <div class="acts">${inP?`<button class="sec" data-pt="${i}">パーティから はずす</button>`:`<button class="pri" data-pt="${i}" ${S.party.length>=3?'data-full="1"':''}>パーティに いれる</button>`}<button class="sec" data-act="zukan">もどる</button></div>
  ${!inP&&S.party.length>=3?'<p class="note">パーティは 3びきまで。いれると いちばん さいごの なかまと こうたいするよ。</p>':''}</div></div>`)}
 function togglePt(i){const c=EC[i];if(S.party.includes(c.s)){if(S.party.length>1)S.party=S.party.filter(x=>x!==c.s)}else{if(S.party.length>=3)S.party.pop();S.party.push(c.s)}save();monView(i)}
 function ecard(i,big){const c=EC[i],k=S.ec[c.s]||0,no='No.'+String(c.n).padStart(3,'0');

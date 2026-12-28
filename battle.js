@@ -133,13 +133,18 @@ const CSS=`
 @keyframes bt-j{50%{translate:0 -10%}}
 .bt-win em{display:block;font-style:normal;color:#ffc400}
 .bt-over .acts{justify-content:center}.bt-over .sec{color:#fff}
+.bt-smn{position:absolute;left:12px;bottom:10px;z-index:4;min-height:44px;padding:4px 14px;background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;font-size:14px;font-weight:900;border:2px solid #f0abfc;box-shadow:0 0 14px #c026d3aa}.bt-smn:disabled{opacity:.35;box-shadow:none}
+@container (max-width:640px){.bt-smn{bottom:6px;left:8px;min-height:34px;padding:2px 10px;font-size:12px}}
+.bt-pick{position:absolute;inset:0;z-index:8;background:#0a1230f2;display:flex;flex-direction:column;padding:14px;gap:10px}.bt-pick h3{margin:0;font-size:17px;text-align:center}.bt-pick h3 small{display:block;font-size:12px;opacity:.8;margin-top:2px}.bt-pick .pg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;align-content:start}
+.bt-pick .pg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:#1b2a5c;border:2px solid #33478a;border-radius:12px;color:#fff;font-size:12px;font-weight:900;min-height:0}.bt-pick .pg img{width:100%;aspect-ratio:1;object-fit:contain}.bt-pick .pg small{font-size:11px;opacity:.8}.bt-pick .x{align-self:center;min-width:140px;background:#24356f;color:#fff}
+.bt-sm{position:absolute;z-index:3;left:2%;bottom:26%;width:min(26cqw,42cqh);pointer-events:none;filter:drop-shadow(0 0 14px #e879f9)}.bt-sm img{width:100%;display:block}
 .bt-snd{position:absolute;right:12px;bottom:10px;z-index:4;min-height:44px;padding:4px 12px;background:#0a1230d9;color:#fff;font-size:14px}
 @media(max-width:700px){.bt{margin:-10px;height:calc(100dvh - 84px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}.bt-in{grid-template-columns:minmax(0,1fr);gap:8px}.bt-q{font-size:40px}.bt-q.long{font-size:28px}.bt-msg{margin:2px 0 0}.bt-fb{width:48cqw}.bt-pc{padding:5px 6px}.bt-pc b{font-size:12.5px;letter-spacing:-.06em;white-space:nowrap;overflow:hidden}.bt-pc .bt-lv{display:none}.bt-win{font-size:13px}.bt-kp .ok{letter-spacing:-.06em}.bt-kp button{min-height:clamp(40px,6.4vh,52px)}}
 `;
 
 /* ---------- いまの がめん ---------- */
 let E={},cv,g,ps=[],raf=0,last=0,ro=null;
-let MODE=null,FOE=[],P=[],wi=0,F,turn=0,combo=0,Q,val='',busy=true,run=0,okN=0,pool=[],lastK='';
+let smnUsed=false,MODE=null,FOE=[],P=[],wi=0,F,turn=0,combo=0,Q,val='',busy=true,run=0,okN=0,pool=[],lastK='';
 const H=i=>E.hs[i],gone=id=>id!==run||!E.root||!E.root.isConnected;
 const st=()=>{const S=ctx.S();return S.bt=S.bt||{st:0}};
 let ac;
@@ -206,12 +211,13 @@ function open(o){MODE=o&&o.lv!=null?o.lv:null;
  if(!mem.length){ctx.show('battle','<h2>バトル</h2><p class="msg">まずは ミッションを クリアして、なかまを 1ぴき あつめよう！</p><div class="acts"><button class="pri" data-act="home">ホームへ</button></div>');return}
  run++;wi=turn=combo=okN=0;busy=true;ps=[];makePool();makeFoes();
  P=mem.map(c=>{const lv=S.mon[c.s].lv,[hp,at,df]=ctx.mStat(c,lv);return{c,lv,hp,at,df,max:hp,z:ctx.zOf?ctx.zOf(c):'',fx:fxOf(c),col:['#ffe14d','#ff9d00','#ffffff']}});
- ctx.show('battle',`<section class="bt"><div class="bt-stage">${BG}<div class="bt-wave"></div><div class="bt-fb"><b></b><span class="bt-bar"><i></i></span></div><button class="bt-snd"></button>${P.map((p,i)=>{const n=ctx.isNew(p.c);return `<div class="bt-h bt-h${i} r${p.c.r}${n?'':' tile'}${n&&FLIP.has(p.c.s)?' flip':''}"><img src="${ctx.src(p.c)}" alt="${esc(p.c.m)}"></div>`}).join('')}<div class="bt-foe"></div><canvas class="bt-fx"></canvas><div class="bt-call d" aria-live="polite"></div></div><div class="bt-party"></div><div class="bt-in"><div><div class="bt-q"></div><p class="bt-msg"></p></div><div class="bt-kp">${[1,2,3,4,5,'.','del',6,7,8,9,0,'ok'].map(k=>`<button data-n="${k}" class="${k==='.'?'dot':k}">${k==='del'?'けす':k==='ok'?'こうげき':k}</button>`).join('')}</div></div><div class="bt-over" hidden></div></section>`);
+ ctx.show('battle',`<section class="bt"><div class="bt-stage">${BG}<div class="bt-wave"></div><div class="bt-fb"><b></b><span class="bt-bar"><i></i></span></div><button class="bt-snd"></button><button class="bt-smn" hidden>しょうかん</button>${P.map((p,i)=>{const n=ctx.isNew(p.c);return `<div class="bt-h bt-h${i} r${p.c.r}${n?'':' tile'}${n&&FLIP.has(p.c.s)?' flip':''}"><img src="${ctx.src(p.c)}" alt="${esc(p.c.m)}"></div>`}).join('')}<div class="bt-foe"></div><canvas class="bt-fx"></canvas><div class="bt-call d" aria-live="polite"></div></div><div class="bt-party"></div><div class="bt-in"><div><div class="bt-q"></div><p class="bt-msg"></p></div><div class="bt-kp">${[1,2,3,4,5,'.','del',6,7,8,9,0,'ok'].map(k=>`<button data-n="${k}" class="${k==='.'?'dot':k}">${k==='del'?'けす':k==='ok'?'こうげき':k}</button>`).join('')}</div></div><div class="bt-over" hidden></div></section>`);
  const q=s=>document.querySelector(s);E={root:q('.bt'),stage:q('.bt-stage'),wave:q('.bt-wave'),fn:q('.bt-fb b'),fh:q('.bt-fb i'),foe:q('.bt-foe'),call:q('.bt-call'),party:q('.bt-party'),q:q('.bt-q'),msg:q('.bt-msg'),kp:q('.bt-kp'),over:q('.bt-over'),hs:[...document.querySelectorAll('.bt-h')]};
  scrollTo(0,0);fitH();addEventListener('resize',fitH);window.visualViewport&&visualViewport.addEventListener('resize',fitH);setTimeout(fitH,300);
  cv=q('.bt-fx');g=cv.getContext('2d');if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(E.stage);
  P.forEach((p,i)=>{const m=H(i).querySelector('img'),f=()=>{p.col=colOf(m,p.c);H(i).style.setProperty('--t',Math.min(1,m.naturalHeight/m.naturalWidth||1))};if(m.complete&&m.naturalWidth)f();else m.onload=f});
  E.kp.onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.n)};
+ smnUsed=false;{const sm=q('.bt-smn'),G=ctx.S().foes||{};sm.hidden=!Object.keys(G).some(id=>G[id]&&ENE.some(e=>e.id===id));sm.onclick=()=>smnPick()}
  const sb=q('.bt-snd'),sl=()=>sb.textContent=st().mute?'おと なし':'おと あり';sl();sb.onclick=()=>{st().mute=!st().mute;ctx.save();sl()};
  spawn(run)}
 async function spawn(id){busy=true;const f=FOE[wi],e=E.foe,hp=Math.round(f.hp*(24.4*foeF()+2));F={hp,max:hp};e.getAnimations().forEach(a=>a.cancel());e.className='bt-foe'+(f.boss?' boss':'');
@@ -233,6 +239,18 @@ async function strike(p,i){const el=H(i),t=mid(E.foe,.5),h=mid(el,.45),c=p.col,k
 }
 function hit(c,n,big){const e=E.foe,t=mid(e,.5);F.hp=Math.max(0,F.hp-n);tone([160],'sawtooth',.22,.12);add({k:'glow',x:t.x,y:t.y,c:c[0],s:t.w*(big?.95:.6),life:.35});add({k:'ring',x:t.x,y:t.y,c:c[2],s:t.w*.7,life:.45});burst(t.x,t.y,c,big?46:22,t.w*.035);num(e,n,big?'#ffc400':'#fff',big);shake(big?16:8);
  anim(e,[{transform:'none',filter:'brightness(1)'},{transform:'translateX(8%) rotate(5deg)',filter:'brightness(2.4)'},{transform:'translateX(-4%)',filter:'brightness(1)'},{transform:'none'}],{duration:420});E.fh.style.width=F.hp/F.max*100+'%'}
+/* しょうかん：たおして ゲットした 敵を 1かいの バトルで 1かいだけ よぶ。よばれた 敵は 1かい こうげきして かえる（ターンは つかわない） */
+function smnPick(){if(busy||smnUsed)return;const G=ctx.S().foes||{},cur=FOE[wi]&&FOE[wi].id,L=ENE.filter(e=>G[e.id]&&e.id!==cur);if(!L.length)return;
+ const d=document.createElement('div');d.className='bt-pick';d.innerHTML=`<h3>よぶ モンスターを えらんでね<small>1かいの バトルで 1かいだけ よべるよ</small></h3><div class="pg">${L.map(e=>`<button data-e="${e.id}"><img src="img/e/${e.id}.webp" alt="" loading="lazy"><span>${esc(e.n)}</span>${ctx.zTag?ctx.zTag(e.z):''}</button>`).join('')}</div><button class="x">やめる</button>`;
+ E.root.append(d);d.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;d.remove();if(b.dataset.e)summon(ENE.find(e=>e.id===b.dataset.e))}}
+async function summon(e){if(busy||smnUsed||!e)return;smnUsed=true;const id=run;busy=true;hud();const sm=E.root.querySelector('.bt-smn');if(sm)sm.disabled=true;
+ const el=document.createElement('div');el.className='bt-sm';el.innerHTML=`<img src="img/e/${e.id}.webp" alt="">`;E.stage.append(el);
+ tone([392,523,659,784],'triangle',.12,.06);call(`${e.n}を しょうかん！`,'#f0abfc',1100);
+ await anim(el,[{opacity:0,transform:'translateX(-60%) scale(.6)'},{opacity:1,transform:'none'}],{duration:500,easing:'ease-out'});await wait(450);if(gone(id))return el.remove();
+ const t=mid(E.foe,.5),h=mid(el,.5);await anim(el,[{transform:'none'},{transform:`translate(${(t.x-h.x)*.6}px,${(t.y-h.y)*.4}px) scale(1.1)`},{transform:'none'}],{duration:520,easing:'ease-in-out'});if(gone(id))return el.remove();
+ const f=FOE[wi],m=zm(e.z,f.z),base=P.reduce((s,p)=>s+p.at,0)/P.length;hit(ZC[e.z]||['#f0abfc','#c026d3','#fff'],Math.round(base*1.6*m)+R(0,6),true);if(m>1){super_(ZC[e.z]||['#f0abfc','#c026d3','#fff']);call('こうかは ばつぐん！','#ffc400',900)}
+ await wait(650);await anim(el,[{opacity:1},{opacity:0,transform:'translateX(-40%) scale(.7)'}],{duration:450});el.remove();if(gone(id))return;
+ if(F.hp<=0)return down(id);busy=false;hud()}
 function next(){do turn=(turn+1)%P.length;while(P[turn].hp<=0)}
 /* 敵の こうげき：ためて（ひかる）→ ぞくせいの わざ。ほのお＝火の玉、みず＝水のビーム、しぜん＝はっぱ */
 async function foeAtk(f,e,t){const c=ZC[f.z]||f.c,el=E.foe;tone([180,240],'triangle',.12,.06);
