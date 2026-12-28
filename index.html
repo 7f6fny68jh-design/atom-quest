@@ -578,7 +578,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798448871"></script>
+<script src="battle.js?v=1798461742"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2347,7 +2347,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{

@@ -117,7 +117,12 @@ const CSS=`
 .bt-q.long{font-size:clamp(26px,3.8vw,42px)}
 .bt-q i{font-style:normal;min-width:2.1em;height:1.3em;display:inline-grid;place-items:center;border-bottom:6px solid #ff5a1f;background:#ffffff14;color:#ffc400}
 .bt-msg{text-align:center;margin:6px 0 0;min-height:1.4em;font-weight:700;color:#b9c5ea}
-.bt-kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.bt-kp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.bt-kp .ok{grid-column:span 2}.bt-kp .dot:disabled{opacity:.3}
+.bt.rich{grid-template-rows:minmax(96px,1fr) auto auto}.bt.rich .bt-pc{padding:2px 8px}.bt.rich .bt-pc .zt,.bt.rich .bt-pc .bt-lv{display:none}.bt.rich .bt-pc b{display:inline;margin-right:.5em;font-size:13px}.bt.rich .bt-pc>span:not(.bt-bar){display:inline}.bt.rich .bt-pc .bt-bar{display:block;height:6px;margin-top:2px}.bt.rich .bt-party{padding-top:4px;padding-bottom:4px}
+@media(max-height:600px){.bt.rich .bt-fig svg{height:clamp(60px,13vh,120px)!important}.bt.rich .bt-qp{font-size:12px!important;line-height:1.25}}
+@media(max-height:700px){.bt.rich .bt-fig svg{height:clamp(70px,16vh,150px)}.bt.rich .bt-qp{font-size:13px}.bt.rich .bt-ln{font-size:22px}.bt.rich .bt-kp button{min-height:38px}.bt.rich .bt-in{gap:4px!important}}
+.bt-q.rich{display:flex;flex-direction:column;gap:4px;font-size:inherit}.bt-qp{margin:0;font-size:clamp(13px,1.6vw,17px);font-weight:700;line-height:1.35;text-align:left}.bt-fig{background:#fff;border-radius:10px;padding:4px;display:flex;justify-content:center;color:#111827}.bt-fig{width:100%;box-sizing:border-box}.bt-fig svg{display:block;width:100%;height:clamp(70px,20vh,190px)}
+.bt-ln{font-size:clamp(22px,3.6vw,40px);display:flex;flex-wrap:wrap;gap:.2em;justify-content:center;align-items:center}.bt-ln.long{font-size:clamp(17px,2.6vw,28px)}.bt-ln .fr{display:inline-flex;flex-direction:column;align-items:center;font-size:.8em;line-height:1.05}.bt-ln .fr span:first-child{border-bottom:2px solid currentColor}.bt-ln .lbr{flex-basis:100%;height:0}
 .bt-kp button{min-height:clamp(40px,7vh,72px);font-size:26px;padding:0;background:#24356f;color:#fff}
 .bt-kp .ok{background:#ff5a1f;font-size:clamp(12px,1.7vw,18px);white-space:normal;line-height:1.1;letter-spacing:-.04em}.bt-kp .del{font-size:16px}
 .bt-over{position:absolute;inset:0;z-index:20;background:#070d28e8;display:grid;place-items:center;padding:18px;overflow:auto;text-align:center}
@@ -167,12 +172,22 @@ function num(el,n,c,big){const p=mid(el,.35),e=document.createElement('div');e.c
 
 /* ---------- もんだい：もう といた テーマと、つぎの テーマまでの みじかい けいさん ---------- */
 const plain=p=>p.a.length===1&&!p.q&&!p.fig&&!p.w&&/^[0-9+−×÷=□() ]+$/.test(p.t)&&Number.isInteger(p.a[0])&&p.a[0]>=0&&p.a[0]<=9999;
-const draw1=L=>{for(let i=0;i<14;i++){const p=ctx.gen(L,Math.floor(Math.random()*2147483647));if(plain(p))return p}return null};
-function makePool(){if(MODE!=null){const L=ctx.LV[MODE];if(L&&draw1(L)){pool=[L];return}
- /* キーで こたえられない テーマ（図や 分数など）は、同じ学年の それまでの テーマから だす */
- const near=ctx.LV.filter((l,i)=>i<MODE&&L&&l.gr===L.gr&&l.sec<=10&&draw1(l));if(near.length){pool=near.slice(-4);return}}const S=ctx.S(),nx=ctx.nextLevel(),ok=ctx.LV.filter((l,i)=>l.sec<=10&&l.gr<=S.set.grade&&(i<=nx||(S.lv[l.id]||{}).plays)&&draw1(l));pool=ok.length?ok.slice(-8):ctx.LV.filter(l=>l.id==='a1')}
-function ask(){let p;for(let i=0;i<8;i++){p=draw1(pool[R(0,pool.length-1)]);if(p&&p.k!==lastK)break}if(!p)p={t:'2 + 3 = □',a:[5],k:''};lastK=p.k;Q={a:p.a[0],t0:Date.now()};val='';
- const [a,b]=p.t.split('□');E.q.className='bt-q'+(p.t.length>12?' long':'');E.q.innerHTML=`<span>${esc(a.trim())}</span><i></i><span>${esc((b||'').trim())}</span>`;
+/* ステージの バトルでは、文や 図の ある 問題も その まま だす（こたえが 数 1つの もの） */
+const plain2=p=>p.a.length===1&&!p.w&&typeof p.a[0]==='number'&&p.a[0]>=0&&String(p.a[0]).replace('.','').length<=7&&(p.t.match(/□/g)||[]).length===1;
+const okP=p=>MODE!=null?plain2(p):plain(p);
+const draw1=L=>{for(let i=0;i<20;i++){const p=ctx.gen(L,Math.floor(Math.random()*2147483647));if(okP(p))return p}return null};
+/* 式だけで こたえられるか：ためしに 何回か つくって しらべる（運で 外れないように 多めに） */
+const plainOK=L=>{for(let i=0;i<60;i++)if(okP(ctx.gen(L,Math.floor(Math.random()*2147483647))))return true;return false};
+function makePool(){if(MODE!=null){const L=ctx.LV[MODE];if(!L){pool=ctx.LV.filter(l=>l.id==='a1');return}if(plainOK(L)){pool=[L];return}
+ /* キーで こたえられない テーマ（図や 表など）は、①同じ 単元の ほかの テーマ ②同じ学年の それまでの テーマ ③ひとつ下の 学年の さいごの テーマ の じゅんに さがす。上の 学年の 問題は ださない */
+ const same=ctx.LV.filter(l=>l.gr===L.gr&&l.u===L.u&&l!==L&&plainOK(l));if(same.length){pool=same;return}
+ const near=ctx.LV.filter((l,i)=>i<MODE&&l.gr===L.gr&&plainOK(l));if(near.length){pool=near.slice(-4);return}
+ const low=ctx.LV.filter(l=>l.gr===L.gr-1&&plainOK(l));pool=low.length?low.slice(-4):ctx.LV.filter(l=>l.id==='a1');return}
+ const S=ctx.S(),nx=ctx.nextLevel(),ok=ctx.LV.filter((l,i)=>l.sec<=10&&l.gr<=S.set.grade&&(i<=nx||(S.lv[l.id]||{}).plays)&&draw1(l));pool=ok.length?ok.slice(-8):ctx.LV.filter(l=>l.id==='a1')}
+function ask(){let p;for(let i=0;i<20;i++){const q=draw1(pool[R(0,pool.length-1)]);if(q)p=q;if(p&&p.k!==lastK)break}if(!p)p={t:'2 + 3 = □',a:[5],k:''};lastK=p.k;Q={a:p.a[0],t0:Date.now()};val='';
+ Q.lv=p.lv;Q.dec=!!(p.dec||p.a[0]%1);E.root.classList.toggle('rich',!!(p.fig||p.q));if(p.q||p.fig||/\[|\n/.test(p.t)){E.q.className='bt-q rich';E.q.innerHTML=(p.q?`<p class="bt-qp">${esc(p.q)}</p>`:'')+(p.fig?`<div class="bt-fig">${p.fig}</div>`:'')+`<div class="bt-ln${p.t.length>14?' long':''}">${ctx.lineHTML(p.t,()=>'<i></i>')}</div>`}
+ else{const [a,b]=p.t.split('□');E.q.className='bt-q'+(p.t.length>12?' long':'');E.q.innerHTML=`<span>${esc(a.trim())}</span><i></i><span>${esc((b||'').trim())}</span>`}
+ const dk=E.kp.querySelector('[data-n="."]');if(dk)dk.disabled=!Q.dec;
  E.msg.textContent=combo===2?'つぎも せいかいで がったい こうげき！':`${P[turn].c.m}の ばん！`;busy=false;hud()}
 
 /* ---------- すすみぐあい ---------- */
@@ -181,7 +196,7 @@ function hud(){P.forEach((p,i)=>{H(i).classList.toggle('out',p.hp<=0);H(i).class
  E.party.style.gridTemplateColumns=`repeat(${P.length},minmax(0,1fr))`;E.party.innerHTML=P.map((p,i)=>`<div class="bt-pc${i===turn?' now':''}"><b>${esc(p.c.m)}</b><span>${ctx.zTag?ctx.zTag(p.z):''}<span class="bt-lv">Lv.${p.lv}</span><span class="bt-hp">HP ${p.hp} / ${p.max}</span></span><span class="bt-bar"><i style="width:${p.hp/p.max*100}%"></i></span></div>`).join('');
  {const f=FOE[wi];E.fn.innerHTML=esc(f.n)+(ctx.zTag?ctx.zTag(f.z):'')+(f.e?`<span class="bt-pf">${habit(f.e)}</span>`:'');E.foe.classList.toggle('pinch',F.hp>0&&F.hp/F.max<.3)}E.fh.style.width=F.hp/F.max*100+'%';
  E.wave.innerHTML=(MODE!=null?`${esc(ctx.LV[MODE].t)} `:`ステージ ${st().st+1}`)+FOE.map((_,i)=>`<i class="${i<=wi?'on':''}"></i>`).join('');
- const a=E.q.querySelector('i');if(a)a.textContent=val;for(const b of E.kp.children)b.disabled=busy}
+ const a=E.q.querySelector('i');if(a)a.textContent=val;for(const b of E.kp.children)b.disabled=busy||(b.dataset.n==='.'&&!(Q&&Q.dec))}
 /* 敵のつよさ：ステージごとに上がる。ただし なかまの へいきんレベル+3 まで（長くなりすぎないように） */
 const foeF=()=>1+(Math.min(st().st+1,Math.round(P.reduce((s,p)=>s+p.lv,0)/P.length)+3)-1)*.09;
 function open(o){MODE=o&&o.lv!=null?o.lv:null;
@@ -191,7 +206,7 @@ function open(o){MODE=o&&o.lv!=null?o.lv:null;
  if(!mem.length){ctx.show('battle','<h2>バトル</h2><p class="msg">まずは ミッションを クリアして、なかまを 1ぴき あつめよう！</p><div class="acts"><button class="pri" data-act="home">ホームへ</button></div>');return}
  run++;wi=turn=combo=okN=0;busy=true;ps=[];makePool();makeFoes();
  P=mem.map(c=>{const lv=S.mon[c.s].lv,[hp,at,df]=ctx.mStat(c,lv);return{c,lv,hp,at,df,max:hp,z:ctx.zOf?ctx.zOf(c):'',fx:fxOf(c),col:['#ffe14d','#ff9d00','#ffffff']}});
- ctx.show('battle',`<section class="bt"><div class="bt-stage">${BG}<div class="bt-wave"></div><div class="bt-fb"><b></b><span class="bt-bar"><i></i></span></div><button class="bt-snd"></button>${P.map((p,i)=>{const n=ctx.isNew(p.c);return `<div class="bt-h bt-h${i} r${p.c.r}${n?'':' tile'}${n&&FLIP.has(p.c.s)?' flip':''}"><img src="${ctx.src(p.c)}" alt="${esc(p.c.m)}"></div>`}).join('')}<div class="bt-foe"></div><canvas class="bt-fx"></canvas><div class="bt-call d" aria-live="polite"></div></div><div class="bt-party"></div><div class="bt-in"><div><div class="bt-q"></div><p class="bt-msg"></p></div><div class="bt-kp">${[1,2,3,4,5,'del',6,7,8,9,0,'ok'].map(k=>`<button data-n="${k}" class="${k}">${k==='del'?'けす':k==='ok'?'こうげき':k}</button>`).join('')}</div></div><div class="bt-over" hidden></div></section>`);
+ ctx.show('battle',`<section class="bt"><div class="bt-stage">${BG}<div class="bt-wave"></div><div class="bt-fb"><b></b><span class="bt-bar"><i></i></span></div><button class="bt-snd"></button>${P.map((p,i)=>{const n=ctx.isNew(p.c);return `<div class="bt-h bt-h${i} r${p.c.r}${n?'':' tile'}${n&&FLIP.has(p.c.s)?' flip':''}"><img src="${ctx.src(p.c)}" alt="${esc(p.c.m)}"></div>`}).join('')}<div class="bt-foe"></div><canvas class="bt-fx"></canvas><div class="bt-call d" aria-live="polite"></div></div><div class="bt-party"></div><div class="bt-in"><div><div class="bt-q"></div><p class="bt-msg"></p></div><div class="bt-kp">${[1,2,3,4,5,'.','del',6,7,8,9,0,'ok'].map(k=>`<button data-n="${k}" class="${k==='.'?'dot':k}">${k==='del'?'けす':k==='ok'?'こうげき':k}</button>`).join('')}</div></div><div class="bt-over" hidden></div></section>`);
  const q=s=>document.querySelector(s);E={root:q('.bt'),stage:q('.bt-stage'),wave:q('.bt-wave'),fn:q('.bt-fb b'),fh:q('.bt-fb i'),foe:q('.bt-foe'),call:q('.bt-call'),party:q('.bt-party'),q:q('.bt-q'),msg:q('.bt-msg'),kp:q('.bt-kp'),over:q('.bt-over'),hs:[...document.querySelectorAll('.bt-h')]};
  scrollTo(0,0);fitH();addEventListener('resize',fitH);window.visualViewport&&visualViewport.addEventListener('resize',fitH);setTimeout(fitH,300);
  cv=q('.bt-fx');g=cv.getContext('2d');if(ro)ro.disconnect();ro=new ResizeObserver(fit);ro.observe(E.stage);
@@ -228,7 +243,7 @@ async function foeAtk(f,e,t){const c=ZC[f.z]||f.c,el=E.foe;tone([180,240],'trian
  else{for(let i=0;i<3;i++){add({k:'shot',x:e.x-e.w*.3,y:e.y-20,X:t.x,Y:t.y+(i-1)*14,arc:50+i*20,c:c[0],c2:c[1],s:20,life:.55});tone([220-i*30],'sawtooth',.1,.05);await wait(90)}}
  await wait(450)}
 function super_(c){const t=mid(E.foe,.5);add({k:'glow',x:t.x,y:t.y,c:c[0],s:t.w*1.1,life:.5});for(const d of[0,120])setTimeout(()=>E.root.isConnected&&add({k:'ring',x:t.x,y:t.y,c:c[d?1:0],s:t.w*.9,life:.5}),d);burst(t.x,t.y,c,30,t.w*.03,'star');shake(16)}
-async function submit(){if(busy||!val)return;const id=run,right=+val===Q.a;busy=true;hud();
+async function submit(){if(busy||!val)return;const id=run,right=Math.abs(+val-Q.a)<1e-9;busy=true;hud();
  if(right){okN++;combo++;tone([880,1175],'square',.09,.05);E.msg.textContent=combo>=2?`せいかい！ ${combo}れんぞく！`:'せいかい！';
   if(combo>=3&&alive().length>1){combo=0;call('がったい こうげき！！','#ffc400',1300);tone([523,659,784,1047],'square',.12,.06);await wait(750);if(gone(id))return;const a=alive();await Promise.all(a.map(p=>strike(p,P.indexOf(p))));if(gone(id))return;hit(['#ffc400','#ff5a1f','#ffffff'],Math.round(a.reduce((s,p)=>s+p.at*zm(p.z,FOE[wi].z),0)*1.6)+R(0,4),true)}
   else{const p=P[turn],m=zm(p.z,FOE[wi].z),cr=Date.now()-Q.t0<4000;call(moveOf(p.c)+'！',p.col[0],1000);await strike(p,turn);if(gone(id))return;hit(p.col,Math.round(p.at*1.6*m*(cr?1.2:1))+R(0,4),cr||m>1);
@@ -248,6 +263,6 @@ async function down(id){const e=E.foe,f=FOE[wi],t=mid(e,.5);tone([400,300,200,12
  await wait(f.boss?3200:2700);if(gone(id))return;if(wi<FOE.length-1){wi++;next();spawn(id)}else win()}
 function win(){run++;tone([523,523,523,698,880,784,880,1047],'square',.14,.06);const x=okN*3+10,up=P.map(p=>ctx.addXP(p.c.s,x)),sw=MODE!=null&&ctx.stageWin?ctx.stageWin(MODE):null,n=sw?st().st:st().st+1;if(!sw)st().st=n;ctx.save();
  E.over.innerHTML=`<div><h2 class="d">しょうり！</h2>${sw?`<p>${okN}もん せいかい！ ☆を 1こ ゲット！</p><p class="bt-sw">${sw.h}</p><p>${sw.done?'この テーマは マスター！ つぎの テーマが ひらいたよ':`あと ☆${sw.left}こで マスター！ ふつうの 練習でも あつまるよ`}</p>`:`<p>${okN}もん せいかい！ ステージ ${n}を クリアしたよ。</p>`}<div class="bt-win">${P.map((p,i)=>`<div><img src="${ctx.src(p.c)}" alt="">${esc(p.c.m)}<em>+${x} けいけんち</em>${up[i]&&up[i].to>up[i].from?`<em>Lv.${up[i].to}に アップ！</em>`:''}</div>`).join('')}</div>${(FOE.got||[]).length?`<p class="bt-gt">ゲットした てき</p><div class="bt-gl">${FOE.got.map(g=>`<div><img src="img/e/${g.f.id}.webp" alt="">${esc(g.f.n)}${g.nw?'<em>NEW!</em>':''}</div>`).join('')}</div>`:''}<div class="acts">${sw?(sw.done?`<button class="pri" data-sg="${sw.next}">つぎの テーマへ</button>`:`<button class="pri" data-sb="${MODE}">もういちど バトル</button>`):'<button class="pri" data-act="battle">つぎの ステージへ</button>'}<button class="sec" data-act="foes">てき ずかん</button><button class="sec" data-act="zukan">なかま ずかん</button><button class="sec" data-act="home">ホームへ</button></div></div>`;E.over.hidden=false;E.over.querySelector('button').focus()}
-function key(k){if(busy)return;if(k==='ok')return submit();val=k==='del'?val.slice(0,-1):(val+k).slice(0,4);tone([500],'square',.04,.03);E.q.querySelector('i').textContent=val}
-document.addEventListener('keydown',e=>{if(!E.root||!E.root.isConnected||!E.over.hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter'&&!e.target.closest('.bt-snd,header')){e.preventDefault();key('ok')}});
-return{open,place,habit,mapSvg,list:()=>ENE.map(e=>({...e,img:'img/e/'+e.id+'.webp'})),ene,city:ctx.city,daily:g=>{const D=DAILY(g);return [...D.low,...D.mid].map(e=>e.id)}}};
+function key(k){if(busy)return;if(k==='ok')return submit();if(k==='.'){if(!Q.dec||val.includes('.'))return;val=(val||'0')+'.'}else val=k==='del'?val.slice(0,-1):(val+k).slice(0,Q.dec?8:7);tone([500],'square',.04,.03);E.q.querySelector('i').textContent=val}
+document.addEventListener('keydown',e=>{if(!E.root||!E.root.isConnected||!E.over.hidden)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='.')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='Enter'&&!e.target.closest('.bt-snd,header')){e.preventDefault();key('ok')}});
+return{open,_pool:i=>{const m=MODE;MODE=i;makePool();MODE=m;return pool.map(l=>l.id)},place,habit,mapSvg,list:()=>ENE.map(e=>({...e,img:'img/e/'+e.id+'.webp'})),ene,city:ctx.city,daily:g=>{const D=DAILY(g);return [...D.low,...D.mid].map(e=>e.id)}}};
