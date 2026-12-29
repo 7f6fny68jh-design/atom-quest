@@ -107,6 +107,8 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .ab.on{border-bottom-color:var(--or);background:light-dark(#fff3ec,#2a1d17)}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.8em}
 .fr>span:first-child{border-bottom:3px solid currentColor;padding:0 .15em}
+.ft{margin:0 .12em;font-size:.84em;line-height:1.08}
+.fr.ft>span:first-child{border-bottom-width:2px}.bt-qp .ft{font-size:.95em}
 .fr .ab{min-height:1.1em;min-width:1.5em}
 .hint{min-height:1.6em;text-align:center;color:var(--sub);font-size:17px}
 .hint.bad{color:var(--red);font-weight:900}
@@ -580,7 +582,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798506048"></script>
+<script src="battle.js?v=1798506081"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1481,6 +1483,9 @@ function lineHTML(t,f){let h=esc(t),k=0;
  h=h.replace(/\[([^\/\]]*)\/([^\]]*)\]/g,(m,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`);
  /* 式は とちゅうで 改行しない。まず 文字を 小さくして 1行に 入れ、それでも 入らない ときだけ 式と 式の あいだ（全角スペース・「、」）で 改行する。\n は かならず 改行 */
  return h.replace(/□/g,()=>f(k++)).split('\n').map(x=>`<span class="lnl">${x.split(/　|(?<=、)/).filter(s=>s.trim()).map(s=>`<span class="lnp">${s.trim().split(/ (?=[=＝] )/).map(q=>`<span class="lnq">${q}</span>`).join(' ')}</span>`).join('<span class="lsp"></span>')}</span>`).join('<span class="lbr"></span>')}
+/* 5・6年は、文の 中の「5分の4」を 教科書と 同じ 上下の 分数で 見せる。もとの 文（txt・k）は かえないので、まちがいノートの 記録は そのまま つかえる */
+const frT=h=>h.replace(/(\d+)分の(\d+)/g,(m,a,b)=>`<span class="fr ft"><span>${b}</span><span>${a}</span></span>`);
+const qh=(t,lv)=>{const h=esc(t),L=lvById(lv);return L&&L.gr>4?frT(h):h};
 /* 1行に 入らない ときは 文字を すこしずつ 小さくする（それでも 入らなければ 折り返す） */
 /* fix（そろえた 大きさ）が ある ときは、大きさは そのままで ①式と 式の あいだ ②＝の まえ の じゅんに 改行して 入れる。それでも 入らない ときだけ 小さくする */
 function fitLn(el,min=18,fix,sent){if(!el)return;el.style.fontSize=fix?fix+'px':'';el.classList.remove('wrapok','wrapok2','wrapok3');let fs=parseFloat(getComputedStyle(el).fontSize),n=0;const ov=()=>el.scrollWidth>el.clientWidth+1;
@@ -1489,7 +1494,7 @@ function fitLn(el,min=18,fix,sent){if(!el)return;el.style.fontSize=fix?fix+'px':
 /* 1回の 練習（テスト）の 問題を ぜんぶ ためしに ならべて、いちばん 長い 式が 1行に 入る 大きさに そろえる */
 function lnFsFor(list,el,min=18){if(!el||!list.length)return null;const c=el.cloneNode(false);c.removeAttribute('id');c.className=c.className.replace(/\b(cmp|cho|wrapok\d?)\b/g,'');c.style.cssText='position:absolute;visibility:hidden;left:0;right:0;pointer-events:none';el.parentNode.style.position=el.parentNode.style.position||'relative';el.parentNode.appendChild(c);c.style.width=el.clientWidth+'px';
  let fs=1e9;for(const p of list){c.innerHTML=lineHTML(p.t,()=>'<button class="ab">000</button>').replace('◯','<span class="opk"><button>＋</button><button>−</button><button>×</button><button>÷</button></span>');const f=fitLn(c,min);if(!c.classList.contains('wrapok'))fs=Math.min(fs,f)}c.remove();return fs<1e9?fs:null}
-const ansText=p=>lineHTML(p.t,j=>`<b>${esc(fmt(p.a[j]))}</b>`).replace('◯',p.w?`<b>${p.w.op}</b>`:'◯');
+const ansText=p=>lineHTML(p.t,j=>`<b>${esc(fmt(p.a[j]))}</b>`).replace('◯',p.w?`<b>${qh(p.w.op,p.lv)}</b>`:'◯');
 const fmt=x=>typeof x==='number'?String(Math.round(x*1e6)/1e6):String(x);
 /* q0＝直す 前の 問題文。まえの 記録は k0 で 見つける */
 /* 問題の 文だけ 直した とき：おなじ seed・答え・数なら、まえの 記録を そのまま つかう（k は 記録の ものに そろえ、正解で 消えるように する） */
@@ -2147,7 +2152,7 @@ function drill(){
  <div class="dtop"><button class="sec" data-act="quit">やめる</button><div class="ttl">${isFix?'なおし':D.lv==='test'?`${D.test.kind}・${esc(D.test.u)}`:L?`${esc(L.u)}・${esc(L.t)}`:'まちがいノート'}</div><div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<pos?'on':k===pos?'cur':''}"></i>`).join('')}</div><div id="timer"></div></div>
  <div class="dgrid">
   <div class="qbox" id="qbox">${p.rv&&!isFix?'<span class="qtag">ふくしゅう</span>':''}${isFix?(p.rui?'<span class="qtag rui">にた もんだい</span>':'<span class="qtag">なおし</span>'):''}
-   ${p.q?`<p class="qp">${esc(p.q)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
+   ${p.q?`<p class="qp">${qh(p.q,p.lv)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
    <button class="vtb" id="vtb" data-act="vt" hidden>ひっさんで みる</button>
    <div class="ln${p.big&&D.big?' big':''}${p.w&&p.w.cmp?' cmp':''}${p.w&&p.w.cho?' cho':''}" id="ln"></div>
    ${hs?'':`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
@@ -2226,7 +2231,7 @@ if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListen
 function paint(){paint0();const ln=$('#ln');if(!ln)return;if(D.lnFs===undefined)D.lnFs=lnFsFor([...D.items,...(D.fq||[])].filter(x=>!x.w||!(x.w.cmp||x.w.cho)),ln);const cp=curP();fitLn(ln,18,cp.w&&(cp.w.cmp||cp.w.cho)?null:D.lnFs,!/[=＝]/.test(cp.t))}
 function paint0(){const p=curP(),ln=$('#ln');if(!ln)return;const ve=$('#paperw')?null:vtOf(p),vt=ve&&D.vt?ve:null;const vb=$('#vtb');if(vb){vb.hidden=!ve;vb.textContent=D.vt?'よこの しきに もどす':'ひっさんで みる';vb.classList.toggle('on',!!D.vt)}ln.classList.toggle('vtl',!!vt);
  if(vt){ln.innerHTML=vtHTML(vt,`<button class="ab${act===0?' on':''}" data-b="0" aria-label="こたえ">${esc(vals[0])}</button>`);const ok=$('#ok');ok.textContent='できた！';ok.disabled=!vals[0];return}
- ln.innerHTML=lineHTML(p.t,i=>`<button class="ab${i===act?' on':''}" data-b="${i}" aria-label="こたえ ${i+1}">${esc(vals[i])}</button>`).replace('◯',p.w?`<span class="opk">${p.w.ops.map(o=>`<button class="${D.op===o?'on':''}" data-op="${o}" aria-label="${o}">${o==='+'?'＋':o}</button>`).join('')}</span>`:'◯');
+ ln.innerHTML=lineHTML(p.t,i=>`<button class="ab${i===act?' on':''}" data-b="${i}" aria-label="こたえ ${i+1}">${esc(vals[i])}</button>`).replace('◯',p.w?`<span class="opk">${p.w.ops.map(o=>`<button class="${D.op===o?'on':''}" data-op="${o}" aria-label="${o}">${o==='+'?'＋':qh(o,p.lv)}</button>`).join('')}</span>`:'◯');
  const ok=$('#ok'),last=act>=vals.length-1;
  ok.textContent=last?'できた！':'つぎの □へ';ok.disabled=last?(vals.some(v=>!v)||(!!p.w&&!D.op)):!vals[act];
 }
@@ -2289,7 +2294,7 @@ function mark(){
  show('mark',`<h2>まるつけ</h2>
  <div class="sheet">
   <div class="score"><b>${ok} / ${n}</b><span>じかん ${mm(sec)}${goal?`（めやす ${mm(goal)}）${sec<=goal?' はやい！':''}`:''}</span></div>
-  <ol class="mlist${wide?' wide':''}">${its.map((it,i)=>`<li style="--d:${300+i*160}ms"><span class="no">${i+1}</span>${it.fig?`<span class="mf">${it.fig}</span>`:''}<span class="mt">${it.q?`<small>${esc(it.q)}</small>`:''}<span>${lineHTML(it.t,j=>`<span class="av">${esc(it.ans[j])}${j===0?(it.ok?okS:ngS):''}</span>`).replace('◯',it.w?`<span class="av">${esc(it.opAns||'？')}${it.w.cmp?(it.ok?okS:ngS):''}</span>`:'◯')}</span></span>${it.rv?'<span class="rt">ふくしゅう</span>':''}</li>`).join('')}</ol>
+  <ol class="mlist${wide?' wide':''}">${its.map((it,i)=>`<li style="--d:${300+i*160}ms"><span class="no">${i+1}</span>${it.fig?`<span class="mf">${it.fig}</span>`:''}<span class="mt">${it.q?`<small>${qh(it.q,it.lv)}</small>`:''}<span>${lineHTML(it.t,j=>`<span class="av">${esc(it.ans[j])}${j===0?(it.ok?okS:ngS):''}</span>`).replace('◯',it.w?`<span class="av">${qh(it.opAns||'？',it.lv)}${it.w.cmp?(it.ok?okS:ngS):''}</span>`:'◯')}</span></span>${it.rv?'<span class="rt">ふくしゅう</span>':''}</li>`).join('')}</ol>
  </div>
  <p class="msg">${msg}</p>
  <div class="acts">${D.fix.length?`<button class="pri" data-act="fix">なおしを する（${D.fix.length}もん${RUI()?` ＋ にた もんだい ${D.fix.length*RUI()}もん`:''}）</button>`:`<button class="pri" data-act="finish">つぎへ</button>`}</div>`);
@@ -2332,7 +2337,7 @@ function foeView(id){const f=battle.list().find(x=>x.id===id);if(!f){foeZukan();
  show('foeview',`<div class="fv${f.r==='ult'?' ult':''}"><div class="fvc" style="--a:${f.c[0]};--b:${f.c[1]}"><img src="${f.img}" alt="${esc(f.n)}"><b>${esc(f.n)}</b><p>${RK[f.r]}${zTag(f.z)}　ゲット ×${n}</p><p class="fvh">${battle.habit(f)}</p></div><div class="fvm"><p class="fvt">${f.r==='ult'?'日本じゅうに すんでいるよ':'ここに すんでいるよ'}</p>${battle.mapSvg(f)}${f.r==='ult'?'<p class="fvl">47都道府県 ぜんぶが すみかだよ</p>':'<p class="fvl"><span class="lg1"></span>すんでいる 都道府県　<span class="lg2"></span>県庁所在地</p>'}</div></div><div class="acts center"><button class="pri" data-act="foes">てき ずかんに もどる</button></div>`)}
 function ecView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${ecard(i,true)}</div><div class="acts center"><button class="pri" data-mon="${i}">もどる</button></div></div>`)}
 function cardView(i){show('cardview',`<div class="rew"><div class="stage cardstage">${card(i,true)}</div><div class="acts center"><button class="pri" data-act="zukan">ずかんに もどる</button></div></div>`)}
-function revLine(r){if(r.txt)return lineHTML(r.txt,()=>'□');return esc(r.q)+' = □'}
+function revLine(r){if(r.txt){const h=lineHTML(r.txt,()=>'□'),L=lvById(r.lv);return L&&L.gr>4?frT(h):h}return esc(r.q)+' = □'}
 /* まちがいノートの キャラ：その学年の 学年末テストに でる ボスの シルエット */
 const yBoss=()=>{const g=Math.min(6,Math.max(1,homeGr&&homeGr<9?homeGr:S.set.grade||1));return g===6?T_ULT:T_BOSS[g]};
 const bossSil=(cls='')=>`<div class="bsil ${cls}"><img src="img/e/${yBoss()}.webp" alt="学年末の ボス" loading="lazy"><span>？</span></div>`;
@@ -2417,7 +2422,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,fitLn,lnFsFor,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({qh,stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,fitLn,lnFsFor,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
