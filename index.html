@@ -103,6 +103,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .vt .vl{align-self:stretch;height:0;border-top:4px solid currentColor;margin:.08em 0 .12em}
 .vt .va .ab{min-width:100%;justify-content:flex-end;letter-spacing:.06em}
 .mwz{margin:12px 0;padding:12px 14px;border-radius:14px;background:#ffffff12;border:1px solid #ffffff26}.mwz .edh{margin:0 0 6px}.mwr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:15px;flex-wrap:wrap}.mwr b{font-weight:900}.mwr .fx{font-style:normal;font-size:13px;padding:2px 10px;border-radius:999px;background:#ffffff1f;white-space:normal}
+.lnp{display:inline}.ln:not(.cmp) .opk{gap:.12em;margin:0 .12em}.ln:not(.cmp) .opk button{min-width:1.35em;height:1.5em;font-size:.78em;padding:0 .15em;border-radius:.3em}.lsp{display:inline-block;width:.9em}.ln .lnl,.ln .lnp{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:.25em;white-space:nowrap;max-width:none}.ln .lnl{justify-content:center;row-gap:.2em}.ln{overflow-x:clip}.ln.cho .lnl,.ln.cho .lnp,.ln.cmp .lnl,.ln.cmp .lnp{flex-wrap:wrap;white-space:normal;justify-content:center}.ln .lnq{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:.25em;white-space:nowrap}.ln.wrapok .lnl{flex-wrap:wrap}.ln.wrapok2 .lnp{flex-wrap:wrap;justify-content:center;row-gap:.2em}.ln.wrapok3 .lnq{flex-wrap:wrap;white-space:normal;justify-content:center}
 .ab.on{border-bottom-color:var(--or);background:light-dark(#fff3ec,#2a1d17)}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.8em}
 .fr>span:first-child{border-bottom:3px solid currentColor;padding:0 .15em}
@@ -152,8 +153,8 @@ button{overflow-wrap:anywhere}
  .hint{font-size:13px;min-height:1.2em;line-height:1.35}
  .qbox .mjump{min-height:0;padding:0 8px}
  .figw svg,.qbox .fig{max-height:24vh;width:auto;max-width:100%;margin:0 auto}
- .ft1 .qp{font-size:18px;line-height:1.38}.ft1 .figw{padding:4px}.ft1 .figw svg,.ft1 .fig{max-height:21vh}.ft1 .ln{font-size:24px}
- .ft2 .qp{font-size:16.5px;line-height:1.34}.ft2 .figw svg,.ft2 .fig{max-height:19vh}.ft2 .ln{font-size:21px;gap:.15em .2em}.ft2 .memo{padding:0;border-width:1px}.ft2 .qbox{padding:8px 10px;gap:4px}
+ .ft1 .qp{font-size:18px;line-height:1.38}.ft1 .figw{padding:4px}.ft1 .figw svg,.ft1 .fig{max-height:21vh}
+ .ft2 .qp{font-size:16.5px;line-height:1.34}.ft2 .figw svg,.ft2 .fig{max-height:19vh}.ft2 .memo{padding:0;border-width:1px}.ft2 .qbox{padding:8px 10px;gap:4px}
  .ft3 .figw svg,.ft3 .fig{max-height:16.5vh}.ft3 .ln{font-size:19px}.ft3 .hint{display:none}.ft3 .tools button{min-height:32px}
  .mjump{display:block;align-self:center;border:0;background:none;color:#2563eb;font:inherit;font-weight:900;font-size:14px;padding:2px 8px;cursor:pointer}
 }
@@ -579,7 +580,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798501560"></script>
+<script src="battle.js?v=1798504261"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1475,7 +1476,16 @@ async function push(){if(!dbDoc||!dbReady)return;if(writing){again=true;return}w
 /* ---------- helpers ---------- */
 function lineHTML(t,f){let h=esc(t),k=0;
  h=h.replace(/\[([^\/\]]*)\/([^\]]*)\]/g,(m,a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`);
- return h.replace(/□/g,()=>f(k++)).replace(/\n/g,'<span class="lbr"></span>')}
+ /* 式は とちゅうで 改行しない。まず 文字を 小さくして 1行に 入れ、それでも 入らない ときだけ 式と 式の あいだ（全角スペース・「、」）で 改行する。\n は かならず 改行 */
+ return h.replace(/□/g,()=>f(k++)).split('\n').map(x=>`<span class="lnl">${x.split(/　|(?<=、)/).filter(s=>s.trim()).map(s=>`<span class="lnp">${s.trim().split(/ (?=[=＝] )/).map(q=>`<span class="lnq">${q}</span>`).join(' ')}</span>`).join('<span class="lsp"></span>')}</span>`).join('<span class="lbr"></span>')}
+/* 1行に 入らない ときは 文字を すこしずつ 小さくする（それでも 入らなければ 折り返す） */
+/* fix（そろえた 大きさ）が ある ときは、大きさは そのままで ①式と 式の あいだ ②＝の まえ の じゅんに 改行して 入れる。それでも 入らない ときだけ 小さくする */
+function fitLn(el,min=18,fix,sent){if(!el)return;el.style.fontSize=fix?fix+'px':'';el.classList.remove('wrapok','wrapok2','wrapok3');let fs=parseFloat(getComputedStyle(el).fontSize),n=0;const ov=()=>el.scrollWidth>el.clientWidth+1;
+ if(fix){if(ov())el.classList.add('wrapok');if(ov())el.classList.add('wrapok2');if(sent&&ov())el.classList.add('wrapok3')}/* 文の 問題は 大きさを かえずに 文の とちゅうで 改行して よい */
+ while(ov()&&fs>min&&n++<20){fs=Math.max(min,fs*.92);el.style.fontSize=fs+'px'}if(ov())el.classList.add('wrapok');if(ov())el.classList.add('wrapok2');if(ov())el.classList.add('wrapok3');return fs}
+/* 1回の 練習（テスト）の 問題を ぜんぶ ためしに ならべて、いちばん 長い 式が 1行に 入る 大きさに そろえる */
+function lnFsFor(list,el,min=18){if(!el||!list.length)return null;const c=el.cloneNode(false);c.removeAttribute('id');c.className=c.className.replace(/\b(cmp|cho|wrapok\d?)\b/g,'');c.style.cssText='position:absolute;visibility:hidden;left:0;right:0;pointer-events:none';el.parentNode.style.position=el.parentNode.style.position||'relative';el.parentNode.appendChild(c);c.style.width=el.clientWidth+'px';
+ let fs=1e9;for(const p of list){c.innerHTML=lineHTML(p.t,()=>'<button class="ab">000</button>').replace('◯','<span class="opk"><button>＋</button><button>−</button><button>×</button><button>÷</button></span>');const f=fitLn(c,min);if(!c.classList.contains('wrapok'))fs=Math.min(fs,f)}c.remove();return fs<1e9?fs:null}
 const ansText=p=>lineHTML(p.t,j=>`<b>${esc(fmt(p.a[j]))}</b>`).replace('◯',p.w?`<b>${p.w.op}</b>`:'◯');
 const fmt=x=>typeof x==='number'?String(Math.round(x*1e6)/1e6):String(x);
 /* 問題の 文だけ 直した とき：おなじ seed・答え・数なら、まえの 記録を そのまま つかう（k は 記録の ものに そろえ、正解で 消えるように する） */
@@ -2127,6 +2137,7 @@ function phoneFit(){if(!matchMedia('(max-width:700px)').matches)return;const g=$
 function drill(){
  const isFix=D.mode==='fix',p=curP(),L=D.lv==='note'||D.lv==='test'?null:LV[D.lv];
  const n=isFix?D.fq.length:D.items.length,pos=isFix?D.fi:D.i;
+ if(D.big==null)D.big=D.items.every(x=>x.big);/* 1回の 練習の 中で 式の 大きさを そろえる */
  vals=p.a.map(()=> '');act=0;strokes=[];HS=null;D.op='';MEMO=null;const hs=inMode==='pen'?hsOf(p):null;
  show('drill',`
  <div class="dtop"><button class="sec" data-act="quit">やめる</button><div class="ttl">${isFix?'なおし':D.lv==='test'?`${D.test.kind}・${esc(D.test.u)}`:L?`${esc(L.u)}・${esc(L.t)}`:'まちがいノート'}</div><div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<pos?'on':k===pos?'cur':''}"></i>`).join('')}</div><div id="timer"></div></div>
@@ -2134,7 +2145,7 @@ function drill(){
   <div class="qbox" id="qbox">${p.rv&&!isFix?'<span class="qtag">ふくしゅう</span>':''}${isFix?(p.rui?'<span class="qtag rui">にた もんだい</span>':'<span class="qtag">なおし</span>'):''}
    ${p.q?`<p class="qp">${esc(p.q)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
    <button class="vtb" id="vtb" data-act="vt" hidden>ひっさんで みる</button>
-   <div class="ln${p.big?' big':''}${p.w&&p.w.cmp?' cmp':''}${p.w&&p.w.cho?' cho':''}${p.sm?' sm':''}" id="ln"></div>
+   <div class="ln${p.big&&D.big?' big':''}${p.w&&p.w.cmp?' cmp':''}${p.w&&p.w.cho?' cho':''}" id="ln"></div>
    ${hs?'':`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
    <div class="hint" id="hint">${p.w&&p.w.cho?'ただしい ものを ボタンで えらんでね':p.w&&p.w.cmp?'おおきい ほうに ひらいた ＞ か ＜ の ボタンを おしてね':p.w?'しきを つくって、さいごに こたえを かこう。きごうは ボタンで えらんでね':hs?'ひっさんで とこう！ こたえは きいろの ますに 1けたずつ かいてね。くりあがりは どこに かいても いいよ':p.a.length>1?'□を おすと こたえる ばしょを えらべるよ':inMode==='pen'?'したの ますに こたえを かいてね':'ボタンで こたえを いれてね'}</div>
    <button class="pri wide" id="ok" data-act="ok">できた！</button>
@@ -2206,7 +2217,10 @@ function vtHTML(v,btn){let A=v.a,B=v.b;const H=s=>`<i>${s}</i>`;let pa='',pb='';
   const pad=(s,n)=>n?(s.includes('.')?'':H('.'))+H('0'.repeat(n-(s.split('.')[1]||'').length)):'';if(f){pa=pad(A,f);pb=pad(B,f)}}
  const n=Math.max(A.length+(pa?pa.replace(/<[^>]+>/g,'').length:0),B.length+(pb?pb.replace(/<[^>]+>/g,'').length:0)+1);
  return `<span class="vt" style="--w:${n}"><span class="vr">${esc(A)}${pa}</span><span class="vr"><b class="vo">${v.op==='+'?'＋':v.op}</b>${esc(B)}${pb}</span><span class="vl"></span><span class="vr va">${btn}</span></span>`}
-function paint(){const p=curP(),ln=$('#ln');if(!ln)return;const ve=$('#paperw')?null:vtOf(p),vt=ve&&D.vt?ve:null;const vb=$('#vtb');if(vb){vb.hidden=!ve;vb.textContent=D.vt?'よこの しきに もどす':'ひっさんで みる';vb.classList.toggle('on',!!D.vt)}ln.classList.toggle('vtl',!!vt);
+/* 文字の フォントが あとから 読みこまれると はばが かわるので、そのときは 大きさを はかりなおす */
+if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',()=>{if(view==='drill'&&D&&D.lnFs!==undefined){D.lnFs=undefined;paint()}});
+function paint(){paint0();const ln=$('#ln');if(!ln)return;if(D.lnFs===undefined)D.lnFs=lnFsFor([...D.items,...(D.fq||[])].filter(x=>!x.w||!(x.w.cmp||x.w.cho)),ln);const cp=curP();fitLn(ln,18,cp.w&&(cp.w.cmp||cp.w.cho)?null:D.lnFs,!/[=＝]/.test(cp.t))}
+function paint0(){const p=curP(),ln=$('#ln');if(!ln)return;const ve=$('#paperw')?null:vtOf(p),vt=ve&&D.vt?ve:null;const vb=$('#vtb');if(vb){vb.hidden=!ve;vb.textContent=D.vt?'よこの しきに もどす':'ひっさんで みる';vb.classList.toggle('on',!!D.vt)}ln.classList.toggle('vtl',!!vt);
  if(vt){ln.innerHTML=vtHTML(vt,`<button class="ab${act===0?' on':''}" data-b="0" aria-label="こたえ">${esc(vals[0])}</button>`);const ok=$('#ok');ok.textContent='できた！';ok.disabled=!vals[0];return}
  ln.innerHTML=lineHTML(p.t,i=>`<button class="ab${i===act?' on':''}" data-b="${i}" aria-label="こたえ ${i+1}">${esc(vals[i])}</button>`).replace('◯',p.w?`<span class="opk">${p.w.ops.map(o=>`<button class="${D.op===o?'on':''}" data-op="${o}" aria-label="${o}">${o==='+'?'＋':o}</button>`).join('')}</span>`:'◯');
  const ok=$('#ok'),last=act>=vals.length-1;
@@ -2397,7 +2411,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,fitLn,lnFsFor,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
