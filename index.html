@@ -599,7 +599,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798532006"></script>
+<script src="battle.js?v=1798532649"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2480,8 +2480,8 @@ function Xcalc(p,g){const t0=p.t.split('\n')[0].replace(/[＝]/g,'=').replace(/\
   const sv=XS(v,X.k==='dc'||Y.k==='dc'?'dc':'auto');L.push(`たしかめ：${left?`${sv} ${o} ${kn}`:`${kn} ${o} ${sv}`} = ${rhs}`);return {L,v}}
  return null}
 /* たんいの かんさん */
-const XU={mm:['l',1],cm:['l',10],m:['l',1000],km:['l',1e6],mL:['v',1],dL:['v',100],L:['v',1000],'cm³':['v',1],'m³':['v',1e6],g:['w',1],kg:['w',1000],t:['w',1e6],'びょう':['s',1],'秒':['s',1],'ふん':['s',60],'ぷん':['s',60],'分':['s',60],'じかん':['s',3600],'時間':['s',3600],'cm²':['a',1],'m²':['a',1e4],a:['a',1e6],ha:['a',1e8],'km²':['a',1e10],'直角':['g',90],'度':['g',1]};
-const XUre=/(\d+(?:\.\d+)?|□)\s*(km²|cm²|m²|cm³|m³|mm|cm|km|mL|dL|kg|ha|びょう|秒|ふん|ぷん|分|じかん|時間|直角|度|m|L|g|t|a)(?![a-zA-Z²³])/g;
+const XU={mm:['l',1],cm:['l',10],m:['l',1000],km:['l',1e6],mL:['v',1],dL:['v',100],L:['v',1000],'cm³':['v',1],'m³':['v',1e6],g:['w',1],kg:['w',1000],t:['w',1e6],'びょう':['s',1],'秒':['s',1],'ふん':['s',60],'ぷん':['s',60],'分':['s',60],'じかん':['s',3600],'時間':['s',3600],'cm²':['a',1],'m²':['a',1e4],a:['a',1e6],ha:['a',1e8],'km²':['a',1e10],'直角':['g',90],'度':['g',1],'にち':['s',86400]};
+const XUre=/(\d+(?:\.\d+)?|□)\s*(km²|cm²|m²|cm³|m³|mm|cm|km|mL|dL|kg|ha|びょう|秒|ふん|ぷん|分|じかん|時間|直角|度|にち|m|L|g|t|a)(?![a-zA-Z²³])/g;
 function XunitQ(p,g){const t0=p.t.split('\n')[0].replace(/\u3000/g,' ');if(!t0.includes('='))return null;const [l,r]=t0.split(' = ');if(!l||!r||l.includes('□')||!r.includes('□'))return null;
  const parseQ=s=>{const out=[];let m,last=0;XUre.lastIndex=0;const parts=[];while(m=XUre.exec(s)){const gap=s.slice(last,m.index).trim();if(gap&&!/^[+−]$/.test(gap))return null;if(gap)parts.push({o:gap});parts.push({n:m[1],u:m[2]});last=XUre.lastIndex}if(s.slice(last).trim())return null;return parts};
  const L0=parseQ(l),R0=parseQ(r);if(!L0||!R0||!L0.length||!R0.length)return null;const dims=new Set([...L0,...R0].filter(x=>x.u).map(x=>XU[x.u][0]));if(dims.size!==1)return null;
@@ -2511,8 +2511,8 @@ const XKW=[['+',/あわせて|合わせて|ぜんぶで|全部で|みんなで|�
  ['−',/のこり|残り|ちがい|ちがう|ちがいは|すくない|少ない|ちいさい かず|小さい 数|たべる|たべた|食べ|あげる|あげた|くばる|くばっ|かえる|かえった|帰|へる|へっ|つかう|つかっ|使|とる|とった|でて いく|出て いく|おつり|おつりは|みじかい|短い|かるい|軽い|ほかは|ほかの|ではない|くない|はじめ|もとの|うしろには|まえには|うしろに|まえに/],
  ['×',/ずつ.*(?:ぶん|分|ぜんぶ|全部|あわせ|合わせ|はこ|ふくろ|人|にん|こ)|ばい|倍|こぶん|個分|つ分|まい分|本分|はこ分|ふくろ分|代金|面積|体積|分速|時速|秒速|%|わり|割/],
  ['÷',/わけ|分け|くばると|1人分|1にん|ひとり|なんにんに|何人に|いくつ分|なんこ分|何こ分|なんばい|何倍|1つ分|1こ分|1本分|1まい|あたり|平均|ならす/]];
-function XnumsQ(s){const out=[];const re=/(\d+(?:\.\d+)?)(%)?/g;let m;while(m=re.exec(s)){if(/[□]/.test(s[m.index-1]||''))continue;if(/^(れつ|列|つの|ばんめ|番目|だんめ|日め)/.test(s.slice(re.lastIndex)))continue;out.push(m[2]?{v:+m[1]/100,s:m[1]+'%',pct:1}:{v:+m[1],s:m[1]})}return out}
-function XwordR(p,g){const A=Xans(p);if(A.length!==2||!/あまり|あまる|のこり|のこる/.test(p.q||'')||!/□.*□/.test(p.t))return null;const ns=XnumsQ(p.q);for(let i=0;i<ns.length;i++)for(let j=0;j<ns.length;j++){if(i===j)continue;const a=ns[i].v,b=ns[j].v;if(b>1&&Number.isInteger(a)&&Number.isInteger(b)&&Math.floor(a/b)===A[0]&&a%b===A[1])return {L:[`「わける」と「あまり」から、あまりの ある わり算`,`しき：${a} ÷ ${b} = ${A[0]} あまり ${A[1]}`,...XdivI(a,b,g,true).slice(-2)],v:A}}return null}
+function XnumsQ(s){const out=[];const re=/(\d+(?:\.\d+)?)(%|分の(\d+))?/g;let m;while(m=re.exec(s)){if(m[3]){out.push({v:+m[3]/+m[1],s:`[${m[3]}/${m[1]}]`,fr:1,fv:XR(+m[3],+m[1])});continue}if(/[□]/.test(s[m.index-1]||''))continue;if(/^(れつ|列|つの|ばんめ|番目|だんめ|日め)/.test(s.slice(re.lastIndex)))continue;out.push(m[2]?{v:+m[1]/100,s:m[1]+'%',pct:1}:{v:+m[1],s:m[1]})}return out}
+function XwordR(p,g){const A=Xans(p);if(A.length!==2||!/あまり|あまる/.test(p.q+p.t||'')||!/□.*□/.test(p.t))return null;const ns=XnumsQ(p.q);for(let i=0;i<ns.length;i++)for(let j=0;j<ns.length;j++){if(i===j)continue;const a=ns[i].v,b=ns[j].v;if(b>0.01&&Math.floor(a/b+1e-9)===A[0]&&Math.abs(a-A[0]*b-A[1])<1e-9)return {L:[`同じ 数ずつ 分けて あまりを 出す わり算`,`しき：${fmt(a)} ÷ ${fmt(b)} = ${A[0]} あまり ${fmt(A[1])}`,...(Number.isInteger(a)&&Number.isInteger(b)?XdivI(a,b,g,true).filter(x=>/たしかめ|あまりの/.test(x)):[`たしかめ：${fmt(b)} × ${A[0]} + ${fmt(A[1])} = ${fmt(a)}`])],v:A}}return null}
 /* くらいの しくみ・何倍・がい数・約数 など */
 function Xnum(p,g){const t=(p.t.split('\n')[0]+' '+(p.q||'')).replace(/\u3000/g,' '),A=Xans(p);let m;const L=[];
  if((m=[...t.matchAll(/(\d+(?:\.\d+)?)を (\d+)こ/g)]).length>=2&&A.length===1){let s=0;m.forEach(x=>{s+=+x[1]*+x[2];L.push(`${x[1]} が ${x[2]}こ で ${fmt(+x[1]*+x[2])}`)});if(Math.abs(s-A[0])<1e-9){L.push(`あわせて ${fmt(s)}`);return {L,v:[s]}}return null}
@@ -2531,10 +2531,11 @@ function Xnum(p,g){const t=(p.t.split('\n')[0]+' '+(p.q||'')).replace(/\u3000/g,
  if((m=t.match(/((?:\d+(?:\.\d+)?、\s?)+\d+(?:\.\d+)?) ?の なかで いちばん (おおきい|ちいさい) かず/))&&A.length===1){const xs=m[1].split(/、\s?/).map(Number);L.push(`くらいの 大きい ほうから くらべる`);L.push(`${(m[2]==='おおきい'?xs.slice().sort((a,b)=>b-a):xs.slice().sort((a,b)=>a-b)).join(m[2]==='おおきい'?' ＞ ':' ＜ ')}`);return {L,v:[m[2]==='おおきい'?Math.max(...xs):Math.min(...xs)]}}
  if((m=p.t.match(/^((?:\d+|□)(?:、\s?(?:\d+|□))+)$/))&&A.length===1){const xs=m[1].split(/、\s?/);const ix=xs.indexOf('□');const nums=xs.map(x=>x==='□'?null:+x);let d=null;for(let i=0;i<nums.length-1;i++)if(nums[i]!=null&&nums[i+1]!=null){d=nums[i+1]-nums[i];break}if(d==null)return null;L.push(`となりどうしの ちがいを 見ると、${Math.abs(d)}ずつ ${d>0?'ふえて':'へって'} いる`);L.push(ix>0&&nums[ix-1]!=null?`${nums[ix-1]} ${d>0?'+':'−'} ${Math.abs(d)} = ${nums[ix-1]+d}`:`${nums[ix+1]} ${d>0?'−':'+'} ${Math.abs(d)} = ${nums[ix+1]-d}`);return {L,v:[ix>0&&nums[ix-1]!=null?nums[ix-1]+d:nums[ix+1]-d]}}
  return null}
-const XWL=/^(a\d+|s\d+|m[1256]|d[1-5]|dc1|dm\d|dd1|wp\d|ch2|sp1|av1|ci1|pc1|k8)$/;
-function Xword(p,g){const A=Xans(p);if(!XWL.test(p.lv)||/たしかめ|あんざん|がい数|四捨五入|比|およそ|のだん|の だん|平均/.test(p.q||''))return null;if(A.length!==1||isNaN(A[0]))return null;const ans=A[0];const src=(p.q||'')+' '+p.t.replace(/□[^ \n]*/g,' ');const tn=XnumsQ(p.t.replace(/□/g,' '));let ns=(tn.length>=2?tn:XnumsQ(src)).filter(x=>x.v!==1);if(ns.length<2||ns.length>3)return null;
- const kw=XKW.filter(([o,re])=>re.test(src)).map(x=>x[0]);const cands=[];const ops=['+','−','×','÷'];const ev=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b?a/b:NaN;const close=(x,y)=>Math.abs(x-y)<1e-9*Math.max(1,Math.abs(y));
+const XWL=/^(a\d+|s\d+|m[1256]|d[1-5]|dc1|dm\d|dd1|wp\d|ch2|sp1|ci1|pc1|k8|fr\d|fd1|fm1|n[1-3])$/;
+function Xword(p,g){let A=Xans(p);const frA=/\[□\/□\]/.test(p.t)&&A.length===2;if(frA)A=[A[0]/A[1]];if(!XWL.test(p.lv)||/たしかめ|あんざん|がい数|四捨五入|比|およそ|のだん|の だん|平均/.test(p.q||''))return null;if(A.length!==1||isNaN(A[0]))return null;const ans=A[0];const src=(p.q||'')+' '+p.t.replace(/□[^ \n]*/g,' ');const tn=XnumsQ(p.t.replace(/□/g,' '));let ns=(tn.length>=2?tn:XnumsQ(src)).filter(x=>x.v!==1);if(ns.length<2||ns.length>3)return null;
+ const kw=XKW.filter(([o,re])=>re.test(src)).map(x=>x[0]);if(/これは .*倍|は .*の [\d.]+倍(?:の 長さ)?です。.*は 何|の \[?\d+\/?\d*\]?倍の 長さです|に あたる/.test(src))kw.push('÷');if(/ある 数/.test(src))kw.push('×','+');if(/あたり|1mの|1Lで|1こ|1本|1まい/.test(src)&&/何[a-zA-Z円kg]|何m|何L/.test(src))kw.push('×');const cands=[];const ops=['+','−','×','÷'];const ev=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:b?a/b:NaN;const close=(x,y)=>Math.abs(x-y)<1e-9*Math.max(1,Math.abs(y));
  if(ns.length===2)for(let i=0;i<ns.length;i++)for(let j=0;j<ns.length;j++){if(i===j)continue;for(const o of ops){const v=ev(ns[i].v,o,ns[j].v);if(close(v,ans)&&v>=0)cands.push({f:[ns[i],o,ns[j]],ord:i<j?0:1,ops:[o]})}}
+ if(frA&&cands.length)cands.forEach(c=>c.frA=1);
  if(!cands.length&&ns.length>=3){for(let i=0;i<ns.length;i++)for(let j=0;j<ns.length;j++)for(let k=0;k<ns.length;k++){if(i===j||j===k||i===k)continue;for(const o1 of ops)for(const o2 of ops){const v1=ev(ns[i].v,o1,ns[j].v);if(v1<0)continue;const v=ev(v1,o2,ns[k].v);if(close(v,ans)&&v>=0)cands.push({f:[ns[i],o1,ns[j],o2,ns[k]],ord:(i<j?0:1)+(j<k?0:1),ops:[o1,o2],two:1})}}}
  if(!cands.length)return null;
  {const nt=cands.filter(c=>!c.f.some((x,i)=>i%2===0&&x.v===1&&c.ops.some(o=>o==='×'||o==='÷')));if(nt.length)cands.splice(0,cands.length,...nt)}
@@ -2546,8 +2547,9 @@ function Xword(p,g){const A=Xans(p);if(!XWL.test(p.lv)||/たしかめ|あんざ�
  if(m&&!best.two)L.push(`「${m[0].replace(/\s.*$/,'').slice(0,8)}」の ことばから ${ON[best.ops[0]]}`);
  const S=x=>x.pct?fmt(x.v):x.s;if(best.f.some(x=>x.pct))L.push(`${best.f.find(x=>x.pct).s} は ${fmt(best.f.find(x=>x.pct).v)}`);
  if(best.two){const v1=ev(best.f[0].v,best.f[1],best.f[2].v);L.push(`まず ${S(best.f[0])} ${best.f[1]} ${S(best.f[2])} = ${fmt(v1)}`);L.push(`つぎに ${fmt(v1)} ${best.f[3]} ${S(best.f[4])} = ${fmt(ans)}`);L.push(`1つの 式に すると (${S(best.f[0])} ${best.f[1]} ${S(best.f[2])}) ${best.f[3]} ${S(best.f[4])} = ${fmt(ans)}`.replace(/^(1つの 式に すると )\((.*?)\) ([×÷])/,'$1($2) $3').replace(/\((\S+ [×÷] \S+)\) ([+−])/,'$1 $2'))}
+ else if(best.f.some(x=>x.fr)){const fa=best.f[0].fv||XR(Math.round(best.f[0].v*1e6),1e6),fb=best.f[2].fv||XR(Math.round(best.f[2].v*1e6),1e6);const v=Xop[best.f[1]](fa,fb);L.push(`しき：${S(best.f[0])} ${best.f[1]} ${S(best.f[2])} = ${XS(v,'fr')}`);const d=XfrOp({v:fa,k:best.f[0].fr?'fr':'in'},{v:fb,k:best.f[2].fr?'fr':'in'},best.f[1],g,false);if(d&&d.length<=3)L.push(...d)}
  else{L.push(`しき：${S(best.f[0])} ${best.f[1]} ${S(best.f[2])} = ${fmt(ans)}`);const A1=XP(String(best.f[0].v)),B1=XP(String(best.f[2].v));if(A1&&B1&&!best.f.some(x=>x.pct)){A1.s=String(best.f[0].v);B1.s=String(best.f[2].v);const d=X1(A1,best.f[1],B1,g,false);if(d&&d.length<=4)L.push(...d.filter(x=>!/^だから/.test(x)))}}
- return {L,v:[ans]}}
+ return {L,v:frA?Xans(p):[ans]}}
 /* 式を つくる 問題（しき □ ◯ □ ＝ □） */
 function Xexpr(p,g){if(!p.w||p.w.cmp||p.w.cho)return null;const a=Xans(p);if(a.length<3)return null;const o=p.w.op,ON={'+':'たし算','−':'ひき算','×':'かけ算','÷':'わり算'};const src=p.q||'';const L=[];
  const kw=XKW.find(x=>x[0]===o);const m=kw&&src.match(kw[1]);L.push(m?`「${m[0].replace(/\s.*$/,'').slice(0,8)}」から ${ON[o]||o} の 式に なる`:`${ON[o]||o} の 式に なる`);
@@ -2570,11 +2572,11 @@ function Xfig(p,g){const q=p.q||'',A=Xans(p),at=ansText(p).replace(/<[^>]+>/g,''
  if(/なんこ|何こ|いくつ|なんぼん|なんまい|なんにん|なんだい|なんびき|なんわ/.test(q)&&p.fig&&!p.w){const n=A[0];if(n>=10)L.push(`10の まとまりを つくって かぞえる`);else if(n>5)L.push(`5 と いくつ かで かぞえる`);else L.push('1つずつ しるしを つけて かぞえる');L.push(`だから ${at}`);return {L}}
  if(/ばんめ|番目/.test(q)&&p.fig){L.push(/みぎ|右/.test(q)?'みぎ（右）から じゅんに 1、2、3… と かぞえる':/ひだり|左/.test(q)?'ひだり（左）から じゅんに 1、2、3… と かぞえる':/うえ|上/.test(q)?'うえ から じゅんに かぞえる':'はしから じゅんに かぞえる');L.push(`だから ${at}`);return {L}}
  return null}
-const XKN=[['位置','いち'],['一の位','いちの くらい'],['十の位','じゅうの くらい'],['百の位','ひゃくの くらい'],['千の位','せんの くらい'],['位','くらい'],['整数','せいすう'],['小数点','しょうすうてん'],['計算','けいさん'],['答え','こたえ'],['式','しき'],['書いて','かいて'],['書く','かく'],['読む','よむ'],['考える','かんがえる'],['考えて','かんがえて'],['考え','かんがえ'],['同じ','おなじ'],['大きい','おおきい'],['小さい','ちいさい'],['長い','ながい'],['多い','おおい'],['少ない','すくない'],['番目','ばんめ'],['倍','ばい'],['上がり','あがり'],['下がり','さがり'],['上げ','あげ'],['下げ','さげ'],['上がる','あがる'],['下がる','さがる'],['左','ひだり'],['右','みぎ'],['上','うえ'],['下','した'],['分数','ぶんすう'],['分母','ぶんぼ'],['分子','ぶんし'],['数字','すうじ'],['数','かず'],['時','じ'],['分','ふん'],['切り','きり'],['見る','みる'],['見て','みて'],['見','み'],['入る','はいる'],['入れ','いれ'],['半','はん'],['間','あいだ'],['何','なん'],['円','えん'],['人','にん'],['本','ほん']];
+const XKN=[['直角','ちょっかく'],['直線','ちょくせん'],['等しい','ひとしい'],['向かい合う','むかいあう'],['平行','へいこう'],['中心','ちゅうしん'],['通って','とおって'],['四角形','しかくけい'],['三角形','さんかくけい'],['形','かたち'],['辺','へん'],['角','かど'],['点','てん'],['球','きゅう'],['面','めん'],['位置','いち'],['一の位','いちの くらい'],['十の位','じゅうの くらい'],['百の位','ひゃくの くらい'],['千の位','せんの くらい'],['位','くらい'],['整数','せいすう'],['小数点','しょうすうてん'],['計算','けいさん'],['答え','こたえ'],['式','しき'],['書いて','かいて'],['書く','かく'],['読む','よむ'],['考える','かんがえる'],['考えて','かんがえて'],['考え','かんがえ'],['同じ','おなじ'],['大きい','おおきい'],['小さい','ちいさい'],['長い','ながい'],['多い','おおい'],['少ない','すくない'],['番目','ばんめ'],['倍','ばい'],['上がり','あがり'],['下がり','さがり'],['上げ','あげ'],['下げ','さげ'],['上がる','あがる'],['下がる','さがる'],['左','ひだり'],['右','みぎ'],['上','うえ'],['下','した'],['分数','ぶんすう'],['分母','ぶんぼ'],['分子','ぶんし'],['数字','すうじ'],['数','かず'],['時','じ'],['分','ふん'],['切り','きり'],['見る','みる'],['見て','みて'],['見','み'],['入る','はいる'],['入れ','いれ'],['半','はん'],['間','あいだ'],['何','なん'],['円','えん'],['人','にん'],['本','ほん']];
 function Xkana(x,g){if(!kjAudit(g,x).length)return x;for(const [k,v] of XKN)if(!kanjiOK(k,g))x=x.split(k).join(v);return x}
 function kaiEx(p,g){try{
-  const fs=[Xexpr,Xcmp,Xnum,Xcalc,XunitQ,XwordR,Xword,Xfig];
-  for(const f of fs){const r=f(p,g);if(!r||!r.L||!r.L.length)continue;
+  const fs=[Xexpr,Xcmp,Xnum,Xletter,Xhid,Xcalc,XunitQ,Xtime,Xcomb,Xstat,Xratio,Xpct,Xspeed,Xformula,XwordR,XremQ,Xword,Xdef,Xsense,XunitCh,XmaxCh,Xfig];
+  for(const f of fs){let r=null;try{r=f(p,g)}catch(e){r=null}if(!r||!r.L||!r.L.length)continue;
    /* 答えと あって いるか たしかめる。あわない ときは 出さない */
    if(r.v!==undefined&&r.v!=='ok'){const A=Xans(p);let ok;if(Array.isArray(r.v))ok=r.v.length>=A.length&&A.every((x,i)=>Math.abs(+r.v[i]-x)<1e-9);else{const v=r.v;const fm=r.fmt||'';
      if(fm==='□[□/□]'){const q=Math.floor(v.n/v.d),f=Xsub(v,XR(q));ok=A.length===3&&A[0]===q&&Xeq(XR(A[1],A[2]),f)}
@@ -2585,6 +2587,173 @@ function kaiEx(p,g){try{
     if(!ok)continue}
    return r.L.filter(x=>x&&x.trim()).map(x=>Xkana(x.replace(/\s+/g,' ').trim(),g))}
  }catch(e){}return []}
+/* ---- 図や 問題文の 数を 公式に あてはめる ---- */
+function XfigNums(p){const o=[];const src=[...(p.fig||'').matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]).join(' ')+' '+(p.q||'');
+ const re=/(\d+(?:\.\d+)?)\s*(?:分の(\d+))?/g;let m;while(m=re.exec(src)){const pre=src.slice(Math.max(0,m.index-1),m.index);if(/[A-Za-z]/.test(pre))continue;const v=m[2]?+m[2]/+m[1]:+m[1];if(o.some(x=>x.v===v))continue;o.push({v,s:m[2]?`[${m[2]}/${m[1]}]`:m[1]})}return o}
+const XPI=3.14;
+const XFT=[
+ [/正方形の 面積|正方形の 土地の 面積/,[[1,n=>n[0]*n[0],n=>`正方形の 面積 = 1辺 × 1辺`,n=>`${n[0]} × ${n[0]}`]]],
+ [/長方形の 面積|長方形の 土地|長方形の 田んぼ|長方形の 畑の 面積|長方形の 面積|この 長方形の 面積|長方形と みると/,[[2,n=>n[0]*n[1],n=>`長方形の 面積 = たて × 横`,n=>`${n[0]} × ${n[1]}`]]],
+ [/平行四辺形の 面積|平行四辺形と みると/,[[2,n=>n[0]*n[1],n=>`平行四辺形の 面積 = 底辺 × 高さ`,n=>`${n[0]} × ${n[1]}`]]],
+ [/三角形の 面積|三角形と みると/,[[2,n=>n[0]*n[1]/2,n=>`三角形の 面積 = 底辺 × 高さ ÷ 2`,n=>`${n[0]} × ${n[1]} ÷ 2`]]],
+ [/台形の 面積|台形と みると/,[[3,n=>(n[0]+n[1])*n[2]/2,n=>`台形の 面積 =（上底 + 下底）× 高さ ÷ 2`,n=>`(${n[0]} + ${n[1]}) × ${n[2]} ÷ 2`]]],
+ [/ひし形の 面積/,[[2,n=>n[0]*n[1]/2,n=>`ひし形の 面積 = 対角線 × 対角線 ÷ 2`,n=>`${n[0]} × ${n[1]} ÷ 2`]]],
+ [/半円の 面積/,[[1,n=>n[0]*n[0]*XPI/2,n=>`半円の 面積 = 半径 × 半径 × 3.14 ÷ 2`,n=>`${n[0]} × ${n[0]} × 3.14 ÷ 2`],[1,n=>(n[0]/2)**2*XPI/2,n=>`直径が ${n[0]} なので 半径は ${fmt(n[0]/2)}。半円の 面積 = 半径 × 半径 × 3.14 ÷ 2`,n=>`${fmt(n[0]/2)} × ${fmt(n[0]/2)} × 3.14 ÷ 2`]]],
+ [/4等分した 形|4分の1/,[[1,n=>n[0]*n[0]*XPI/4,n=>`円の 面積の 4分の1 = 半径 × 半径 × 3.14 ÷ 4`,n=>`${n[0]} × ${n[0]} × 3.14 ÷ 4`]]],
+ [/円の 面積|円と みると/,[[1,n=>n[0]*n[0]*XPI,n=>`円の 面積 = 半径 × 半径 × 3.14`,n=>`${n[0]} × ${n[0]} × 3.14`],[1,n=>(n[0]/2)**2*XPI,n=>`直径が ${n[0]} なので 半径は ${fmt(n[0]/2)}。円の 面積 = 半径 × 半径 × 3.14`,n=>`${fmt(n[0]/2)} × ${fmt(n[0]/2)} × 3.14`]]],
+ [/円周は 何|の 円周/,[[1,n=>n[0]*XPI,n=>`円周 = 直径 × 3.14`,n=>`${n[0]} × 3.14`],[1,n=>n[0]*2*XPI,n=>`円周 = 直径 × 3.14、直径は 半径 × 2`,n=>`${n[0]} × 2 × 3.14`]]],
+ [/円周が .*直径は/,[[1,n=>n[0]/XPI,n=>`直径 = 円周 ÷ 3.14`,n=>`${n[0]} ÷ 3.14`]]],
+ [/円周が .*半径は/,[[1,n=>n[0]/XPI/2,n=>`直径 = 円周 ÷ 3.14、半径 = 直径 ÷ 2`,n=>`${n[0]} ÷ 3.14 ÷ 2`]]],
+ [/円周が .*面積は/,[[1,n=>(n[0]/XPI/2)**2*XPI,n=>`まず 半径 = 円周 ÷ 3.14 ÷ 2、つぎに 面積 = 半径 × 半径 × 3.14`,n=>`${n[0]} ÷ 3.14 ÷ 2 = ${fmt(n[0]/XPI/2)}、${fmt(n[0]/XPI/2)} × ${fmt(n[0]/XPI/2)} × 3.14`]]],
+ [/面積が .*円の 半径/,[[1,n=>Math.sqrt(n[0]/XPI),n=>`半径 × 半径 = 面積 ÷ 3.14 に なる 数を さがす`,n=>`${n[0]} ÷ 3.14 = ${fmt(n[0]/XPI)}`]]],
+ [/車輪が .*回転/,[[2,n=>n[0]*XPI*n[1]/100,n=>`1回転で 円周（直径 × 3.14）だけ 進む`,n=>`${n[0]} × 3.14 × ${n[1]} = ${fmt(n[0]*XPI*n[1])}cm → m に なおす`]]],
+ [/直方体の 体積|直方体と みると|直方体の 箱の 体積/,[[3,n=>n[0]*n[1]*n[2],n=>`直方体の 体積 = たて × 横 × 高さ`,n=>`${n[0]} × ${n[1]} × ${n[2]}`]]],
+ [/立方体の 体積/,[[1,n=>n[0]**3,n=>`立方体の 体積 = 1辺 × 1辺 × 1辺`,n=>`${n[0]} × ${n[0]} × ${n[0]}`]]],
+ [/三角柱/,[[3,n=>n[0]*n[1]/2*n[2],n=>`角柱の 体積 = 底面積 × 高さ。底面の 三角形は 底辺 × 高さ ÷ 2`,n=>`${n[0]} × ${n[1]} ÷ 2 × ${n[2]}`]]],
+ [/円柱/,[[2,n=>n[0]*n[0]*XPI*n[1],n=>`円柱の 体積 = 底面積（半径 × 半径 × 3.14）× 高さ`,n=>`${n[0]} × ${n[0]} × 3.14 × ${n[1]}`],[2,n=>(n[0]/2)**2*XPI*n[1],n=>`直径が ${n[0]} なので 半径は ${fmt(n[0]/2)}。円柱の 体積 = 半径 × 半径 × 3.14 × 高さ`,n=>`${fmt(n[0]/2)} × ${fmt(n[0]/2)} × 3.14 × ${n[1]}`]]],
+ [/四角柱|台形の 四角柱/,[[4,n=>(n[0]+n[1])*n[2]/2*n[3],n=>`角柱の 体積 = 底面積 × 高さ。底面の 台形は（上底 + 下底）× 高さ ÷ 2`,n=>`(${n[0]} + ${n[1]}) × ${n[2]} ÷ 2 × ${n[3]}`]]],
+ [/正方形.*まわり|せいほうけい.*まわり/,[[1,n=>n[0]*4,n=>`正方形の まわり = 1辺 × 4`,n=>`${n[0]} × 4`]]],
+ [/長方形.*まわり|ちょうほうけい.*まわり/,[[2,n=>(n[0]+n[1])*2,n=>`長方形の まわり =（たて + 横）× 2`,n=>`(${n[0]} + ${n[1]}) × 2`]]],
+ [/一直線|180度を こえた/,[[1,n=>180-n[0],n=>`一直線の 角は 180°`,n=>`180 − ${n[0]}`],[1,n=>n[0]-180,n=>`一直線の 角は 180°。全体から 180° を ひく`,n=>`${n[0]} − 180`]]],
+ [/1回転|360度/,[[1,n=>360-n[0],n=>`1回転の 角は 360°`,n=>`360 − ${n[0]}`]]],
+ [/向かい合う 角/,[[1,n=>n[0],n=>`2本の 直線が 交わって できる 向かい合う 角は 等しい`,n=>`${n[0]}`]]],
+ [/三角形の 2つの 角|三角形の 角|三角形の 1つの 辺を のばし/,[[2,n=>180-n[0]-n[1],n=>`三角形の 3つの 角の 和は 180°`,n=>`180 − ${n[0]} − ${n[1]}`],[2,n=>n[0]+n[1],n=>`三角形の 外側の 角は、となりに ない 2つの 角の 和`,n=>`${n[0]} + ${n[1]}`],[1,n=>180-n[0],n=>`一直線の 角は 180°`,n=>`180 − ${n[0]}`]]],
+ [/四角形の 角/,[[3,n=>360-n[0]-n[1]-n[2],n=>`四角形の 4つの 角の 和は 360°`,n=>`360 − ${n[0]} − ${n[1]} − ${n[2]}`]]],
+ [/二等辺三角形.*底角|二等辺三角形の 頂角/,[[1,n=>(180-n[0])/2,n=>`二等辺三角形の 2つの 底角は 等しい。三角形の 角の 和は 180°`,n=>`(180 − ${n[0]}) ÷ 2`]]],
+ [/二等辺三角形の 等しい 2つの 角/,[[1,n=>180-n[0]*2,n=>`三角形の 角の 和は 180°`,n=>`180 − ${n[0]} × 2`]]],
+ [/平行四辺形の 1つの 角.*となりの 角/,[[1,n=>180-n[0],n=>`平行四辺形の となり合う 角の 和は 180°`,n=>`180 − ${n[0]}`]]],
+ [/三角じょうぎ.*合わせた|となり合わせ/,[[2,n=>n[0]+n[1],n=>`2つの 角を たす`,n=>`${n[0]} + ${n[1]}`]]],
+ [/三角じょうぎ.*重ね|重なって いない/,[[2,n=>n[0]-n[1],n=>`大きい 角から 小さい 角を ひく`,n=>`${n[0]} − ${n[1]}`]]],
+ [/三角じょうぎの 角の うち/,[[2,n=>180-n[0]-n[1],n=>`三角形の 角の 和は 180°（直角は 90°）`,n=>`180 − 90 − ${n[1]}`]]],
+ [/まわりを (\d+)等分/,[[1,n=>360/n[0],n=>`中心の まわりの 角は 360°`,n=>`360 ÷ ${n[0]}`]]],
+ [/平均/,[[2,n=>n[0]*n[1],n=>`合計 = 平均 × 個数`,n=>`${n[0]} × ${n[1]}`],[2,n=>n[0]/n[1],n=>`個数 = 合計 ÷ 平均`,n=>`${n[0]} ÷ ${n[1]}`]]],
+];
+function Xformula(p,g){const q=p.q||'';if(!q)return null;const A=Xans(p);if(A.length!==1||isNaN(A[0]))return null;const ans=A[0];const ns=XfigNums(p).filter(x=>x.v>0);if(!ns.length||ns.length>7)return null;
+ const close=v=>Math.abs(v-ans)<1e-6*Math.max(1,Math.abs(ans))||Math.abs(Math.round(v*100)/100-ans)<1e-9;
+ for(const [re,F] of XFT){if(!re.test(q))continue;for(const [k,f,why,ex] of F){const pick=[];const rec=(used)=>{if(pick.length===k){const nv=pick.map(x=>x.v);const v=f(nv);return close(v)?pick.slice():null}for(let i=0;i<ns.length;i++){if(used.has(i))continue;pick.push(ns[i]);used.add(i);const r=rec(used);if(r)return r;pick.pop();used.delete(i)}return null};const r=rec(new Set());
+   if(r){const nv=r.map(x=>x.v),sv=r.map(x=>x.s);const exs=ex(sv.map((s,i)=>/\[/.test(s)?s:fmt(nv[i])));return {L:[why(sv),`${exs} = ${fmt(ans)}`],v:[ans]}}}}
+ return null}
+/* ---- 時こくと 時間 ---- */
+function XtimeP(s){const out=[];const re=/(午前|午後|ごぜん|ごご)?\s*(\d+)\s*(?:じ|時)(はん|半)?(?:\s*(\d+)\s*(?:ふん|ぷん|分))?/g;let m;while(m=re.exec(s)){const pm=/午後|ごご/.test(m[1]||'');let h=+m[2];const mi=m[3]?30:m[4]?+m[4]:0;out.push({h,mi,pm,am:/午前|ごぜん/.test(m[1]||''),i:m.index,s:m[0].trim()})}return out}
+function Xtime(p,g){const q=(p.q||'').replace(/\u3000/g,' ');if(!q)return null;const A=Xans(p);const T=XtimeP(q),H=XW(g,'時','じ'),M=XW(g,'分','ふん'),HM=XW(g,'時間','じかん');let m;
+ const tm=t=>(t.pm&&t.h<12?t.h+12:t.h)*60+t.mi,fT=(x,ampm)=>{x=((x%1440)+1440)%1440;let h=Math.floor(x/60),mi=x%60;return `${ampm?(h>=12?'午後 ':'午前 '):''}${ampm&&h>12?h-12:h}${H}${mi?` ${mi}${M}`:''}`};
+ const dur=(d)=>d>=60?`${Math.floor(d/60)}${HM}${d%60?` ${d%60}${M}`:''}`:`${d}${M}`;
+ const durL=(a,b)=>{const L=[];if(a.h===b.h&&!a.pm===!b.pm){L.push(`おなじ ${a.h}${H}の 中なので、${b.mi} − ${a.mi} = ${b.mi-a.mi}${M}`);return L}
+  const ta=tm(a),tb0=tm(b),tb=tb0<=ta?tb0+1440:tb0;const nh=Math.ceil(ta/60)*60;if(a.mi)L.push(`${a.s} から ${fT(nh,a.pm||a.am)} まで ${nh-ta}${M}`);
+  const bh=Math.floor(tb/60)*60;if(bh>nh)L.push(`${fT(nh,a.pm||a.am)} から ${fT(bh,b.pm||b.am)} まで ${(bh-nh)/60}${HM}${(a.am&&b.pm)?`（${XW(g,'正午','しょうご')}の 12${H}を はさむ）`:''}`);if(tb-bh)L.push(`${fT(bh,b.pm||b.am)} から ${b.s} まで ${tb-bh}${M}`);L.push(`あわせて ${dur(tb-ta)}`);return {L,d:tb-ta}};
+ /* A から B まで / A に 出て B に つきました */
+ if(T.length===2&&/まで|つきました|ついた/.test(q)&&!/あと|まえ|前|後/.test(q.replace(/午後|午前/g,''))){const r=durL(T[0],T[1]);const d=r.d;const want=A.length===2?[Math.floor(d/60),d%60]:[/なんぷん|何分|ふん|ぷん/.test(p.t)&&!/じかん|時間/.test(p.t)?d:d/60];if(want.every((x,i)=>x===A[i]))return {L:r.L,v:A}}
+ /* あと N分 / N分 まえ */
+ const dm=q.match(/(\d+)\s*(?:じかん|時間)\s*(\d+)?\s*(?:ふん|ぷん|分)?\s*(あと|前|まえ|後)|(\d+)\s*(?:ふん|ぷん|分)\s*(あと|前|まえ|後)/);
+ if(T.length>=1&&dm){const t0=T[0];let d,dir;if(dm[1]){d=+dm[1]*60+(+dm[2]||0);dir=dm[3]}else{d=+dm[4];dir=dm[5]}const sgn=/前|まえ/.test(dir)?-1:1;const r=tm(t0)+sgn*d;const L=[];
+  const hh=Math.floor(d/60),mm=d%60;if(sgn>0){if(t0.mi+mm>=60)L.push(`${t0.mi} + ${mm} = ${t0.mi+mm}${M} → 60${M}で 1${HM} くり上がる`);else if(mm)L.push(`${M}：${t0.mi} + ${mm} = ${t0.mi+mm}`);if(hh)L.push(`${H}：${hh}${HM} すすめる`)}else{if(t0.mi<mm)L.push(`${t0.mi}${M} から ${mm}${M}は ひけないので、1${HM}を 60${M}に して ${t0.mi+60} − ${mm} = ${t0.mi+60-mm}`);else if(mm)L.push(`${M}：${t0.mi} − ${mm} = ${t0.mi-mm}`);if(hh)L.push(`${H}：${hh}${HM} もどす`)}
+  const rh=Math.floor((((r%1440)+1440)%1440)/60),rmi=(((r%1440)+1440)%1440)%60,rh12=(t0.pm||t0.am)&&rh>12?rh-12:rh;L.push(`だから ${fT(r,t0.pm||t0.am)}`);if(A.length===2&&A[0]===rh12&&A[1]===rmi)return {L,v:A};if(A.length===1&&A[0]===rh12&&!rmi)return {L,v:A};return null}
+ /* いま A。B時まで あと なんぷん */
+ if(T.length===2&&/あと なんぷん|あと 何分/.test(q)){const r=durL(T[0],T[1]);if(A[0]===r.d)return {L:r.L,v:A}}
+ /* N分 かかります。B に つくには */
+ if(T.length===1&&(m=q.match(/(\d+)\s*(?:ふん|ぷん|分) かかり/))&&/出れば/.test(q)){const d=+m[1],r=tm(T[0])-d;const L=[`ついた 時こくから かかった ${d}${M}を もどす`,`${T[0].s} の ${d}${M} まえ → ${fT(r)}`];if(A[0]===Math.floor(r/60)%24&&A[1]===r%60)return {L,v:A}}
+ /* ながい はりが N かい まわる */
+ if(T.length===1&&(m=q.match(/ながい はりが (\d+)かい(と 半分)? まわる/))){const n=+m[1],hf=!!m[2];const L=[`ながい はりが 1かい まわると 1${HM}`];L.push(`${T[0].h}${H} から ${n}${HM}${hf?` 30${M}`:''} すすめる`);const rh=(T[0].h+n-1)%12+1;if(A[0]===rh&&(!hf||A[1]===30))return {L:[...L,`だから ${rh}${H}${hf?` 30${M}`:''}`],v:A}}
+ /* とけいの はり */
+ if(T.length===1&&(m=q.match(/(ながい|みじかい) はりは どの すうじ/))){const t=T[0];if(m[1]==='ながい'){const v=t.mi?t.mi/5:12;if(v===A[0])return {L:[`ながい はりは「${M}」を あらわす`,t.mi?`1つの すうじで 5${M}。${t.mi} ÷ 5 = ${v}`:`ちょうどの ときは 12 を さす`],v:A}}else if(A[0]===t.h)return {L:[`みじかい はりは「${H}」を あらわす`,`${t.h}${H} だから ${t.h}`],v:A}}
+ /* はやく おきた */
+ if(T.length===2&&p.w&&p.w.cho&&/はやく|おそく/.test(q)){const a=tm(T[0]),b=tm(T[1]);const L=[`${T[0].s} と ${T[1].s} を くらべる`,a===b?'':`${a<b?T[0].s:T[1].s} の ほうが はやい`];return {L,v:'ok'}}
+ return null}
+/* ---- 場合の 数 ---- */
+const Xfact=n=>n<=1?1:n*Xfact(n-1),XC=(n,k)=>Xfact(n)/Xfact(k)/Xfact(n-k);
+function Xcomb(p,g){const s=(p.t+' '+(p.q||'')).replace(/\u3000/g,' '),A=Xans(p);if(A.length!==1)return null;const a=A[0];let m;const L=[];
+ if((m=s.match(/(\d+)(?:人|台|まい|つ|こ|色)?の? ?.{0,8}を? ?1列に 並/))||(m=s.match(/(\d+)人が 1列に 並/))){const n=+m[1];if(Xfact(n)===a)return {L:[`1番目は ${n}通り、2番目は のこりの ${n-1}通り、…と へって いく`,`${Array.from({length:n},(_,i)=>n-i).join(' × ')} = ${a}`],v:A}}
+ if((m=s.match(/(\d+)(?:人|色|種類|こ|つ)?(?:の 中)?から (?:委員を )?(\d+)(?:人|色|つ|こ)を? ?選ぶ/))){const n=+m[1],k=+m[2];if(XC(n,k)===a){const pm=Xfact(n)/Xfact(n-k);return {L:[`並べる ときは ${Array.from({length:k},(_,i)=>n-i).join(' × ')} = ${pm}通り`,`選ぶ だけ なら、同じ 組が ${Xfact(k)}回ずつ 数えられて いるので ${pm} ÷ ${Xfact(k)} = ${a}`],v:A}}}
+ if((m=s.match(/(\d+)人から .*と .*を 1人ずつ/))){const n=+m[1];if(n*(n-1)===a)return {L:[`1人目は ${n}通り、2人目は のこりの ${n-1}通り`,`${n} × ${n-1} = ${a}`],v:A}}
+ if((m=s.match(/(\d+)種類.*?(\d+)種類/))){const x=+m[1],y=+m[2];if(x*y===a)return {L:[`1つめの えらび方 ${x}通り の それぞれに、2つめが ${y}通り`,`${x} × ${y} = ${a}`],v:A}}
+ if((m=s.match(/(\d+)つの チーム/))){const n=+m[1];if(XC(n,2)===a)return {L:[`どの チームも ほかの ${n-1}チームと 1回ずつ → ${n} × ${n-1} = ${n*(n-1)}`,`A対Bと B対Aは 同じなので ÷ 2 → ${a}`],v:A}}
+ if((m=s.match(/コインを (\d+)回/))){const n=+m[1];if(2**n===a)return {L:[`1回ごとに 表か 裏の 2通り`,`${Array(n).fill(2).join(' × ')} = ${a}`],v:A}}
+ if((m=s.match(/((?:\d、\s?)+\d) の カード.*2けた/))&&!/偶数|奇数/.test(s)){const cs=m[1].split(/、\s?/);const n=cs.length,z=cs.includes('0');const v=z?(n-1)*(n-1):n*(n-1);if(v===a)return {L:[z?`十の位に 0は おけないので ${n-1}通り`:`十の位は ${n}通り`,`一の位は のこりの ${n-1}通り`,`${z?n-1:n} × ${n-1} = ${a}`],v:A}}
+ if((m=s.match(/(\d+)色の 中から (\d+)色/))){const n=+m[1],k=+m[2];if(XC(n,k)===a)return {L:[`並べる ときは ${Array.from({length:k},(_,i)=>n-i).join(' × ')} = ${Xfact(n)/Xfact(n-k)}通り`,`選ぶ だけ なので ${Xfact(k)} で わる → ${a}`],v:A}}
+ return null}
+/* ---- 平均・中央値・最頻値・ちらばり ---- */
+function XlistOf(s){const m=s.match(/((?:\d+(?:\.\d+)?(?:[a-zA-Zこ回人ページさつ点台]*)?、\s?)+\d+(?:\.\d+)?)/);if(!m)return null;return m[1].split(/、\s?/).map(x=>parseFloat(x)).filter(x=>!isNaN(x))}
+function Xstat(p,g){const q=(p.q||'').replace(/\u3000/g,' '),A=Xans(p);let m;
+ const st=(xs,k)=>{const n=xs.length,s=xs.reduce((a,b)=>a+b,0),so=xs.slice().sort((a,b)=>a-b);if(k==='平均')return {v:s/n,L:[`合計：${xs.join(' + ')} = ${fmt(s)}`,`平均 = 合計 ÷ 個数 → ${fmt(s)} ÷ ${n} = ${fmt(s/n)}`]};
+  if(k==='中央')return {v:n%2?so[(n-1)/2]:(so[n/2-1]+so[n/2])/2,L:[`小さい じゅんに ならべる：${so.join('、')}`,n%2?`${n}こ の まん中は ${(n+1)/2}番目 → ${so[(n-1)/2]}`:`${n}こ なので まん中の 2つ ${so[n/2-1]} と ${so[n/2]} の 平均 → ${fmt((so[n/2-1]+so[n/2])/2)}`]};
+  if(k==='最頻'){const c={};xs.forEach(x=>c[x]=(c[x]||0)+1);const mx=Math.max(...Object.values(c));const md=Object.keys(c).filter(x=>c[x]===mx).map(Number);return {v:md.length===1?md[0]:NaN,L:[`それぞれの 値が 何回 出て くるか 数える`,`いちばん 多いのは ${md[0]}（${mx}回）`]}}
+  if(k==='範囲')return {v:so[n-1]-so[0],L:[`いちばん 大きい 値 ${so[n-1]}、いちばん 小さい 値 ${so[0]}`,`${so[n-1]} − ${so[0]} = ${so[n-1]-so[0]}`]}};
+ const k=/中央値/.test(q)?'中央':/最頻値/.test(q)?'最頻':/大きい 値と いちばん 小さい 値の ちがい/.test(q)?'範囲':/平均/.test(q)?'平均':null;if(!k)return null;
+ if((m=q.match(/1組が (.+?)、2組が (.+?) です/))&&p.w&&p.w.cho){const x1=XlistOf(m[1]+'、0')?.slice(0,-1),x2=XlistOf(m[2]+'、0')?.slice(0,-1);if(!x1||!x2)return null;const r1=st(x1,k),r2=st(x2,k);return {L:[`1組：${r1.L[r1.L.length-1]}`,`2組：${r2.L[r2.L.length-1]}`,`${fmt(r1.v)} と ${fmt(r2.v)} を くらべる`],v:'ok'}}
+ if(A.length!==1)return null;if(/平均は .*いままでの|平均を .*したい/.test(q)){const xs=XlistOf(q);const mm=q.match(/平均を (\d+)/);if(!xs||!mm)return null;const n=xs.length+1,need=+mm[1]*n;const v=need-xs.reduce((a,b)=>a+b,0);if(v===A[0])return {L:[`${n}回の 合計は ${mm[1]} × ${n} = ${need}`,`いままでの 合計を ひく：${need} − ${xs.join(' − ')} = ${v}`],v:A}}
+ const xs=XlistOf(q);if(!xs||xs.length<2)return null;const r=st(xs,k);if(Math.abs(r.v-A[0])<1e-9)return r.L&&{L:r.L,v:A};return null}
+/* ---- ことばの 意味・図形の 名前 ---- */
+const XDEF={'せいほうけい':'4つの かどが みんな 直角で、4つの へんの 長さが みんな 同じ 四角形','ちょうほうけい':'4つの かどが みんな 直角の 四角形','ちょっかくさんかくけい':'直角の かどが ある 三角形','正方形':'4つの 角が みんな 直角で、4つの 辺の 長さが みんな 等しい 四角形','長方形':'4つの 角が みんな 直角の 四角形','直角三角形':'直角の 角が ある 三角形',
+ 'にとうへんさんかくけい':'2つの へんの 長さが 同じ 三角形','せいさんかくけい':'3つの へんの 長さが みんな 同じ 三角形','二等辺三角形':'2つの 辺の 長さが 等しい 三角形','正三角形':'3つの 辺の 長さが みんな 等しい 三角形',
+ '台形':'向かい合う 1組の 辺が 平行な 四角形','平行四辺形':'向かい合う 2組の 辺が それぞれ 平行な 四角形','ひし形':'4つの 辺の 長さが みんな 等しい 四角形',
+ '立方体':'正方形だけで かこまれた 形','直方体':'長方形だけ、または 長方形と 正方形で かこまれた 形','めん':'たいらな ところ','へん':'めんと めんの あいだの まっすぐな せん','ちょうてん':'へんと へんが あつまった ところ',
+ 'はんけい':'円の 中心から まわりまで ひいた 直線','ちょっけい':'円の 中心を 通って、まわりから まわりまで ひいた 直線（半径の 2つ分）','ちゅうしん':'円の まん中の 点',
+ '平均値':'データの 値の 合計を、データの 数で わった 値','中央値':'データを 大きさの 順に ならべた ときの まん中の 値','最頻値':'データの 中で いちばん 多く 出て くる 値',
+ 'つつ':'たいらな ところと まるい ところが ある 形。つむことも ころがすことも できる','はこ':'たいらな ところだけの 形。ころがらない','ボール':'どこから みても まるい 形。たいらな ところが ない',
+ '点線':'見取図で、外から 見えない 辺は 点線で かく','えん':'球は どこで 切っても 切り口が 円に なる','まん中':'球は 中心を 通る ところで 切ると、切り口が いちばん 大きい',
+ '垂直':'2本の 直線が 直角に 交わる こと','平行':'どこまで のばしても 交わらない こと','線対称':'1本の 直線で 折ると ぴったり 重なる 図形','点対称':'ある 点の まわりに 180° 回すと ぴったり 重なる 図形',
+ '比例':'一方が 2倍、3倍…に なると、もう一方も 2倍、3倍…に なる 関係','反比例':'一方が 2倍、3倍…に なると、もう一方は [1/2]、[1/3]…に なる 関係'};
+function Xdef(p,g){if(!p.w||!p.w.cho)return null;const op=p.w.op;const d=XDEF[op];if(!d)return null;return {L:[`${op}：${d}`],v:'ok'}}
+/* ---- 計算しないで 考える（1より 大きい・小さい） ---- */
+function Xsense(p,g){const q=p.q||'';if(!p.w||!p.w.cho||!/計算しないで|計算を しないで/.test(q))return null;const L=[];
+ if(/÷/.test(q+p.w.op)){L.push('1より 小さい 数で わると、商は わられる 数より 大きく なる');L.push('1より 大きい 数で わると、商は わられる 数より 小さく なる')}else{L.push('1より 大きい 数を かけると、積は もとの 数より 大きく なる');L.push('1より 小さい 数を かけると、積は もとの 数より 小さく なる')}
+ L.push(`だから「${p.w.op}」`);return {L,v:'ok'}}
+/* ---- たんいを えらぶ ---- */
+function XunitCh(p,g){const q=p.q||'';if(!p.w||!p.w.cho||!/あう (たんい|単位)/.test(q))return null;const m=q.match(/「(.+?)\s+([\d.]+)（ ）」/);if(!m)return null;return {L:[`「${m[1]}」の 大きさを 思いうかべる`,`${m[2]}${p.w.op} が ちょうど よい 大きさ`],v:'ok'}}
+/* ---- いちばん 大きい・小さい 数を えらぶ ---- */
+function XmaxCh(p,g){const q=p.q||'';if(!p.w||!p.w.cho||!/いちばん (大きい|小さい|おおきい|ちいさい) 数|いちばん (大きい|小さい) かず/.test(q))return null;const xs=p.w.ops.map(Number);if(xs.some(isNaN))return null;const big=/大きい|おおきい/.test(q);const so=p.w.ops.slice().sort((a,b)=>big?b-a:a-b);return {L:[`くらいを そろえて くらべる`,so.join(big?' ＞ ':' ＜ ')],v:'ok'}}
+/* ---- 1年・2年の かずの 問題 ---- */
+function Xhid(p,g){const t=p.t.split('\n')[0],A=Xans(p);let m;
+ if((m=t.match(/^(\d*)□(\d*) ([+−]) (\d+) = (\d+)$/))&&(m[1]||m[2])&&A.length===1){const a=+(m[1]+A[0]+m[2]),b=+m[4],c=+m[5];if((m[3]==='+'?a+b:a-b)!==c)return null;return {L:[`${m[3]==='+'?`${c} − ${b}`:`${c} + ${b}`} = ${a} で、かくれた 数を もとめる`,`${a} の ${m[2].length?XplN(g,m[2].length):XplN(g,0)}は ${A[0]}`],v:A}}
+ if((m=t.match(/^(\d+) ([+×]) (\d+) = (\d+) \2 □$/))&&A.length===1){if(+m[1]===A[0]&&+m[4]===+m[3])return {L:[`${m[2]==='+'?'たし算':'かけ算'}は、じゅんばんを かえても 答えは 同じ`,`${m[1]} ${m[2]} ${m[3]} = ${m[3]} ${m[2]} ${m[1]}`],v:A}}
+ if((m=t.match(/^(\d+) ÷ (\d+) = (\d+) ÷ □$/))&&A.length===1){const a=+m[1],b=+m[2],c=+m[3];const k=a/c;if(b/k===A[0])return {L:[`わられる 数と わる数を 同じ 数で わっても 商は かわらない`,`${a} ÷ ${k} = ${c} だから、${b} ÷ ${k} = ${A[0]}`],v:A}}
+ return null}
+/* ---- わり算の あまりを 考える 問題 ---- */
+function XremQ(p,g){const q=p.q||'',A=Xans(p);if(A.length!==1||!/ずつ/.test(q))return null;const ns=XnumsQ(q).filter(x=>x.v>1);if(ns.length!==2)return null;const [a,b]=ns[0].v>ns[1].v?[ns[0].v,ns[1].v]:[ns[1].v,ns[0].v];const qq=Math.floor(a/b),r=Math.round((a-qq*b)*1e6)/1e6;if(!r)return null;
+ if(/いる|かかる|ひつよう|のりおわる/.test(q)&&qq+1===A[0])return {L:[`${fmt(a)} ÷ ${fmt(b)} = ${qq} あまり ${fmt(r)}`,`あまりの ${fmt(r)} の ためにも もう 1つ いるので ${qq} + 1 = ${A[0]}`],v:A};
+ if(/できる|とれる|何本|なんたば|いくつ/.test(q)&&qq===A[0])return {L:[`${fmt(a)} ÷ ${fmt(b)} = ${qq} あまり ${fmt(r)}`,`あまりの ${fmt(r)} では 1つ 分に たりないので ${qq}`],v:A};return null}
+/* ---- 文字を 使った 式 ---- */
+function Xletter(p,g){const q=(p.q||'').replace(/\u3000/g,' '),A=Xans(p);if(A.length!==1)return null;let m;
+ if((m=q.match(/(\d+) × ([a-z]) ([+−]) (\d+) = (\d+) の \2/))){const a=+m[1],b=+m[4],c=+m[5],x=m[3]==='+'?(c-b)/a:(c+b)/a;if(x!==A[0])return null;return {L:[`${a} × ${m[2]} を 1つの 数と みる`,`${a} × ${m[2]} = ${c} ${m[3]==='+'?'−':'+'} ${b} = ${m[3]==='+'?c-b:c+b}`,`${m[2]} = ${m[3]==='+'?c-b:c+b} ÷ ${a} = ${x}`],v:A}}
+ const sub=q.match(/([a-z]) (?:が|=) (\d+(?:\.\d+)?)\s?の とき/);if(!sub)return null;const vn=sub[1],vv=+sub[2];
+ const f=q.match(/([\d.]+ × [a-z]|[a-z] × [\d.]+|[a-z] [+−] [\d.]+|[\d.]+ [+−] [a-z])(?: ([+−]) ([\d.]+))? = ([a-z])/);
+ if(f){const e=f[1].replace(vn,String(vv));const tk=XtokE(e+(f[2]?` ${f[2]} ${f[3]}`:''));if(!tk)return null;const r=XevalSteps(tk,g,false);if(!r.v||Math.abs(r.v.n/r.v.d-A[0])>1e-9)return null;return {L:[`式の ${vn} に ${vv} を あてはめる`,`${e}${f[2]?` ${f[2]} ${f[3]}`:''} = ${fmt(A[0])}`],v:A}}
+ const ns=XnumsQ(q.replace(sub[0],'')).filter(x=>x.v!==1);if(ns.length===1&&Math.abs(ns[0].v*vv-A[0])<1e-9)return {L:[`${q.match(/[a-z]/g)[1]||'y'} = ${ns[0].s} × ${vn} の 式に なる`,`${vn} に ${vv} を あてはめる：${ns[0].s} × ${vv} = ${fmt(A[0])}`],v:A};return null}
+/* ---- 比・割合・速さ ---- */
+function Xratio(p,g){const s=(p.t+' '+(p.q||'')).replace(/\u3000/g,' '),A=Xans(p);let m;const L=[];
+ if((m=p.t.match(/^([\d.]+) : ([\d.]+) = (x|□|[\d.]+) : (x|□|[\d.]+)(?:　x = □)?$/))){const v=[m[1],m[2],m[3],m[4]].map(x=>/^[\d.]+$/.test(x)?+x:null);const iu=v.indexOf(null);if(iu<2||A.length!==1)return null;const o=iu===2?3:2,k=v[o]/v[o-2];const r=v[iu-2]*k;if(Math.abs(r-A[0])>1e-9)return null;L.push(`${fmt(v[o-2])} → ${fmt(v[o])} は ${fmt(k)}倍${k<1?`（${fmt(v[o-2])} ÷ ${fmt(v[o-2]/v[o])}）`:''}`);L.push(`だから もう 一方も ${fmt(k)}倍：${fmt(v[iu-2])} × ${fmt(k)} = ${fmt(r)}`);return {L,v:A}}
+ if((m=p.t.match(/^(\d+) : (\d+) = □ : □$/))&&A.length===2){const a=+m[1],b=+m[2],d=XG(a,b);if(a/d===A[0]&&b/d===A[1])return {L:[`${a} と ${b} の 最大公約数 ${d} で わる`,`${a} ÷ ${d} = ${A[0]}、${b} ÷ ${d} = ${A[1]}`],v:A}}
+ if((m=p.t.match(/^(\d+) : (\d+) の 比の 値は \[□\/□\]$/))&&A.length===2){const a=+m[1],b=+m[2];return {L:[`比の 値 = 前の 数 ÷ 後ろの 数`,`${a} ÷ ${b} = [${a}/${b}] → 約分して [${A[0]}/${A[1]}]`],v:A}}
+ if(/簡単な 整数の 比/.test(s)&&A.length===2&&(m=(p.q||'').match(/(\d+)(?:人|m|cm|円|こ|L|g)?、.*?(\d+)(?:人|m|cm|円|こ|L|g)?です/))){const a=+m[1],b=+m[2],d=XG(a,b);if(a/d===A[0]&&b/d===A[1])return {L:[`${a} : ${b}`,`最大公約数 ${d} で わる → ${A[0]} : ${A[1]}`],v:A}}
+ if((m=s.match(/(\d+)(?:こ|円|まい|人|mL|m|g)?の? ?.{0,12}?を、?.{0,20}?(?:比が )?(\d+) ?: ?(\d+) に/))){const T=+m[1],a=+m[2],b=+m[3],u=T/(a+b);const v1=u*a,v2=u*b;const L2=[`全体を ${a} + ${b} = ${a+b} に 分けた うちの 1つ分は ${T} ÷ ${a+b} = ${fmt(u)}`];
+  if(A.length===2&&Math.abs(A[0]-v1)<1e-9&&Math.abs(A[1]-v2)<1e-9)return {L:[...L2,`${fmt(u)} × ${a} = ${fmt(v1)}、${fmt(u)} × ${b} = ${fmt(v2)}`],v:A};
+  if(A.length===1&&(Math.abs(A[0]-v1)<1e-9||Math.abs(A[0]-v2)<1e-9)){const k=Math.abs(A[0]-v1)<1e-9?a:b;return {L:[...L2,`${fmt(u)} × ${k} = ${fmt(A[0])}`],v:A}}}
+ if((m=s.match(/比(?:は|を) (\d+) ?: ?(\d+)/))&&A.length===1){const a=+m[1],b=+m[2];const ns=XnumsQ((p.q||'').replace(m[0],'')).filter(x=>x.v!==a||true);for(const x of ns){if(Math.abs(x.v/a*b-A[0])<1e-9)return {L:[`${a} が ${x.s} に あたるので、1 に あたる 量は ${x.s} ÷ ${a} = ${fmt(x.v/a)}`,`${b} に あたる 量は ${fmt(x.v/a)} × ${b} = ${fmt(A[0])}`],v:A};if(Math.abs(x.v/b*a-A[0])<1e-9)return {L:[`${b} が ${x.s} に あたるので、1 に あたる 量は ${x.s} ÷ ${b} = ${fmt(x.v/b)}`,`${a} に あたる 量は ${fmt(x.v/b)} × ${a} = ${fmt(A[0])}`],v:A}}}
+ return null}
+function Xpct(p,g){const s=(p.t+' '+(p.q||'')).replace(/\u3000/g,' '),A=Xans(p);let m;
+ if((m=s.match(/([\d.]+) を 百分率で/))&&A.length===1&&Math.abs(+m[1]*100-A[0])<1e-9)return {L:[`1 が 100% だから、小数を 100倍 する`,`${m[1]} × 100 = ${A[0]}%`],v:A};
+ if((m=s.match(/(\d+)% を 小数で/))&&A.length===1)return {L:[`100% が 1 だから、100 で わる`,`${m[1]} ÷ 100 = ${fmt(A[0])}`],v:A};
+ if((m=s.match(/(\d+)割 = □%/))&&A.length===1)return {L:[`1割は 10%`,`${m[1]} × 10 = ${A[0]}%`],v:A};
+ if((m=s.match(/([\d.]+) = □割 □分/))&&A.length===2)return {L:[`0.1 が 1割、0.01 が 1分`,`${m[1]} → ${A[0]}割 ${A[1]}分`],v:A};
+ if((m=s.match(/(\d+)を もとに すると、(\d+)は 何%/))&&A.length===1)return {L:[`割合 = くらべる 量 ÷ もとに する 量`,`${m[2]} ÷ ${m[1]} = ${fmt(+m[2]/+m[1])} → ${A[0]}%`],v:A};
+ if((m=s.match(/(\d+)(?:円|人|まい|g)?の (?:品物を |シャツを )?(\d+)(%|割)引き/))&&A.length===1){const N=+m[1],r=m[3]==='%'?+m[2]/100:+m[2]/10;if(Math.abs(N*(1-r)-A[0])<1e-9)return {L:[`${m[2]}${m[3]}引き は もとの ${fmt(1-r)}倍（1 − ${fmt(r)}）`,`${N} × ${fmt(1-r)} = ${fmt(A[0])}`],v:A}}
+ if((m=s.match(/(\d+)%引きで 買うと、代金は (\d+)円/))&&A.length===1){const r=1-+m[1]/100,X=+m[2];if(Math.abs(X/r-A[0])<1e-9)return {L:[`代金は もとの ねだんの ${fmt(r)}倍（1 − ${fmt(+m[1]/100)}）`,`もとの ねだん = ${X} ÷ ${fmt(r)} = ${A[0]}`],v:A}}
+ if((m=s.match(/(\d+)円の 品物に、(\d+)%の 利益を 加え/))&&A.length===1){const N=+m[1],r=+m[2]/100;if(Math.abs(N*(1+r)-A[0])<1e-9)return {L:[`売る ねだんは ${fmt(1+r)}倍（1 + ${fmt(r)}）`,`${N} × ${fmt(1+r)} = ${A[0]}`],v:A}}
+ if((m=s.match(/(\d+)(?:人|回)(?:の うち| 打って)、(\d+)(?:人|回)/))){const r=+m[2]/+m[1];if(A.length===1&&(Math.abs(r*10-A[0])<1e-9||Math.abs(r*100-A[0])<1e-9))return {L:[`割合 = くらべる 量 ÷ もとに する 量`,`${m[2]} ÷ ${m[1]} = ${fmt(r)} → ${fmt(A[0])}${/割/.test(p.t)?'割':'%'}`],v:A};if(A.length===2&&Math.round(r*100)===A[0]*10+A[1])return {L:[`割合 = くらべる 量 ÷ もとに する 量`,`${m[2]} ÷ ${m[1]} = ${fmt(r)} → ${A[0]}割 ${A[1]}分`],v:A}}
+ if((m=s.match(/定員 (\d+)人の .*?(\d+)人 乗って/))&&A.length===1)return {L:[`割合 = くらべる 量 ÷ もとに する 量`,`${m[2]} ÷ ${m[1]} = ${fmt(+m[2]/+m[1])} → ${A[0]}%`],v:A};
+ return null}
+function Xspeed(p,g){const s=(p.t+' '+(p.q||'')).replace(/\u3000/g,' '),A=Xans(p);let m;
+ const cv=[[/時速 ([\d.]+)kmは 分速 □m/,x=>x*1000/60,x=>[`1km = 1000m、1時間 = 60分`,`${x} × 1000 ÷ 60`]],[/分速 ([\d.]+)mは 時速 □km/,x=>x*60/1000,x=>[`1時間 = 60分 だから 60倍、1000m = 1km`,`${x} × 60 ÷ 1000`]],[/分速 ([\d.]+)mは 秒速 □m/,x=>x/60,x=>[`1分 = 60秒`,`${x} ÷ 60`]],[/秒速 ([\d.]+)mは 分速 □m/,x=>x*60,x=>[`1分 = 60秒`,`${x} × 60`]],[/時速 ([\d.]+)kmは 秒速 □m/,x=>x*1000/3600,x=>[`1時間 = 3600秒、1km = 1000m`,`${x} × 1000 ÷ 3600`]]];
+ for(const [re,f,tx] of cv)if((m=s.match(re))&&A.length===1&&Math.abs(f(+m[1])-A[0])<1e-9){const t=tx(+m[1]);return {L:[t[0],`${t[1]} = ${fmt(A[0])}`],v:A}}
+ if((m=s.match(/時速 ([\d.]+)km(?:の 自動車)?が ([\d.]+)分 走ると/))&&A.length===1){const v=+m[1],t=+m[2];if(Math.abs(v*t/60-A[0])<1e-9)return {L:[`道のり = 速さ × 時間。時間を「時間」に そろえる`,`${t}分 = [${t}/60]時間 → ${v} × [${t}/60] = ${fmt(A[0])}`],v:A}}
+ if((m=s.match(/時速 ([\d.]+)kmの 自動車が ([\d.]+)km 進むのに/))&&A.length===2){const h=+m[2]/+m[1];if(Math.floor(h)===A[0]&&Math.round((h-A[0])*60)===A[1])return {L:[`時間 = 道のり ÷ 速さ`,`${m[2]} ÷ ${m[1]} = ${fmt(h)}時間`,`${fmt(h-A[0])}時間 = ${fmt(h-A[0])} × 60 = ${A[1]}分`],v:A}}
+ if((m=s.match(/([\d.]+)kmを ([\d.]+)時間([\d.]+)分で 走る/))&&A.length===1){const h=+m[2]+ +m[3]/60;if(Math.abs(+m[1]/h-A[0])<1e-9)return {L:[`${m[2]}時間${m[3]}分 = ${fmt(h)}時間`,`速さ = 道のり ÷ 時間 → ${m[1]} ÷ ${fmt(h)} = ${A[0]}`],v:A}}
+ if((m=s.match(/([\d.]+)kmを ([\d.]+)時間で 走る/))&&A.length===1)return Math.abs(+m[1]/+m[2]-A[0])<1e-9?{L:[`速さ = 道のり ÷ 時間`,`${m[1]} ÷ ${m[2]} = ${A[0]}`],v:A}:null;
+ if((m=s.match(/([\d.]+)kmを 時速 ([\d.]+)kmで 走る/))&&A.length===1)return Math.abs(+m[1]/+m[2]-A[0])<1e-9?{L:[`時間 = 道のり ÷ 速さ`,`${m[1]} ÷ ${m[2]} = ${A[0]}`],v:A}:null;
+ if((m=s.match(/時速 ([\d.]+)kmで ([\d.]+)時間 かかる 道のりを、時速 ([\d.]+)kmで/))&&A.length===1){const d=+m[1]*+m[2];if(Math.abs(d/+m[3]-A[0])<1e-9)return {L:[`道のり = ${m[1]} × ${m[2]} = ${fmt(d)}km`,`時間 = ${fmt(d)} ÷ ${m[3]} = ${A[0]}`],v:A}}
+ if((m=s.match(/(\d+)(?:m|分間)(?:の 重さは|に) (\d+)(?:g|まい).*?(\d+)(?:m|分間)/))&&A.length===1){const a=+m[1],b=+m[2],c=+m[3];if(Math.abs(b/a*c-A[0])<1e-9)return {L:[`1 あたりの 量は ${b} ÷ ${a} = ${fmt(b/a)}`,`${fmt(b/a)} × ${c} = ${fmt(A[0])}`],v:A}}
+ if((m=s.match(/(\d+)(?:ページ|人)の (?:本|クラス)の (\d+)分の(\d+)/))&&A.length===1){const N=+m[1],d=+m[2],n=+m[3];const v=N*n/d;if(v===A[0])return {L:[`${N} の [${n}/${d}] は ${N} × [${n}/${d}] = ${v}`],v:A};if(N-v===A[0])return {L:[`読んだのは ${N} × [${n}/${d}] = ${v}`,`残りは ${N} − ${v} = ${A[0]}`],v:A}}
+ return null}
 /* まちがえた もんだいの こたえと かいせつ（なおしの まえに 1かい みる） */
 const KAI=()=>S.set.kai!==false;
 function kaiV(n){D.kn=n;const it=D.items[D.fix[n]],L=lvById(it.lv),g=L?L.gr:2,tips=(L&&KG[kgKey(L)])||[],ex=kaiEx(it,g),N=D.fix.length,last=n>=N-1,sm=g<=2;
