@@ -505,6 +505,7 @@ html,body{overflow-x:clip}
 .ks .acts{margin-top:16px}
 .ks ol.kx{margin:0;padding:12px 14px 12px 40px;background:#fff8e1;border-radius:14px;border:2px solid #ffe08a;display:grid;gap:6px}.ks ol.kx li{font-size:17px;font-weight:700;line-height:1.6;padding-left:2px}.ks ol.kx li:before{display:none}.ks ol.kx li::marker{color:#b45309;font-weight:900}
 .ks ol.kx li .lnl,.ks ol.kx li .lnp,.ks ol.kx li .lnq{display:inline;white-space:normal}.ks ol.kx li .lsp{display:none}
+.ks .kfg{margin:10px 0 2px;padding:10px;background:#fff;border:2px solid #ffe08a;border-radius:14px;text-align:center}.ks .kfg svg{width:100%;height:auto;max-height:260px}
 .ks li .lnl,.ks li .lnp,.ks li .lnq,.kg li .lnl,.kg li .lnp,.kg li .lnq{display:inline;white-space:normal}.ks li .lsp,.kg li .lsp{display:none}
 .ks .acts .sec{border:2px solid #c7d2fe;color:#1f3fd6;background:#fff}
 .kg li.kgex{background:#eef3ff;border-radius:14px;padding:10px 14px 10px 40px;color:#1f3fd6}.kg li.kgex:before{left:14px;top:1.05em;background:#1f3fd6;box-shadow:none}
@@ -599,7 +600,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798551573"></script>
+<script src="battle.js?v=1798552037"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2384,7 +2385,7 @@ function ruiOf(p){const L=lvById(p.lv);if(!L)return [];const k0=kata(p),t0=kataT
  for(let t=0;t<200&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k))continue;ks.add(q.k);q.rui=true;out.push(q)}
  return out}
 /* 図を つくった ときの 数を のこす（とき方で つかう） */
-['dialF','barF','lineF','lineG','flineF','table2F','xyT','bandF','pieF','netF','symLF','lsymF','psymF','psym6F','simF','simQF','mapF','tallyF','picF','propG','ltG','histF','freqF','clockF','angF','raF','areaF','paraF','triSideF','circleF','cubeF','boxLF','boxF','prNF','cong4F','ellF','numTF','rowF','bundF','gridTF','masuF','shadeF','tapesF','cmpF'].forEach(n=>{try{const f=eval(n);if(typeof f!=='function')return;const g=function(...a){if(XFL)XFL.push({n,a});return f.apply(this,a)};eval(n+'=g')}catch(e){}});
+['dialF','barF','lineF','lineG','flineF','table2F','xyT','bandF','pieF','netF','symLF','lsymF','psymF','psym6F','simF','simQF','mapF','tallyF','picF','propG','ltG','histF','freqF','clockF','angF','raF','areaF','paraF','triSideF','circleF','cubeF','boxLF','boxF','prNF','cong4F','ellF','numTF','rowF','bundF','gridTF','masuF','shadeF','tapesF','cmpF','areaCmpF','arrF','axG','ballsF','band2F','baseAreaF','circ2F','circF','clk3F','congF','congPF','coordF','curveG','cylF','cylNF','dotF','dotsF','extF','fbarF','fracF','fracPickF','gridPF','isoF','landF','line2G','linesF','netPF','nets3F','origF','paraLF','polyF','pondF','posF','prismF','protF','qdF','quadF','rectAreaF','rectLF','routeF','rulerF','semiF','shapesF','shp3F','sorobanF','sqF','symShapeF','tabF','tileF','tri3F','triAngF','triNF','triPrismF'].forEach(n=>{try{const f=eval(n);if(typeof f!=='function')return;const g=function(...a){if(XFL)XFL.push({n,a});return f.apply(this,a)};eval(n+'=g')}catch(e){}});
 /* ---------- 1問ずつの ときかた（その問題の 数を 使って 説明する） ---------- */
 const XG=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
 function XR(n,d=1){if(d<0){n=-n;d=-d}const g=XG(n,d);return {n:n/g,d:d/g}}
@@ -2616,7 +2617,7 @@ function Xcmp(p,g){if(!p.w||!p.w.cmp||p.w.cho)return null;const t=p.t.split('\n'
  L.push(`${a} ${sg} ${b}`);return {L,v:'ok'}}
 /* 図を よむ 問題・えらぶ 問題：問題文の ことばに あわせて 見かたを 出す */
 function Xfig(p,g){const q=p.q||'',A=Xans(p),at=ansText(p).replace(/<[^>]+>/g,'');const L=[];
- if(/ものさし|テープの 長さ|テープの ながさ|長さは|ながさは/.test(q)&&p.fig&&/cm|mm/.test(p.t)){L.push('0 の めもりから はしまでを 読む');L.push('大きい めもり 1つが 1cm、小さい めもり 1つが 1mm');L.push(`だから ${at}`);return {L}}
+ const FN0=(p.fl||[]).map(x=>x.n);if(/ものさし|テープの 長さ|テープの ながさ|長さは|ながさは/.test(q)&&p.fig&&FN0.includes('rulerF')&&/cm|mm/.test(p.t)){L.push('0 の めもりから はしまでを 読む');L.push('大きい めもり 1つが 1cm、小さい めもり 1つが 1mm');L.push(`だから ${at}`);return {L}}
  const FN=(p.fl||[]).map(x=>x.n);if(/時計|とけい|なんじ|何時|なんぷん|何分|なんぶん/.test(q)&&p.fig&&FN.includes('clockF')){L.push('みじかい はりで「なん時」、ながい はりで「なん分」を 読む');L.push('ながい はりの 小さい めもり 1つが 1分、数字 1つ分で 5分');L.push(`だから ${at}`);return {L}}
  if(/グラフ|ぼう|ぼうグラフ|めもり|目もり/.test(q)&&p.fig&&FN.includes('barF')&&!/ちがい|多い|少ない|おおい|すくない|みんなで|ぜんぶで/.test(q)){L.push('まず 1めもりが いくつ かを たしかめる');L.push('ぼうの はしを よこに たどって めもりを 読む');if(/ちがい|多い|少ない|おおい|すくない/.test(q))L.push('ちがいは、大きい ほう から 小さい ほうを ひく');L.push(`だから ${at}`);return {L}}
  if(/ますめ|ます目/.test(q)&&p.fig){L.push('ますめの 数を、1れつ ずつ まとめて かぞえる');if(/ちがい/.test(q))L.push('ちがいは、多い ほう から 少ない ほうを ひく');L.push(`だから ${at}`);return {L}}
@@ -2626,7 +2627,7 @@ function Xfig(p,g){const q=p.q||'',A=Xans(p),at=ansText(p).replace(/<[^>]+>/g,''
 const XKN=[['直角','ちょっかく'],['直線','ちょくせん'],['等しい','ひとしい'],['向かい合う','むかいあう'],['平行','へいこう'],['中心','ちゅうしん'],['通って','とおって'],['四角形','しかくけい'],['三角形','さんかくけい'],['形','かたち'],['辺','へん'],['角','かど'],['点','てん'],['球','きゅう'],['面','めん'],['位置','いち'],['一の位','いちの くらい'],['十の位','じゅうの くらい'],['百の位','ひゃくの くらい'],['千の位','せんの くらい'],['位','くらい'],['整数','せいすう'],['小数点','しょうすうてん'],['計算','けいさん'],['答え','こたえ'],['式','しき'],['書いて','かいて'],['書く','かく'],['読む','よむ'],['考える','かんがえる'],['考えて','かんがえて'],['考え','かんがえ'],['同じ','おなじ'],['大きい','おおきい'],['小さい','ちいさい'],['長い','ながい'],['多い','おおい'],['少ない','すくない'],['番目','ばんめ'],['倍','ばい'],['上がり','あがり'],['下がり','さがり'],['上げ','あげ'],['下げ','さげ'],['上がる','あがる'],['下がる','さがる'],['左','ひだり'],['右','みぎ'],['上','うえ'],['下','した'],['分数','ぶんすう'],['分母','ぶんぼ'],['分子','ぶんし'],['数字','すうじ'],['数','かず'],['時','じ'],['分','ふん'],['切り','きり'],['見る','みる'],['見て','みて'],['見','み'],['入る','はいる'],['入れ','いれ'],['半','はん'],['間','あいだ'],['何','なん'],['円','えん'],['人','にん'],['本','ほん']];
 function Xkana(x,g){if(!kjAudit(g,x).length)return x;for(const [k,v] of XKN)if(!kanjiOK(k,g))x=x.split(k).join(v);return x}
 function kaiEx(p,g){try{
-  const fs=[Xgraph,Xiku,Xexpr,Xcmp,Xnum,Xletter,Xhid,Xcalc,XunitQ,Xtime,Xcomb,Xstat,Xratio,Xpct,Xspeed,Xsym,Xmisc,Xformula,XwordR,XremQ,Xword,Xdef,Xsense,XunitCh,XmaxCh,Xfig];
+  const fs=[Xgraph,Xgeo,Xiku,Xexpr,Xcmp,Xnum,Xletter,Xhid,Xcalc,XunitQ,Xtime,Xcomb,Xstat,Xratio,Xpct,Xspeed,Xsym,Xmisc,Xformula,XwordR,XremQ,Xword,Xdef,Xsense,XunitCh,XmaxCh,Xfig];
   for(const f of fs){let r=null;try{r=f(p,g)}catch(e){r=null}if(!r||!r.L||!r.L.length)continue;
    /* 答えと あって いるか たしかめる。あわない ときは 出さない */
    if(r.v!==undefined&&r.v!=='ok'){const A=Xans(p);let ok;if(Array.isArray(r.v))ok=r.v.length>=A.length&&A.every((x,i)=>Math.abs(+r.v[i]-x)<1e-9);else{const v=r.v;const fm=r.fmt||'';
@@ -2636,11 +2637,11 @@ function kaiEx(p,g){try{
      else if(/^\[□\/(\d+)\]$/.test(fm)){const d=+fm.match(/\/(\d+)\]/)[1];ok=A.length===1&&Xeq(XR(A[0],d),v)}
      else ok=A.length===1&&Math.abs(A[0]-v.n/v.d)<1e-9}
     if(!ok)continue}
-   return r.L.filter(x=>x&&x.trim()).map(x=>Xkana(x.replace(/\s+/g,' ').trim(),g))}
- }catch(e){}return []}
+   const o=r.L.filter(x=>x&&x.trim()).map(x=>Xkana(x.replace(/\s+/g,' ').trim(),g));o.fig=kaiFig(p,g);return o}
+ }catch(e){}const o=[];o.fig=kaiFig(p,g);return o}
 /* ---- 図や 問題文の 数を 公式に あてはめる ---- */
-function XfigNums(p){const o=[];const src=[...(p.fig||'').matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]).join(' ')+' '+(p.q||'');
- const re=/(\d+(?:\.\d+)?)\s*(?:分の(\d+))?/g;let m;while(m=re.exec(src)){const pre=src.slice(Math.max(0,m.index-1),m.index);if(/[A-Za-z]/.test(pre))continue;const v=m[2]?+m[2]/+m[1]:+m[1];if(o.some(x=>x.v===v))continue;o.push({v,s:m[2]?`[${m[2]}/${m[1]}]`:m[1]})}return o}
+function XfigNums(p){const o=[];const fs=[...(p.fig||'').matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]).join(' '),src=fs+' '+(p.q||'');
+ const re=/(\d+(?:\.\d+)?)\s*(?:分の(\d+))?/g;let m;while(m=re.exec(src)){const pre=src.slice(Math.max(0,m.index-1),m.index);if(/[A-Za-z]/.test(pre))continue;const v=m[2]?+m[2]/+m[1]:+m[1];if(o.some(x=>x.v===v))continue;o.push({v,s:m[2]?`[${m[2]}/${m[1]}]`:m[1],f:m.index<fs.length})}return o}
 const XPI=3.14;
 const XFT=[
  [/正方形の 面積|正方形の 土地の 面積/,[[1,n=>n[0]*n[0],n=>`正方形の 面積 = 1辺 × 1辺`,n=>`${n[0]} × ${n[0]}`]]],
@@ -2681,7 +2682,7 @@ const XFT=[
 ];
 function Xformula(p,g){const q=p.q||'';if(!q)return null;const A=Xans(p);if(A.length!==1||isNaN(A[0]))return null;const ans=A[0];const ns=XfigNums(p).filter(x=>x.v>0);if(!ns.length||ns.length>7)return null;
  const close=v=>Math.abs(v-ans)<1e-6*Math.max(1,Math.abs(ans))||Math.abs(Math.round(v*100)/100-ans)<1e-9;
- for(const [re,F] of XFT){if(!re.test(q))continue;for(const [k,f,why,ex] of F){const pick=[];const rec=(used)=>{if(pick.length===k){const nv=pick.map(x=>x.v);const v=f(nv);return close(v)?pick.slice():null}for(let i=0;i<ns.length;i++){if(used.has(i))continue;pick.push(ns[i]);used.add(i);const r=rec(used);if(r)return r;pick.pop();used.delete(i)}return null};const r=rec(new Set());
+ for(const [re,F] of XFT){if(!re.test(q))continue;for(const [k,f,why,ex] of F){const pick=[];const rec=(used)=>{if(pick.length===k){const nv=pick.map(x=>x.v);const v=f(nv);return close(v)&&ns.every(x=>!x.f||pick.includes(x))?pick.slice():null}for(let i=0;i<ns.length;i++){if(used.has(i))continue;pick.push(ns[i]);used.add(i);const r=rec(used);if(r)return r;pick.pop();used.delete(i)}return null};const r=rec(new Set());
    if(r){const nv=r.map(x=>x.v),sv=r.map(x=>x.s);const exs=ex(sv.map((s,i)=>/\[/.test(s)?s:fmt(nv[i])));return {L:[why(sv),`${exs} = ${fmt(ans)}`],v:[ans]}}}}
  return null}
 /* ---- 時こくと 時間 ---- */
@@ -2909,6 +2910,173 @@ function Xmisc(p,g){const q=(p.q||'').replace(/\u3000/g,' ');let m;const cho=p.w
 function Xiku(p,g){const t=p.t.split('\n')[0],A=Xans(p);let m;if(A.length!==1)return null;
  if((m=t.match(/^(\d+) は (\d+) と □$/))||(m=t.match(/^(\d+) は □ と (\d+)$/))||(m=t.match(/^(\d+) と □ で (\d+)$/))||(m=t.match(/^(\d+) は あと □ で (\d+)$/))){let a,b;if(/と □ で|あと □ で/.test(t)){a=+m[2];b=+m[1]}else{a=+m[1];b=+m[2]}if(a-b!==A[0])return null;return {L:[`${a} は ${b} と いくつ？`,`${b} から かぞえて ${a} まで ${A[0]}つ`,`${b} と ${A[0]} で ${a}`],v:A}}
  return null}
+/* ---- 図形の とき方と、とき方に つける 図 ---- */
+const ZKO='#ff5a1f',ZKGc='#1f9d55',ZKF='#dbe5ff',ZKH='#ffe2cf';
+const ZKT=(x,y,t,sz=15,c=INK)=>`<text x="${N1(x)}" y="${N1(y)}" text-anchor="middle" font-size="${sz}" font-weight="800" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+const ZKL=(a,b,c=ZKO,w=2.5,d='6 5')=>`<line x1="${N1(a[0])}" y1="${N1(a[1])}" x2="${N1(b[0])}" y2="${N1(b[1])}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const ZKP=(P,f=ZKF,c=INK,w=3,o='')=>`<path d="M${P.map(q=>q.map(N1).join(' ')).join('L')}Z" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${o}/>`;
+const ZKD=(p,c=INK,r=3.5)=>`<circle cx="${N1(p[0])}" cy="${N1(p[1])}" r="${r}" fill="${c}"/>`;
+const ZKS=(w,h,s,note)=>svg(w,h+(note?16:0),s+(note?FNOTE(w/2,h+10):''));
+const ZKreg=(n,cx,cy,r,rot=-Math.PI/2)=>[...Array(n)].map((_,i)=>[cx+r*Math.cos(rot+2*Math.PI*i/n),cy+r*Math.sin(rot+2*Math.PI*i/n)]);
+const ZKmid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const ZKcen=P=>[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length];
+const ZKra=(o,a,b,sz=11)=>{const u=v=>{const d=Math.hypot(v[0]-o[0],v[1]-o[1]);return [(v[0]-o[0])/d,(v[1]-o[1])/d]},p=u(a),q=u(b);return `<path d="M${N1(o[0]+p[0]*sz)} ${N1(o[1]+p[1]*sz)}L${N1(o[0]+(p[0]+q[0])*sz)} ${N1(o[1]+(p[1]+q[1])*sz)}L${N1(o[0]+q[0]*sz)} ${N1(o[1]+q[1]*sz)}" fill="none" stroke="${INK}" stroke-width="1.8"/>`};
+const ZKarc=(o,a,b,r,c)=>{const t1=Math.atan2(a[1]-o[1],a[0]-o[0]),t2=Math.atan2(b[1]-o[1],b[0]-o[0]);let d=t2-t1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const e=t1+d;return `<path d="M${N1(o[0])} ${N1(o[1])}L${N1(o[0]+r*Math.cos(t1))} ${N1(o[1]+r*Math.sin(t1))}A${r} ${r} 0 0 ${d>0?1:0} ${N1(o[0]+r*Math.cos(e))} ${N1(o[1]+r*Math.sin(e))}Z" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2"/>`};
+const ZKNUM={'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'十一':11,'十二':12};
+const ZKn=s=>ZKNUM[s]||+s||0;
+/* 名前から 形を つくる（対称の 図で つかう） */
+function ZKshape(nm,cx,cy,r){let m;if(nm==='正方形')return {P:ZKreg(4,cx,cy,r,-Math.PI/4),ax:[0,1,2,3].map(k=>-Math.PI/4+k*Math.PI/4),pt:1};
+ if((m=nm.match(/^正(三|四|五|六|七|八|九|十)角形$/))){const n=ZKn(m[1]);return {P:ZKreg(n,cx,cy,r),ax:[...Array(n)].map((_,k)=>-Math.PI/2+k*Math.PI/n),pt:n%2?0:1}}
+ if(nm==='長方形')return {P:[[cx-r*1.15,cy-r*.65],[cx+r*1.15,cy-r*.65],[cx+r*1.15,cy+r*.65],[cx-r*1.15,cy+r*.65]],ax:[0,Math.PI/2],pt:1};
+ if(nm==='ひし形')return {P:[[cx,cy-r*.75],[cx+r*1.15,cy],[cx,cy+r*.75],[cx-r*1.15,cy]],ax:[0,Math.PI/2],pt:1};
+ if(nm==='二等辺三角形')return {P:[[cx,cy-r],[cx+r*.7,cy+r*.7],[cx-r*.7,cy+r*.7]],ax:[Math.PI/2],pt:0,c:[cx,cy+r*.1]};
+ if(nm==='平行四辺形')return {P:[[cx-r*.65,cy-r*.6],[cx+r*1.2,cy-r*.6],[cx+r*.65,cy+r*.6],[cx-r*1.2,cy+r*.6]],ax:[],pt:1};
+ return null}
+/* 対称の 軸を ぜんぶ かいた 図 */
+function ZKaxF(nm){const S=ZKshape(nm,130,95,70);if(!S)return '';const C=S.c||ZKcen(S.P);let s=ZKP(S.P);S.ax.forEach(t=>s+=ZKL([C[0]-90*Math.cos(t),C[1]-90*Math.sin(t)],[C[0]+90*Math.cos(t),C[1]+90*Math.sin(t)]));s+=ZKT(130,186,`対称の 軸 ${S.ax.length}本`,15,ZKO);return svg(260,192,s)}
+/* 180° 回した 図を 重ねた 図 */
+function ZKptF(nm){const S=ZKshape(nm,130,92,66);if(!S)return '';const C=ZKcen(S.P),R=S.P.map(p=>[2*C[0]-p[0],2*C[1]-p[1]]);let s=ZKP(S.P)+ZKP(R,'none',ZKO,2.5,'stroke-dasharray="7 5"')+ZKD(C)+ZKT(C[0]+12,C[1]-8,'中心',12);
+ if(S.pt){const p=S.P[0],q=R[0];s+=ZKL(p,q,ZKGc,2,'4 4')+ZKD(p,ZKGc)+ZKD(q,ZKGc)}
+ s+=ZKT(130,184,S.pt?'180° 回すと ぴったり 重なる':'180° 回すと 重ならない',14,S.pt?ZKGc:ZKO);return svg(260,192,s)}
+/* いくつかの 形を ならべて、あてはまる ものに しるしを つけた 図 */
+function ZKlistF(xs,hit){const W=92;let s='';xs.forEach((nm,i)=>{const cx=W*i+W/2,S=ZKshape(nm,cx,52,30);if(!S)return;const ok=hit.includes(nm),C=ZKcen(S.P);s+=ZKP(S.P,ok?ZKH:'#eef1f7',ok?ZKO:'#8a93a6',ok?3:2);if(ok&&S.pt)s+=ZKD(C,ZKO,3);s+=ZKT(cx,112,nm,nm.length>5?10:12,ok?ZKO:'#5b6475')+(ok?ZKT(cx,132,'○',16,ZKO):ZKT(cx,132,'×',14,'#8a93a6'))});return svg(W*xs.length,140,s)}
+/* いまの 線対称の 図（5角形）の とき方の 図 */
+function lsymK(o,ask){const P=[[130,22],[52,66],[84,150],[176,150],[208,66]],L=['ア','イ','ウ','エ','オ'],O=[[14,-4],[-14,4],[-8,18],[8,18],[14,4]];let s=ZKP(P)+ZKL([130,6],[130,172],ZKO,2.5,'7 5');const ix=c=>L.indexOf(c);
+ if(ask.k==='a'){s+=ZKarc(P[1],P[0],P[2],24,ZKGc)+ZKarc(P[4],P[0],P[3],24,ZKO)+ZKT(84,84,ask.v+'°',14,ZKGc)+ZKT(176,84,ask.v+'°',14,ZKO)}
+ if(ask.k==='p'){const a=P[ix(ask.a)],b=P[ix(ask.b)];s+=ZKL(a,b,ZKGc,2,'4 4')+ZKD(a,ZKO,6)+ZKD(b,ZKGc,6)}
+ if(ask.k==='e'){const e=x=>[P[ix(x[0])],P[ix(x[1])]];const [a1,a2]=e(ask.a),[b1,b2]=e(ask.b);s+=ZKL(a1,a2,ZKO,6,'')+ZKL(b1,b2,ZKGc,6,'')}
+ if(ask.k==='d'){s+=ZKL([52,66],[130,66],ZKGc,4,'')+ZKL([130,66],[208,66],ZKO,4,'')+ZKra([130,66],[130,22],[208,66])+ZKT(91,58,ask.v1,13,ZKGc)+ZKT(169,58,ask.v2,13,ZKO)}
+ if(ask.k==='r'){s+=ZKL([52,66],[208,66],INK,1.8,'')+ZKra([130,66],[130,22],[208,66],13)+ZKT(150,92,'90°',14,ZKO)}
+ if(ask.k==='l'){s+=ZKL(P[1],P[2],ZKGc,6,'')+ZKL(P[4],P[3],ZKO,6,'')+ZKT(52,116,ask.v+'cm',14,ZKGc)+ZKT(208,116,ask.v+'cm',14,ZKO)}
+ P.forEach((q,i)=>s+=TX(q[0]+O[i][0],q[1]+O[i][1],L[i]));return svg(260,178,s)}
+function ZKbox(a,b,c,la,lb,lc,cut){const x=40,y=60,W=150,H=90,D=40;let s=`<path d="M${x} ${y}L${x+W} ${y}L${x+W} ${y+H}L${x} ${y+H}Z" fill="${ZKF}" stroke="${INK}" stroke-width="3"/><path d="M${x} ${y}L${x+D} ${y-D*.7}L${x+W+D} ${y-D*.7}L${x+W} ${y}Z" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/><path d="M${x+W} ${y}L${x+W+D} ${y-D*.7}L${x+W+D} ${y+H-D*.7}L${x+W} ${y+H}Z" fill="#b9c9f5" stroke="${INK}" stroke-width="3"/>`;
+ if(cut){const nx=cut[0],ny=cut[1],nz=cut[2];for(let i=1;i<nx;i++)s+=ZKL([x+W*i/nx,y],[x+W*i/nx,y+H],ZKO,1.4,'3 3');for(let i=1;i<nz;i++)s+=ZKL([x,y+H*i/nz],[x+W,y+H*i/nz],ZKO,1.4,'3 3')}
+ s+=ZKT(x+W/2,y+H+20,la)+ZKT(x+W+D/2+16,y+H-D*.35+4,lb)+ZKT(x-18,y+H/2+5,lc);return ZKS(250,180,s,1)}
+function ZKcyl(r,h,lr,lh){const cx=110,rx=60,ry=16,y1=40,y2=140;let s=`<path d="M${cx-rx} ${y1}L${cx-rx} ${y2}A${rx} ${ry} 0 0 0 ${cx+rx} ${y2}L${cx+rx} ${y1}" fill="${ZKF}" stroke="${INK}" stroke-width="3"/><ellipse cx="${cx}" cy="${y1}" rx="${rx}" ry="${ry}" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/>`+ZKL([cx,y1],[cx+rx,y1],ZKO,2.5,'')+ZKD([cx,y1])+ZKT(cx+rx/2,y1-6,lr,13,ZKO)+ZKL([cx+rx+14,y1],[cx+rx+14,y2],ZKGc,2,'4 4')+`<text x="${cx+rx+22}" y="${(y1+y2)/2+5}" font-size="13" font-weight="800" fill="${ZKGc}">${lh}</text>`;return ZKS(250,170,s,1)}
+function ZKrect(a,b,la,lb,inner){const x=50,y=30,W=160,H=a>b*1.6?70:a<b/1.6?130:100;let s=`<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="${ZKF}" stroke="${INK}" stroke-width="3"/>`+(inner||'')+ZKT(x+W/2,y+H+20,lb)+ZKT(x-22,y+H/2+5,la);return ZKS(260,y+H+28,s,1)}
+function ZKtri(lb,lh){const A=[150,28],B=[40,150],C=[220,150],F=[150,150];let s=ZKP([A,B,C])+ZKL(A,F,ZKO,2.5)+ZKra(F,A,C)+ZKT(130,172,lb,15)+ZKT(172,96,lh,14,ZKO);return ZKS(260,178,s,1)}
+function ZKpar(lb,lh){const A=[80,40],B=[230,40],C=[180,150],D=[30,150],F=[80,150];let s=ZKP([A,B,C,D])+ZKL(A,F,ZKO,2.5)+ZKra(F,A,C)+ZKT(105,172,lb,15)+ZKT(100,100,lh,14,ZKO);return ZKS(260,178,s,1)}
+function ZKcircle(r,lr,ld){const c=[130,95],R=70;let s=`<circle cx="130" cy="95" r="${R}" fill="${ZKF}" stroke="${INK}" stroke-width="3"/>`+ZKD(c);if(ld)s+=ZKL([60,95],[200,95],ZKGc,2.5,'')+ZKT(130,120,ld,14,ZKGc);if(lr)s+=ZKL(c,[130+R*Math.cos(-0.9),95+R*Math.sin(-0.9)],ZKO,3,'')+ZKT(150,66,lr,14,ZKO);return svg(260,180,s)}
+/* N角形を 1つの 頂点から 三角形に 分けた 図 */
+function ZKdiagF(n,reg){const P=ZKreg(n,130,98,80);let s='';for(let i=1;i<n-1;i++)s+=ZKP([P[0],P[i],P[i+1]],i%2?ZKH:'#e6f6ec',INK,1.8);s+=ZKP(P,'none');for(let i=2;i<n-1;i++)s+=ZKL(P[0],P[i],ZKO,2,'');s+=ZKT(130,196,`三角形が ${n-2}こ`,15,ZKO);return svg(260,204,s)}
+/* 正N角形を 中心から 三角形に 分けた 図 */
+function ZKcenF(n,ins){const C=[130,95],P=ZKreg(n,130,95,76);let s=ins?`<circle cx="130" cy="95" r="76" fill="none" stroke="${INK}" stroke-width="2.5"/>`:'';s+=ZKP(P);P.forEach(p=>s+=ZKL(C,p,'#8a93a6',1.6,''));s+=ZKP([C,P[0],P[1]],ZKH,ZKO,2.5);s+=ZKarc(C,P[0],P[1],20,ZKO)+ZKD(C);const m=ZKmid(P[0],P[1]);s+=ZKT(C[0]+(m[0]-C[0])*.55,C[1]+(m[1]-C[1])*.55+5,ins?'':`${Math.round(36000/n)/100}°`,12,ZKO);return svg(260,180,s)}
+/* 角柱・円柱 */
+function ZKprismF(n){const cx=120,rx=70,ry=22,y1=40,h=100;const B=[...Array(n)].map((_,i)=>{const t=Math.PI/2+2*Math.PI*i/n;return [cx+rx*Math.cos(t),y1+ry*Math.sin(t)]});let s=ZKP(B.map(p=>[p[0],p[1]+h]),ZKF,INK,2.5)+ZKP(B,'#f2f5ff',INK,2.5);B.forEach(p=>s+=ZKL(p,[p[0],p[1]+h],ZKO,3,''));s+=ZKT(cx,y1+h+ry+26,`高さに なる 辺（オレンジ）が ${n}本`,13,ZKO);return svg(250,y1+h+ry+34,s)}
+/* 2本の 直線が 交わる 角 */
+function ZKvertF(a){const O=[130,90],t=a*Math.PI/180,u=[Math.cos(0),0],p1=[O[0]+110,O[1]],p2=[O[0]-110,O[1]],q1=[O[0]+95*Math.cos(-t),O[1]+95*Math.sin(-t)],q2=[O[0]-95*Math.cos(-t),O[1]-95*Math.sin(-t)];let s=ZKL(p2,p1,INK,3,'')+ZKL(q2,q1,INK,3,'')+ZKarc(O,p1,q1,30,ZKGc)+ZKarc(O,p2,q2,30,ZKO)+ZKT(O[0]+44,O[1]-10,a+'°',13,ZKGc)+ZKT(O[0]-44,O[1]+20,a+'°',13,ZKO);return svg(260,180,s)}
+function ZKsqDiag(){const P=ZKreg(4,130,90,72,-Math.PI/4),C=[130,90];let s=ZKP(P)+ZKL(P[0],P[2],ZKO,2.5,'')+ZKL(P[1],P[3],ZKO,2.5,'')+ZKra(C,P[0],P[1],12)+ZKT(130,72,'90°',13,ZKO);return svg(260,180,s)}
+function ZKballF(nx,ny,lab,tube){const d=36,x=20,y=20;let s=`<rect x="${x}" y="${y}" width="${nx*d}" height="${ny*d}" fill="#f2f5ff" stroke="${INK}" stroke-width="3"/>`;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)s+=`<circle cx="${x+d/2+i*d}" cy="${y+d/2+j*d}" r="${d/2-1}" fill="${ZKF}" stroke="${INK}" stroke-width="2"/>`;s+=ZKL([x+d/2,y+d/2],[x+d,y+d/2],ZKO,2.5,'')+ZKD([x+d/2,y+d/2]);if(tube)s+=ZKL([x+nx*d+14,y],[x+nx*d+14,y+ny*d],ZKGc,2,'')+`<text x="${x+nx*d+22}" y="${y+ny*d/2+5}" font-size="14" font-weight="800" fill="${ZKGc}">${lab}</text>`;else s+=ZKL([x,y+ny*d+12],[x+nx*d,y+ny*d+12],ZKGc,2,'')+ZKT(x+nx*d/2,y+ny*d+30,lab,14,ZKGc);const W=x*2+nx*d+(tube?60:0),H=y+ny*d+(tube?20:38);return svg(W,H,s)}
+function ZKisoF(lb,ls){const A=[130,24],B=[50,150],C=[210,150];let s=ZKP([A,B,C])+ZKL(A,B,ZKO,5,'')+ZKL(A,C,ZKO,5,'')+ZKT(130,172,lb,15)+ZKT(72,82,ls,14,ZKO)+ZKT(188,82,ls,14,ZKO);return ZKS(260,178,s,1)}
+function ZKroad(W,H,r,lw,lh,par){const x=40,y=24,w=180,h=110,rw=w*Math.min(.3,r/W);let s=par?ZKP([[x+40,y],[x+w,y],[x+w-40,y+h],[x,y+h]],'#e6f6ec')+ZKP([[x+80,y],[x+80+rw,y],[x+40+rw,y+h],[x+40,y+h]],'#f5d9b8',INK,2):`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e6f6ec" stroke="${INK}" stroke-width="3"/><rect x="${x+70}" y="${y}" width="${rw}" height="${h}" fill="#f5d9b8" stroke="${INK}" stroke-width="2"/>`;s+=ZKT(x+w/2,y+h+20,lw)+ZKT(x-20,y+h/2+5,lh)+ZKT(x+(par?60:70)+rw/2,y-6,r+'m',12,ZKO);return ZKS(260,y+h+28,s,1)}
+/* ---- 図形の 問題の とき方 ---- */
+function Xgeo(p,g){const q=(p.q||'').replace(/\u3000/g,' '),t=p.t.split('\n')[0],A=Xans(p),cho=p.w&&p.w.cho,op=cho?p.w.op:'';let m;const R=(L,fig,ok=true)=>ok?{L,v:'ok',fig}:null;const n2=x=>fmt(Math.round(x*1e6)/1e6);
+ /* 対称の 図形 */
+ if((m=q.match(/^(.+?) の うち、(点対称な|線対称でも 点対称でも ある) 図形は いくつ/))){const xs=m[1].split('、').map(x=>x.trim());const both=/線対称でも/.test(m[2]);const hit=xs.filter(x=>XPT[x]&&(!both||XAX[x]>0));if(Xok(p,hit.length))return {L:null,fig:ZKlistF(xs,hit)}}
+ if(/対称の 軸は 何本/.test(q)){const n=Object.keys(XAX).find(k=>q.includes(k));if(n&&Xok(p,XAX[n]))return {L:null,fig:ZKaxF(n)}}
+ if(/点対称な 図形と いえる/.test(q)&&cho){const n=Object.keys(XAX).find(k=>q.includes(k));if(n)return {L:null,fig:ZKptF(n)}}
+ if(XFLg(p,'lsymF')){const o=XFLg(p,'lsymF').a[0]||{};
+  if(o.a&&/角オ/.test(q)&&Xok(p,o.a))return {L:null,fig:lsymK(o,{k:'a',v:o.a})};
+  if(cho&&(m=q.match(/点(.)に 対応する 点/)))return R([`対称の 軸で 2つに 折ると、点${m[1]}と ぴったり 重なる 点を さがす`,`点${m[1]}に 対応するのは 点${op}`],lsymK(o,{k:'p',a:m[1],b:op}));
+  if(cho&&(m=q.match(/辺(..)に 対応する 辺/)))return R([`対称の 軸で 2つに 折ると、辺${m[1]}と ぴったり 重なる 辺を さがす`,`辺${m[1]}に 対応するのは ${op}`],lsymK(o,{k:'e',a:m[1],b:op.replace('辺','')}));
+  if(/辺オエの 長さ/.test(q)&&o.l&&Xok(p,o.l))return R([`辺オエに 対応するのは 辺イウ`,`線対称な 図形では、対応する 辺の 長さは 等しい`,`だから ${o.l}cm`],lsymK(o,{k:'l',v:o.l}));
+  if((m=q.match(/直線イカが (\d+)cmの とき、(直線イオの 長さ|点オから 対称の 軸まで)/))){const d=+m[1],v=/イオ/.test(m[2])?2*d:d;if(Xok(p,v))return R([`対称の 軸から 点イまでと 点オまでの 長さは 等しい`,/イオ/.test(m[2])?`直線イオは その 2つ分：${d} × 2 = ${v}`:`だから 点オから 軸までも ${d}cm`],lsymK(o,{k:'d',v1:d+'cm',v2:d+'cm'}))}
+  if((m=q.match(/直線イオが (\d+)cmの とき、点オから/))){const v=+m[1]/2;if(Xok(p,v))return R([`対応する 点を 結ぶ 直線は、対称の 軸で 2等分される`,`${m[1]} ÷ 2 = ${n2(v)}`],lsymK(o,{k:'d',v1:n2(v)+'cm',v2:n2(v)+'cm'}))}
+  if(/交わる 角は 何度/.test(q)&&Xok(p,90))return R([`対応する 2つの 点を 結ぶ 直線は、対称の 軸と 垂直に 交わる`,`だから 90度`],lsymK(o,{k:'r'}))}
+ /* 角柱・円柱 */
+ if((m=q.match(/(三|四|五|六|七|八|九|十)角柱(で、高さに なる 辺|の 辺|の 頂点|の 面)/))){const n=ZKn(m[1]),k=m[2];const v=/高さ/.test(k)?n:/辺/.test(k)?3*n:/頂点/.test(k)?2*n:n+2;if(Xok(p,v)){const L=/高さ/.test(k)?[`${m[1]}角柱の 底面は ${m[1]}角形で、頂点が ${n}こ`,`底面の 頂点ごとに 高さに なる 辺が 1本 → ${n}本`]:/辺/.test(k)?[`上の 底面の 辺 ${n}本、下の 底面の 辺 ${n}本、高さに なる 辺 ${n}本`,`${n} × 3 = ${v}`]:/頂点/.test(k)?[`上の 底面に ${n}こ、下の 底面に ${n}こ`,`${n} × 2 = ${v}`]:[`底面 2つと、側面が ${n}こ`,`${n} + 2 = ${v}`];return R(L,ZKprismF(n))}}
+ if(cho&&(m=q.match(/(面|辺|頂点)が (\d+)(?:こ|本) ある 角柱は/))){const k=m[1],x=+m[2],n=k==='面'?x-2:k==='辺'?x/3:x/2;const nm=Object.keys(ZKNUM).find(s=>ZKNUM[s]===n);if(nm&&op===nm+'角柱')return R([k==='面'?`角柱の 面の 数 = 底面の 辺の 数 + 2`:k==='辺'?`角柱の 辺の 数 = 底面の 辺の 数 × 3`:`角柱の 頂点の 数 = 底面の 頂点の 数 × 2`,k==='面'?`${x} − 2 = ${n}`:`${x} ÷ ${k==='辺'?3:2} = ${n}`,`だから ${op}`],ZKprismF(n))}
+ if(cho&&/角柱の 側面の 形/.test(q)&&/長方形/.test(op))return R([`角柱の 側面は、底面に 垂直な 長方形（正方形の ことも ある）`],ZKprismF(4));
+ /* 多角形の 角 */
+ if((m=q.match(/(三|四|五|六|七|八|九|十)角形は、1つの 頂点から ひいた 対角線で、何この 三角形/))){const n=ZKn(m[1]);if(Xok(p,n-2))return R([`1つの 頂点から 対角線を ひくと、となりの 2つの 頂点 いがいに ひける`,`三角形の 数は 頂点の 数 − 2：${n} − 2 = ${n-2}`],ZKdiagF(n))}
+ if((m=q.match(/正(三|四|五|六|七|八|九|十)角形の 1つの 角の 大きさ/))){const n=ZKn(m[1]),S=180*(n-2),v=S/n;if(Xok(p,v))return R([`${m[1]}角形は 三角形 ${n-2}こに 分けられる`,`角の 大きさの 和：180 × ${n-2} = ${S}`,`正${m[1]}角形は 角が みんな 等しい：${S} ÷ ${n} = ${n2(v)}`],ZKdiagF(n))}
+ if((m=q.match(/角の 大きさの 和が (\d+)度の 多角形/))){const S=+m[1],n=S/180+2;if(Xok(p,n))return R([`三角形 いくつ分かを 考える：${S} ÷ 180 = ${S/180}`,`三角形の 数 = 頂点の 数 − 2 なので、${S/180} + 2 = ${n}`],ZKdiagF(n))}
+ if((m=q.match(/正(三|四|五|六|七|八|九|十)角形を、中心から 頂点へ ひいた 線で/))){const n=ZKn(m[1]),c=360/n,v=(180-c)/2;if(Xok(p,v))return R([`中心の まわりは 360°。三角形 1つの 中心の 角は 360 ÷ ${n} = ${n2(c)}`,`のこりの 2つの 角は 等しい：(180 − ${n2(c)}) ÷ 2 = ${n2(v)}`],ZKcenF(n))}
+ if((m=q.match(/半径 (\d+)cmの 円の 中に、頂点が 円の 上に ある 正六角形/))){const r=+m[1];if(Xok(p,6*r))return R([`中心から 頂点へ 線を ひくと、正三角形が 6こ できる`,`だから 正六角形の 1辺は 半径と 同じ ${r}cm`,`${r} × 6 = ${6*r}`],ZKcenF(6,1))}
+ if((m=q.match(/直径を (\d+)倍に すると、円周は/))&&Xok(p,+m[1]))return R([`円周 = 直径 × 3.14 なので、直径が ${m[1]}倍に なると 円周も ${m[1]}倍`]);
+ if((m=q.match(/半径を (\d+)倍に すると、面積は/))){const k=+m[1];if(Xok(p,k*k))return R([`面積 = 半径 × 半径 × 3.14`,`半径が ${k}倍 → 面積は ${k} × ${k} = ${k*k}倍`])}
+ if((m=q.match(/高さを (\d+)倍に すると、面積は/))&&Xok(p,+m[1]))return R([`底辺が 同じなら、面積は 高さに 比例する`,`高さが ${m[1]}倍 → 面積も ${m[1]}倍`]);
+ if(/三角形の 1つの 辺を のばしました。？の 角/.test(q)&&XFLg(p,'extF')){const [a,b]=XFLg(p,'extF').a;if(Xok(p,a+b))return R([`？の 角と となりの 角を 合わせると 一直線で 180°`,`となりの 角は 180 − ${a} − ${b} = ${180-a-b}`,`？の 角：180 − ${180-a-b} = ${a+b}（はなれた 2つの 角の 和 ${a} + ${b} と 同じ）`])}
+ if((m=q.match(/二等辺三角形の 等しい 2つの 角が (\d+)度ずつ/))){const v=180-2*+m[1];if(Xok(p,v))return R([`三角形の 角の 和は 180°`,`180 − ${m[1]} × 2 = ${v}`])}
+ if((m=q.match(/2本の 直線が 交わって います。1つの 角は (\d+)度です。その 角と 向かい合う/))&&Xok(p,+m[1]))return R([`2本の 直線が 交わって できる 向かい合う 角は 等しい`,`だから ${m[1]}度`],ZKvertF(+m[1]));
+ if(/三角じょうぎの 角の うち、1つは 直角、1つは (\d+)度/.test(q)){const a=+q.match(/1つは (\d+)度/)[1];if(Xok(p,90-a))return R([`三角形の 角の 和は 180°`,`180 − 90 − ${a} = ${90-a}`])}
+ if(/正方形の 2本の 対角線が 交わる 角/.test(q)&&Xok(p,90))return R([`正方形の 対角線は、長さが 等しく、垂直に 交わる`,`だから 90度`],ZKsqDiag());
+ if((m=q.match(/となり合う 辺の 長さが (\d+)cmと (\d+)cmの 平行四辺形。まわり/))){const v=2*(+m[1]+ +m[2]);if(Xok(p,v))return R([`平行四辺形の 向かい合う 辺の 長さは 等しい`,`(${m[1]} + ${m[2]}) × 2 = ${v}`])}
+ /* 円と 球 */
+ if(cho&&/円|えん/.test(q)&&/なんと いう|何と いう/.test(q)){const k=/半径|はんけい/.test(op)?'r':/直径|ちょっけい/.test(op)?'d':/中心|ちゅうしん/.test(op)?'c':'';if(k)return {L:null,fig:k==='r'?ZKcircle(0,op,''):k==='d'?ZKcircle(0,'',op):svg(260,180,`<circle cx="130" cy="95" r="70" fill="${ZKF}" stroke="${INK}" stroke-width="3"/>`+ZKD([130,95],ZKO,5)+ZKT(130,120,op,14,ZKO))}}
+ if((m=t.match(/^はんけいが (\d+)cmの えんの ちょっけいは □cm/))&&Xok(p,2*+m[1]))return R([`ちょっけいは はんけいの 2つ分`,`${m[1]} × 2 = ${2*m[1]}`],ZKcircle(0,m[1]+'cm',(2*m[1])+'cm'));
+ if((m=t.match(/^ちょっけいが (\d+)cmの えんの はんけいは □cm/))&&Xok(p,+m[1]/2))return R([`はんけいは ちょっけいの 半分`,`${m[1]} ÷ 2 = ${n2(m[1]/2)}`],ZKcircle(0,n2(m[1]/2)+'cm',m[1]+'cm'));
+ if((m=q.match(/1つの へんが (\d+)cmの せいほうけいに、ぴったり はいる えん/))&&Xok(p,+m[1]/2))return R([`えんの ちょっけいは せいほうけいの 1つの へんと 同じ ${m[1]}cm`,`はんけいは その 半分：${m[1]} ÷ 2 = ${n2(m[1]/2)}`],ZKballF(1,1,m[1]+'cm'));
+ if((m=q.match(/たてに 1こ、よこに (\d+)こ ぴったり はいって います。はこの よこの 長さは (\d+)cm/))){const n=+m[1],d=+m[2]/n;if(Xok(p,d/2))return R([`よこの 長さは ボールの ちょっけい ${n}こ分`,`ちょっけい：${m[2]} ÷ ${n} = ${n2(d)}`,`はんけい：${n2(d)} ÷ 2 = ${n2(d/2)}`],ZKballF(n,1,m[2]+'cm'))}
+ if((m=q.match(/高さ (\d+)cmの つつに、おなじ 大きさの ボールが (\d+)こ、たてに/))){const d=+m[1]/+m[2];if(Xok(p,d))return R([`つつの 高さは ボールの ちょっけい ${m[2]}こ分`,`${m[1]} ÷ ${m[2]} = ${n2(d)}`],ZKballF(1,+m[2],m[1]+'cm',1))}
+ /* 三角形・四角形の へん */
+ if((m=q.match(/(\d+)cmの ひもで、1つの へんが (\d+)cmで、のこりの 2つの へんの 長さが おなじ/))){const v=(+m[1]-+m[2])/2;if(Xok(p,v))return R([`のこりの 2つの へんで ${m[1]} − ${m[2]} = ${+m[1]-+m[2]}cm`,`おなじ 長さ 2つに 分ける：${+m[1]-+m[2]} ÷ 2 = ${n2(v)}`],ZKisoF(m[2]+'cm','？cm'))}
+ if((m=q.match(/まわりの 長さが (\d+)cmの にとうへんさんかくけいです。おなじ 長さの 2つの へんと、(\d+)cmの へん/))){const v=(+m[1]-+m[2])/2;if(Xok(p,v))return R([`おなじ 長さの 2つの へんで ${m[1]} − ${m[2]} = ${+m[1]-+m[2]}cm`,`${+m[1]-+m[2]} ÷ 2 = ${n2(v)}`],ZKisoF(m[2]+'cm','？cm'))}
+ if(/せいさんかくけいは、□つの かどの 大きさが みんな おなじ/.test(t)&&Xok(p,3))return R([`せいさんかくけいは 3つの へんも 3つの かども みんな おなじ`]);
+ if(/にとうへんさんかくけいは、□つの かどの 大きさが おなじ/.test(t)&&Xok(p,2))return R([`にとうへんさんかくけいは、おなじ 長さの へんの 下の 2つの かどが おなじ`]);
+ if((m=q.match(/せいほうけいの 1つの へんは (\d+)cmです。となりの へん/))&&Xok(p,+m[1]))return R([`せいほうけいは 4つの へんの 長さが みんな おなじ`,`だから ${m[1]}cm`]);
+ if(/(さんかくけい|さんかく)の ちょうてんは|さんかくには、かどが/.test(q)&&Xok(p,3))return R([`さんかくの かどを 1つずつ かぞえる → 3こ`]);
+ if(/しかくには、かどが/.test(q)&&Xok(p,4))return R([`しかくの かどを 1つずつ かぞえる → 4こ`]);
+ if((m=q.match(/はこの かたちを つくって います。ひごを (\d+)ほん つかいました。あと なんぼん/))&&Xok(p,12-+m[1]))return R([`はこの かたちの へんは 12本`,`12 − ${m[1]} = ${12-m[1]}`]);
+ if(/台形で、平行な 辺の 組は 少なくとも/.test(q)&&Xok(p,1))return R([`台形は 向かい合う 1組の 辺が 平行な 四角形`]);
+ if(/平行四辺形で、向かい合う 辺の 組は/.test(q)&&Xok(p,2))return R([`平行四辺形は 向かい合う 2組の 辺が それぞれ 平行`]);
+ if(/長方形の 1つの 辺に 平行な 辺は/.test(q)&&Xok(p,1))return R([`長方形は 向かい合う 辺が 平行。1つの 辺に 平行なのは 向かい合う 1本`]);
+ /* 面積 */
+ if((m=q.match(/まわりの 長さが (\d+)cmで、たてが (\d+)cmの 長方形の 面積/))){const w=+m[1]/2-+m[2],v=w*+m[2];if(Xok(p,v))return R([`たて + 横 = ${m[1]} ÷ 2 = ${+m[1]/2}`,`横 = ${+m[1]/2} − ${m[2]} = ${w}`,`面積 = ${m[2]} × ${w} = ${v}`],ZKrect(+m[2],w,m[2]+'cm',w+'cm'))}
+ if((m=q.match(/たて (\d+)m、横 (\d+)cmの 長方形の 面積は 何cm²/))){const a=+m[1]*100,v=a*+m[2];if(Xok(p,v))return R([`たんいを cmに そろえる：${m[1]}m = ${a}cm`,`${a} × ${m[2]} = ${v}`],ZKrect(a,+m[2],m[1]+'m',m[2]+'cm'))}
+ if((m=q.match(/たて (\d+)m、横 (\d+)mの 長方形の 畑に、はば (\d+)mの まっすぐな 道を たてに 1本/))){const a=+m[1],b=+m[2],r=+m[3],v=a*(b-r);if(Xok(p,v))return R([`道を はしに よせて 考えると、畑は たて ${a}m、横 ${b} − ${r} = ${b-r}m の 長方形`,`${a} × ${b-r} = ${v}`],ZKroad(b,a,r,b+'m',a+'m'))}
+ if((m=q.match(/たて (\d+)(km|m)、横 (\d+)(km|m)の 長方形の (?:土地|田んぼ|畑)の 面積は 何(km²|a|ha)/))&&m[2]===m[4]){const a=+m[1],b=+m[3],s=a*b,u=m[5];const v=u==='a'?s/100:u==='ha'?s/10000:s;if(Xok(p,v))return R([`長方形の 面積 = たて × 横：${a} × ${b} = ${s}${m[2]}²`,...(u==='a'?[`1a = 100m² なので ${s} ÷ 100 = ${n2(v)}`]:u==='ha'?[`1ha = 10000m² なので ${s} ÷ 10000 = ${n2(v)}`]:[])],ZKrect(a,b,a+m[2],b+m[2]))}
+ if((m=q.match(/面積が (\d+)cm²の 平行四辺形。底辺が (\d+)cmの とき、高さ/))){const v=+m[1]/+m[2];if(Xok(p,v))return R([`平行四辺形の 面積 = 底辺 × 高さ`,`高さ = ${m[1]} ÷ ${m[2]} = ${n2(v)}`],ZKpar(m[2]+'cm','？cm'))}
+ if((m=q.match(/面積が (\d+)cm²の 三角形。底辺が (\d+)cmの とき、高さ/))){const v=+m[1]*2/+m[2];if(Xok(p,v))return R([`三角形の 面積 = 底辺 × 高さ ÷ 2`,`高さ = ${m[1]} × 2 ÷ ${m[2]} = ${n2(v)}`],ZKtri(m[2]+'cm','？cm'))}
+ if((m=q.match(/長さ (\d+)cmの 対角線で 2つの 三角形に 分けました。その 対角線を 底辺と みた 三角形の 高さは (\d+)cmと (\d+)cm/))){const b=+m[1],h1=+m[2],h2=+m[3],v=b*h1/2+b*h2/2;if(Xok(p,v))return R([`上の 三角形：${b} × ${h1} ÷ 2 = ${n2(b*h1/2)}`,`下の 三角形：${b} × ${h2} ÷ 2 = ${n2(b*h2/2)}`,`${n2(b*h1/2)} + ${n2(b*h2/2)} = ${n2(v)}`])}
+ if(cho&&/平行四辺形と 三角形。面積が 小さいのは/.test(q)&&op==='三角形')return R([`底辺と 高さが 同じなら、三角形の 面積は 平行四辺形の 半分`,`だから 三角形`]);
+ if((m=q.match(/底辺 (\d+)m、高さ (\d+)mの 平行四辺形の 土地に、底辺に そって はかった はばが どこも (\d+)mの/))){const b=+m[1],h=+m[2],r=+m[3],v=(b-r)*h;if(Xok(p,v))return R([`道を はしに よせると、のこりは 底辺 ${b} − ${r} = ${b-r}m、高さ ${h}m の 平行四辺形`,`${b-r} × ${h} = ${v}`],ZKroad(b,h,r,b+'m',h+'m',1))}
+ /* 体積 */
+ if((m=q.match(/体積が (\d+)cm³の 直方体が あります。たて (\d+)cm、横 (\d+)cmの とき、高さ/))){const v=+m[1]/(+m[2]*+m[3]);if(Xok(p,v))return R([`直方体の 体積 = たて × 横 × 高さ`,`高さ = ${m[1]} ÷ (${m[2]} × ${m[3]}) = ${m[1]} ÷ ${+m[2]*+m[3]} = ${n2(v)}`],ZKbox(0,0,0,m[3]+'cm',m[2]+'cm','？cm'))}
+ if((m=q.match(/たて (\d+)(cm|m)、横 (\d+)(?:cm|m)、高さ (\d+)(?:cm|m)の 直方体の 体積/))){const v=+m[1]*+m[3]*+m[4];if(Xok(p,v))return R([`直方体の 体積 = たて × 横 × 高さ`,`${m[1]} × ${m[3]} × ${m[4]} = ${v}`],ZKbox(0,0,0,m[3]+m[2],m[1]+m[2],m[4]+m[2]))}
+ if((m=q.match(/横 (\d+)cm、たて (\d+)cm、高さ (\d+)cmと みると、体積は およそ/))){const v=+m[1]*+m[2]*+m[3];if(Xok(p,v))return R([`直方体の 体積 = たて × 横 × 高さ`,`${m[2]} × ${m[1]} × ${m[3]} = ${v}`],ZKbox(0,0,0,m[1]+'cm',m[2]+'cm',m[3]+'cm'))}
+ if((m=q.match(/たて (\d+)cm、横 (\d+)cm、高さ (\d+)cmの 直方体を、1辺 (\d+)cmの 立方体に 切り分け/))){const k=+m[4],a=+m[1]/k,b=+m[2]/k,c=+m[3]/k;if(Xok(p,a*b*c))return R([`たてに ${m[1]} ÷ ${k} = ${a}こ、横に ${m[2]} ÷ ${k} = ${b}こ、高さに ${m[3]} ÷ ${k} = ${c}こ`,`${a} × ${b} × ${c} = ${a*b*c}`],ZKbox(0,0,0,m[2]+'cm',m[1]+'cm',m[3]+'cm',[b,a,c]))}
+ if((m=q.match(/たて (\d+)cm、横 (\d+)cmの 長方形の 紙の 四すみから、1辺 (\d+)cmの 正方形を 切り取って/))){const c=+m[3],a=+m[1]-2*c,b=+m[2]-2*c,v=a*b*c;if(Xok(p,v))return R([`箱の 底は たて ${m[1]} − ${c} × 2 = ${a}cm、横 ${m[2]} − ${c} × 2 = ${b}cm`,`高さは 切り取った 正方形の 1辺 ${c}cm`,`${a} × ${b} × ${c} = ${v}`],ZKbox(0,0,0,b+'cm',a+'cm',c+'cm'))}
+ if((m=q.match(/あつさ (\d+)cmの 板で、外側が たて (\d+)cm、横 (\d+)cm、高さ (\d+)cmの ふたの ない/))){const k=+m[1],a=+m[2]-2*k,b=+m[3]-2*k,c=+m[4]-k,v=a*b*c;if(Xok(p,v))return R([`内側の たて：${m[2]} − ${k} × 2 = ${a}、横：${m[3]} − ${k} × 2 = ${b}`,`ふたが ないので 高さは 下の 板だけ ひく：${m[4]} − ${k} = ${c}`,`容積 = ${a} × ${b} × ${c} = ${v}`],ZKbox(0,0,0,b+'cm',a+'cm',c+'cm'))}
+ if((m=q.match(/水 1m³の 重さは 1tです。水 (\d+)Lの 重さ/))){const v=+m[1]/1000;if(Xok(p,v))return R([`1m³ = 1000L`,`${m[1]}L = ${n2(v)}m³ → ${n2(v)}t`])}
+ if((m=q.match(/水 1Lの 重さは 1kgです。水 (\d+)cm³の 重さ/))){const v=+m[1]/1000;if(Xok(p,v))return R([`1L = 1000cm³`,`${m[1]}cm³ = ${n2(v)}L → ${n2(v)}kg`])}
+ if((m=t.match(/^(\d+)kL = □m³/))&&Xok(p,+m[1]))return R([`1kL = 1m³`,`だから ${m[1]}kL = ${m[1]}m³`]);
+ if((m=q.match(/底面の 直径が (\d+)cm、高さが (\d+)cmの 円柱の 体積/))){const r=+m[1]/2,h=+m[2],v=r*r*3.14*h;if(Xok(p,v))return R([`半径 = ${m[1]} ÷ 2 = ${n2(r)}`,`底面積：${n2(r)} × ${n2(r)} × 3.14 = ${n2(r*r*3.14)}`,`体積：${n2(r*r*3.14)} × ${h} = ${n2(v)}`],ZKcyl(r,h,n2(r)+'cm',h+'cm'))}
+ if((m=q.match(/底面の 半径が (\d+)cm、高さが (\d+)cmの 円柱を、たてに 半分に/))){const r=+m[1],h=+m[2],v=r*r*3.14*h/2;if(Xok(p,v))return R([`円柱の 体積：${r} × ${r} × 3.14 × ${h} = ${n2(r*r*3.14*h)}`,`半分：${n2(r*r*3.14*h)} ÷ 2 = ${n2(v)}`],ZKcyl(r,h,r+'cm',h+'cm'))}
+ if((m=q.match(/底面の 半径 (\d+)cm、高さ (\d+)cmと みると/))){const r=+m[1],h=+m[2];if(Xok(p,r*r*3.14*h))return {L:null,fig:ZKcyl(r,h,r+'cm',h+'cm')}}
+ if((m=q.match(/体積が (\d+)cm³、底面積が (\d+)cm²の 角柱/))){const v=+m[1]/+m[2];if(Xok(p,v))return R([`角柱の 体積 = 底面積 × 高さ`,`高さ = ${m[1]} ÷ ${m[2]} = ${n2(v)}`])}
+ if((m=q.match(/底面が、対角線の 長さ (\d+)cmと (\d+)cmの ひし形の 四角柱が あります。高さが (\d+)cm/))){const s=+m[1]*+m[2]/2,v=s*+m[3];if(Xok(p,v))return R([`底面の ひし形の 面積：${m[1]} × ${m[2]} ÷ 2 = ${n2(s)}`,`体積 = 底面積 × 高さ：${n2(s)} × ${m[3]} = ${n2(v)}`])}
+ /* 図の ある 問題 */
+ if((m=q.match(/^(三|四|五|六|七|八|九|十)角形の 角の 大きさの 和は 何度/))){const n=Kn(m[1]);if(Xok(p,180*(n-2)))return R([`1つの 頂点から 対角線を ひくと、三角形が ${n} − 2 = ${n-2}こ できる`,`180 × ${n-2} = ${180*(n-2)}`],ZKdiagF(n))}
+ if(XFLg(p,'paraF')){const [kd,ls,as]=XFLg(p,'paraF').a;const V=['ア','イ','ウ','エ'];
+  if(Array.isArray(as)&&(m=q.match(/角(.)の 大きさ/))){const i=as.indexOf('?'),j=as.findIndex(x=>typeof x==='number');if(i>=0&&j>=0){const op2=Math.abs(i-j)===2,v=op2?as[j]:180-as[j];if(Xok(p,v))return R(op2?[`平行四辺形の 向かい合う 角の 大きさは 等しい`,`角${V[i]}と 角${V[j]}は 向かい合う → ${v}度`]:[`平行四辺形の となり合う 角の 和は 180°`,`180 − ${as[j]} = ${v}`])}}
+  if(Array.isArray(ls)&&/辺(..)の 長さ/.test(q)){const i=ls.indexOf('?');if(i>=0&&typeof ls[(i+2)%4]==='string'){const v=parseFloat(ls[(i+2)%4]);if(Xok(p,v))return R([`平行四辺形の 向かい合う 辺の 長さは 等しい`,`だから ${v}cm`])}}
+  if(kd==='rh'&&/まわりの 長さ/.test(q)&&Array.isArray(ls)){const v=parseFloat(ls[0])*4;if(Xok(p,v))return R([`ひし形は 4つの 辺の 長さが みんな 等しい`,`${parseFloat(ls[0])} × 4 = ${v}`])}}
+ if(XFLg(p,'rectAreaF')){const [a,S]=XFLg(p,'rectAreaF').a;if(Xok(p,S/a))return R([`長方形の 面積 = たて × 横`,`横 = ${S} ÷ ${a} = ${n2(S/a)}`])}
+ if((XFLg(p,'cong4F')||XFLg(p,'congF'))&&!cho&&(m=q.match(/(角|辺)(\S+?)の (大きさ|長さ)/))){const A0=A[0];const w=m[1]==='角'?'角':'辺';return R([`合同な 図形では、対応する ${w}の ${m[3]}は 等しい`,`${m[1]}${m[2]}に 対応する ${w}を さがして 読む → ${fmt(A0)}${w==='角'?'度':'cm'}`])}
+ if((XFLg(p,'cong4F'))&&cho&&(m=q.match(/(頂点|辺)(\S+?)に 対応する/)))return R([`2つの 四角形を ぴったり 重ねた とき、${m[1]}${m[2]}と 重なる ${m[1]}を さがす`,`だから ${op}`]);
+ if((m=q.match(/直径 (\d+)cmの 円を 半分に した 形です。この 形のまわりの 長さ/))){const d=+m[1],v=d*3.14/2+d;if(Xok(p,v))return R([`まわりは 円周の 半分と 直径`,`${d} × 3.14 ÷ 2 = ${n2(d*3.14/2)}`,`${n2(d*3.14/2)} + ${d} = ${n2(v)}`])}
+ if(XFLg(p,'linesF')&&cho&&/(垂直|平行)な 直線は どれ/.test(q))return R([/垂直/.test(q)?`直線アと 直角に 交わる 直線を さがす（三角じょうぎの 直角を あてる）`:`直線アと どこまで のばしても 交わらない 直線を さがす（はばが どこも 同じ）`,`だから ${op}`]);
+ if(/直方体|立方体|はこの|さいころの/.test(q)&&(XFLg(p,'cubeF')||XFLg(p,'boxLF')||/直方体|立方体/.test(q))){const hk=g<=3;const E=hk?'へん':'辺',V0=hk?'ちょうてん':'頂点',F0=hk?'めん':'面';
+  if(/辺は 何本|へんは なんぼん|ひごは なんぼん いる/.test(q)&&!/1つの/.test(q)&&Xok(p,12))return R([`${F0}の まわりの ${E}を 数えると、上に 4本、下に 4本、たてに 4本`,`4 × 3 = 12`]);
+  if(/頂点は いくつ|ちょうてんは いくつ|ねんど玉は なんこ/.test(q)&&Xok(p,8))return R([`上の ${F0}に 4こ、下の ${F0}に 4こ`,`4 × 2 = 8`]);
+  if(/(の 面は いくつ|めんは いくつ|かたちの めんは いくつ)$/.test(q.replace(/？$/,''))&&Xok(p,6))return R([`上と 下、前と うしろ、右と 左`,`2 × 3 = 6`]);
+  if(/1つの (頂点|ちょうてん)に (集まる|あつまる) (辺|へん)/.test(q)&&Xok(p,3))return R([`1つの ${V0}から、たて・横・高さの 3つの 向きに ${E}が のびる → 3本`]);
+  if(/1つの 辺に 垂直な 辺/.test(q)&&Xok(p,4))return R([`1つの 辺の 両はしの 頂点に、垂直な 辺が 2本ずつ`,`2 × 2 = 4`]);
+  if(/1つの 面に 平行な 面/.test(q)&&Xok(p,1))return R([`向かい合う 面は 平行。1つの 面に 向かい合う 面は 1つ`]);
+  if(/1つの 面に 垂直な 面/.test(q)&&Xok(p,4))return R([`1つの 面の となりに ある 面は みんな 垂直`,`向かい合う 面 いがいの 4つ`]);
+  if(/1つの 面に 平行な 辺/.test(q)&&Xok(p,4))return R([`向かい合う 面の まわりの 4本の 辺が 平行`]);
+  if(/1つの 面に 垂直な 辺/.test(q)&&Xok(p,4))return R([`その 面の 4つの 頂点から 出て いる 高さの 向きの 辺 4本`]);
+  if(/辺の 長さを 全部 たす/.test(q)){const ns=XfigNums(p).filter(x=>x.f).map(x=>x.v);if(ns.length===3){const v=(ns[0]+ns[1]+ns[2])*4;if(Xok(p,v))return R([`同じ 長さの 辺が 4本ずつ ある`,`(${ns.join(' + ')}) × 4 = ${v}`])}}
+  if((m=q.match(/(\d+)cmの ひごで さいころの かたちを つくります。ひごは ぜんぶで/))&&Xok(p,12*+m[1]))return R([`さいころの かたちの へんは 12本`,`${m[1]} × 12 = ${12*m[1]}`]);
+  if(cho&&/辺(..)に (平行|垂直)な 辺は どれ/.test(q))return R([/平行/.test(q)?`同じ 向きに のびて いる 辺（長方形の 向かい合う 辺）を さがす`:`辺と 直角に 交わって いる 辺を さがす`,`だから ${op}`]);
+ }
+ /* 拡大図・縮図 */
+ if((m=q.match(/辺アイは (\d+)cm、それに 対応する 辺カキは (\d+)cmです。何分の1の 縮図/))){const v=+m[1]/+m[2];if(Xok(p,v))return R([`対応する 辺の 長さを くらべる`,`${m[1]} ÷ ${m[2]} = ${n2(v)} → [1/${n2(v)}]の 縮図`])}
+ if((m=q.match(/縮尺 1 : (\d+) の 縮図で、目の 高さから 上は (\d+)cmでした。目の 高さは ([\d.]+)m/))){const up=+m[2]*+m[1]/100,v=up+ +m[3];if(Xok(p,v))return R([`縮図の ${m[2]}cmは 実際には ${m[2]} × ${m[1]} = ${+m[2]*+m[1]}cm = ${n2(up)}m`,`目の 高さを たす：${n2(up)} + ${m[3]} = ${n2(v)}`])}
+ return null}
+/* 図だけを えらぶ（とき方の 文は ほかで 作った ときにも つける） */
+function kaiFig(p,g){if(p.kfig)return p.kfig;try{const r=Xgeo(p,g);return r&&r.fig||''}catch(e){return ''}}
 /* まちがえた もんだいの こたえと かいせつ（なおしの まえに 1かい みる） */
 const KAI=()=>S.set.kai!==false;
 function kaiV(n){D.kn=n;const it=D.items[D.fix[n]],L=lvById(it.lv),g=L?L.gr:2,tips=(L&&KG[kgKey(L)])||[],ex=kaiEx(it,g),N=D.fix.length,last=n>=N-1,sm=g<=2;
@@ -2916,7 +3084,7 @@ function kaiV(n){D.kn=n;const it=D.items[D.fix[n]],L=lvById(it.lv),g=L?L.gr:2,ti
  show('kai',`<div class="ks"><p class="kgk">${sm?'まちがえた もんだい':'まちがえた 問題'} ${n+1} / ${N}</p><h2>${sm?'こたえと かいせつを みよう':'答えと 考え方を 見よう'}</h2>
  ${it.fig||it.q?`<div class="kq">${it.fig?`<span class="mf">${it.fig}</span>`:''}${it.q?`<small>${qh(it.q,it.lv)}</small>`:''}</div>`:''}
  <dl class="kr"><dt class="ky">${sm?'きみの こたえ':'きみの 答え'}</dt><dd>${mine}</dd><dt class="kc">${sm?'ただしい こたえ':'正しい 答え'}</dt><dd>${ansText(it)}</dd></dl>
- ${ex.length?`<h3>${sm?'ときかた':'とき方'}</h3><ol class="kx">${ex.map(x=>`<li>${lineHTML(x,()=>'□')}</li>`).join('')}</ol>`:''}
+ ${ex.length||ex.fig?`<h3>${sm?'ときかた':'とき方'}</h3>${ex.length?`<ol class="kx">${ex.map(x=>`<li>${lineHTML(x,()=>'□')}</li>`).join('')}</ol>`:''}${ex.fig?`<div class="kfg">${ex.fig}</div>`:''}`:''}
  ${tips.length?`<h3>${sm?'かんがえかた':'考え方'}${L?`（${esc(L.u)}）`:''}</h3><ul>${tips.map(x=>`<li${/^(れい|例)：/.test(x)?' class="kgex"':''}>${lineHTML(x.replace(/、 /g,'、'),()=>'□')}</li>`).join('')}</ul>`:''}
  <div class="acts">${n>0?`<button class="sec" data-act="kaiB">${sm?'まえへ':'前へ'}</button>`:''}${last?`<button class="pri" data-act="fixGo">わかった！ なおしを はじめる</button>`:`<button class="pri" data-act="kaiN">${sm?'つぎの もんだいを みる':'次の 問題を 見る'}</button>`}</div></div>`)}
 function fixQ(){const q=[];for(const i of D.fix){const p=D.items[i];q.push(p,...ruiOf(p))}return q}
