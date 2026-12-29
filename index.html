@@ -580,7 +580,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798504261"></script>
+<script src="battle.js?v=1798505352"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2274,7 +2274,7 @@ function mark(){
  if(D.lv==='test'){const t=testById(D.test.id),T=tOf(D.test.id),sc=T.sec[D.test.u]||(T.sec[D.test.u]={});sc.best=Math.max(sc.best||0,ok);D.secOk=ok>=need;if(D.secOk)sc.ok=true;else if(!sc.ok){sc.rv=0;sc.fail=(sc.fail||0)+1}if(t&&!T.pass&&t.us.every(u=>(T.sec[u]||{}).ok)){T.pass=true;D.testPass=true}}
  else if(D.lv!=='note'){const L=LV[D.lv],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0});s.plays++;s.best=Math.max(s.best,ok);if(D.sko)s.sko=(s.sko||0)+D.sko;
   if(D.pass){s.stars=Math.min(3,(s.stars||0)+1);if(!s.time||sec<s.time)s.time=sec}
-  if(ok===n){const b=s.pf||0,N=pfNeed(L);s.pf=b+1;D.newClear=b<N&&s.pf===N}
+  D.pfUp=ok===n&&(s.pf||0)<pfNeed(L);if(ok===n){const b=s.pf||0,N=pfNeed(L);s.pf=b+1;D.newClear=b<N&&s.pf===N}
   D.toBattle=bPhase(D.lv)
   if(ok>=need)for(const t of tests(L.gr)){const key=secOfU(t,L.u);if(!key)continue;const sc=((S.tst[t.id]||{}).sec||{})[key];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
  D.xp=gainXP(ok,n);if(D.lv==='test')testFoeAfter(ok,need);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
@@ -2299,7 +2299,7 @@ function result(){
  show('result',`<div class="rew"><div class="stage">${bossSil()}</div>
  <h2>${D.lv==='note'?'まちがいノート おわり！':D.pass?'ミッション クリア！':'よく がんばった！'}</h2>
  ${partyStrip(D.xp)}
- ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}
+ ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}${L&&(D.pfUp||(D.score<D.items.length&&(s.pf||0)<pfNeed(L)))?`<p class="msg pfm">${D.pfUp?'☆が 1こ ふえたよ！':D.score===D.items.length?'':'こんかいは まちがいが あったので ☆は ふえなかったよ。<br>さいしょから ぜんもん せいかい すると ☆が 1こ ふえるよ'}</p>`:''}
  ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}${D.toBattle?`<p class="msg tob">☆が ${BPF}こ いじょう そろったね！ ここからは ふつうの 練習でも バトルでも ☆が あつまるよ</p>`:''}${D.rvMsg?`<p class="msg">${D.rvMsg}</p>`:''}
  <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':D.toBattle?`のこり ☆${pfNeed(L)-(s.pf||0)}こ で マスター`:`ぜんもん せいかい あと ${pfNeed(L)-(s.pf||0)}かいで つぎの テーマ`}</p>
  <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):(D.toBattle?`<button class="pri" data-go="${D.lv}">${lbN()}</button><button class="pri bt" data-sb="${D.lv}">${lbB()}</button>`:`<button class="pri" data-sg="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`)}<button class="sec" data-act="home">ホームへ</button></div></div>`);
