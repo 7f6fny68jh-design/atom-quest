@@ -600,7 +600,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798552165"></script>
+<script src="battle.js?v=1798587942"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2379,11 +2379,37 @@ const curP=()=>D.mode==='fix'?D.fq[D.fi]:D.items[D.i];
 /* なおし：まちがえた 問題を もう一度 → おなじ 形で 数の ちがう 類題を 5問 */
 const RUI=()=>{const n=+S.set.rui;return n>=0&&n<=10?n:5};
 const kataT=p=>p.txt.replace(KATX,'○').replace(/\d+(\.\d+)?/g,m=>m==='0'?'z':m==='1'?'i':'n'+m.replace(/\..*/,'').length+(m.includes('.')?'.'+m.split('.')[1].length:''));
+/* 類題の 数：問題文・図の 数を ぜんぶ とり出す */
+function ruiNum(p){return [...((p.t||'')+' '+(p.q||'')+' '+[...(p.fig||'').matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]).join(' ')).matchAll(/\d+(?:\.\d+)?/g)].map(m=>m[0])}
+/* 図の 点の 名前（ア・イ…）を べつの 名前に かえる */
+const RUIG='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ';
+function ruiLab(p){const tx=(p.q||'')+' '+p.t;if(!/(点|辺|角|頂点|直線|三角形|四角形)[ア-モ]/.test(tx))return [];const o=new Set();[...(p.fig||'').matchAll(/<text[^>]*>([ア-モ])<\/text>/g)].forEach(m=>o.add(m[1]));[...tx.matchAll(/(?:点|辺|角|頂点|直線|三角形|四角形)([ア-モ]+)/g)].forEach(m=>[...m[1]].forEach(c=>o.add(c)));return [...o]}
+function ruiRelabel(q,p){try{
+ if(q.lv==='x2'){const xy=/(?<![A-Za-z])[xy](?![A-Za-z])/.test(p.t+(p.q||''));const mp=xy?{x:'a',y:'b'}:{a:'x',b:'y'};const f=v=>typeof v==='string'?v.replace(/(?<![A-Za-z])[abxy](?![A-Za-z])/g,c=>mp[c]||c):v;if(!/(?<![A-Za-z])[xyab](?![A-Za-z])/.test(q.t+(q.q||'')))return;
+  const ow=xy?/(?<![A-Za-z])[ab](?![A-Za-z])/:/(?<![A-Za-z])[xy](?![A-Za-z])/;if(ow.test(q.t+(q.q||'')))return;
+  const U='(?:cm|km|mm|m|g|kg|L|dL|mL)?(?![A-Za-z])';const f2=v=>typeof v==='string'?v.replace(new RegExp('(?<![A-Za-z])([abxy])(?='+U+')','g'),c=>mp[c]||c):v;
+  const nt={};['t','q','txt','k'].forEach(k=>{if(q[k]!=null)nt[k]=f2(q[k])});const left=new RegExp('(?<![A-Za-z])['+Object.keys(mp).join('')+'](?='+U+')');if(left.test((nt.t||'')+(nt.q||'')))return;
+  Object.assign(q,nt);if(q.w){if(q.w.op)q.w.op=f2(q.w.op);if(q.w.ops)q.w.ops=q.w.ops.map(f2)}return}
+ const lo=ruiLab(p),lc=ruiLab(q);if(!lo.length||!lc.length)return;const ix=lc.map(c=>RUIG.indexOf(c));if(ix.some(i=>i<0))return;
+ let off=0;for(const o of [10,15,20,25,5,30]){if(ix.every(i=>i+o<RUIG.length)&&ix.every(i=>!lo.includes(RUIG[i+o]))){off=o;break}}if(!off)return;
+ const mp={};lc.forEach((c,j)=>mp[c]=RUIG[ix[j]+off]);const run=v=>v.replace(/[ァ-ヶー]+/g,w=>[...w].every(c=>mp[c])?[...w].map(c=>mp[c]).join(''):w);
+ const tx=v=>typeof v==='string'?run(v):v,sv=v=>typeof v==='string'?v.replace(/>([^<]*)</g,(m,c)=>'>'+run(c)+'<'):v;
+ ['t','q','txt','k'].forEach(k=>{if(q[k]!=null)q[k]=tx(q[k])});['fig','kfig'].forEach(k=>{if(q[k])q[k]=sv(q[k])});if(q.w){if(q.w.op)q.w.op=tx(q.w.op);if(q.w.ops)q.w.ops=q.w.ops.map(tx)}
+}catch(e){}}
 function ruiOf(p){const L=lvById(p.lv);if(!L)return [];const k0=kata(p),t0=kataT(p),ks=new Set([p.k]),out=[];
- for(let t=0;t<500&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kataT(q)!==t0)continue;ks.add(q.k);q.rui=true;out.push(q)}
- for(let t=0;t<400&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k)||kata(q)!==k0)continue;ks.add(q.k);q.rui=true;out.push(q)}
- for(let t=0;t<200&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(ks.has(q.k))continue;ks.add(q.k);q.rui=true;out.push(q)}
- return out}
+ /* 数と 文字の あたえ方を かえる：もとの 問題と 同じ 数は、どの 問題にも 出る きまった 数（180度 など）だけに する */
+ const pool=[];for(let t=0;t<600&&pool.length<160;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(kata(q)===k0||kataT(q)===t0)pool.push(q)}
+ const n0=ruiNum(p),C=new Set(n0.filter(x=>pool.length>=6&&pool.filter(q=>kata(q)===k0).every(q=>ruiNum(q).includes(x)))),a0=p.a.join(',')+(p.w&&p.w.cho?'|'+p.w.op:'');
+ const fresh=q=>ruiNum(q).every(x=>C.has(x)||!n0.includes(x))&&(q.a.join(',')+(q.w&&q.w.cho?'|'+q.w.op:''))!==a0;
+ const take=q=>{if(out.length>=RUI()||ks.has(q.k))return;ks.add(q.k);q.rui=true;out.push(q)};
+ pool.filter(q=>kataT(q)===t0&&fresh(q)).forEach(take);
+ pool.filter(q=>kata(q)===k0&&fresh(q)).forEach(take);
+ const sh=q=>ruiNum(q).filter(x=>!C.has(x)&&n0.includes(x)).length;
+ pool.filter(q=>kataT(q)===t0).sort((x,y)=>sh(x)-sh(y)).forEach(take);
+ pool.filter(q=>kata(q)===k0).sort((x,y)=>sh(x)-sh(y)).forEach(take);
+ for(let t=0;t<300&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(kata(q)===k0)take(q)}
+ for(let t=0;t<200&&out.length<RUI();t++)take(gen(L,Math.floor(Math.random()*2147483647)));
+ out.forEach(q=>ruiRelabel(q,p));return out}
 /* 図を つくった ときの 数を のこす（とき方で つかう） */
 ['dialF','barF','lineF','lineG','flineF','table2F','xyT','bandF','pieF','netF','symLF','lsymF','psymF','psym6F','simF','simQF','mapF','tallyF','picF','propG','ltG','histF','freqF','clockF','angF','raF','areaF','paraF','triSideF','circleF','cubeF','boxLF','boxF','prNF','cong4F','ellF','numTF','rowF','bundF','gridTF','masuF','shadeF','tapesF','cmpF','areaCmpF','arrF','axG','ballsF','band2F','baseAreaF','circ2F','circF','clk3F','congF','congPF','coordF','curveG','cylF','cylNF','dotF','dotsF','extF','fbarF','fracF','fracPickF','gridPF','isoF','landF','line2G','linesF','netPF','nets3F','origF','paraLF','polyF','pondF','posF','prismF','protF','qdF','quadF','rectAreaF','rectLF','routeF','rulerF','semiF','shapesF','shp3F','sorobanF','sqF','symShapeF','tabF','tileF','tri3F','triAngF','triNF','triPrismF'].forEach(n=>{try{const f=eval(n);if(typeof f!=='function')return;const g=function(...a){if(XFL)XFL.push({n,a});return f.apply(this,a)};eval(n+'=g')}catch(e){}});
 /* ---------- 1問ずつの ときかた（その問題の 数を 使って 説明する） ---------- */
