@@ -600,7 +600,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798552037"></script>
+<script src="battle.js?v=1798552165"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2612,7 +2612,8 @@ function Xcmp(p,g){if(!p.w||!p.w.cmp||p.w.cho)return null;const t=p.t.split('\n'
  const ev=s=>{const tk=XtokE(s);if(!tk)return null;if(tk.length===1)return {v:tk[0].v,e:false};const r=XevalSteps(tk,g,false);return r.v?{v:r.v,e:true,L:r.L}:null};const A=ev(a),B=ev(b);if(!A||!B)return null;const L=[];
  const cmp=A.v.n*B.v.d-B.v.n*A.v.d,sg=cmp>0?'＞':cmp<0?'＜':'＝';if((sg==='＞'?'>':sg==='＜'?'<':'=')!==p.w.op.replace('＞','>').replace('＜','<').replace('＝','='))return null;
  if(A.e)L.push(`${a} = ${XS(A.v,'auto')}`);if(B.e)L.push(`${b} = ${XS(B.v,'auto')}`);
- if(!A.e&&!B.e&&A.v.d===1&&B.v.d===1){const sa=String(A.v.n),sb=String(B.v.n);if(sa.length!==sb.length)L.push(`けたの 数が ちがう：${sa} は ${sa.length}けた、${sb} は ${sb.length}けた`);else{let i=0;while(sa[i]===sb[i])i++;if(i<sa.length)L.push(`大きい 位から くらべると、${XplN(g,sa.length-1-i)}が ${sa[i]} と ${sb[i]}`)}}
+ if(!A.e&&!B.e&&cmp===0&&/\[/.test(a+b)){const fr=/\[/.test(a)?a:b,ot=fr===a?b:a;const mm=fr.match(/\[(\d+)\/(\d+)\]/);if(mm&&mm[1]===mm[2])L.push(`${XW(g,'分母','ぶんぼ')}と ${XW(g,'分子','ぶんし')}が おなじ ${fr} は 1と おなじ 大きさ`)}
+ else if(!A.e&&!B.e&&A.v.d===1&&B.v.d===1&&!/\[/.test(a+b)){const sa=String(A.v.n),sb=String(B.v.n);if(sa.length!==sb.length)L.push(`けたの 数が ちがう：${sa} は ${sa.length}けた、${sb} は ${sb.length}けた`);else{let i=0;while(i<sa.length&&sa[i]===sb[i])i++;if(i<sa.length)L.push(`大きい 位から くらべると、${XplN(g,sa.length-1-i)}が ${sa[i]} と ${sb[i]}`)}}
  else if(A.v.d!==1||B.v.d!==1){if(A.v.d===B.v.d&&A.v.d>1)L.push(`${XW(g,'分母','ぶんぼ')}が おなじ なので、${XW(g,'分子','ぶんし')}を くらべる：${A.v.n} と ${B.v.n}`);else if(a.includes('.')||b.includes('.'))L.push(`${fmt(A.v.n/A.v.d)} と ${fmt(B.v.n/B.v.d)} を くらべる`);else{const d=Xl(A.v.d,B.v.d);L.push(`${XW(g,'分母','ぶんぼ')}を ${d} に そろえる：[${A.v.n*d/A.v.d}/${d}] と [${B.v.n*d/B.v.d}/${d}]`)}}
  L.push(`${a} ${sg} ${b}`);return {L,v:'ok'}}
 /* 図を よむ 問題・えらぶ 問題：問題文の ことばに あわせて 見かたを 出す */
