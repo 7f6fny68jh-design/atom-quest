@@ -510,7 +510,7 @@ html,body{overflow-x:clip}
 .ks .acts{margin-top:16px}
 .ks ol.kx{margin:0;padding:12px 14px 12px 40px;background:#fff8e1;border-radius:14px;border:2px solid #ffe08a;display:grid;gap:6px}.ks ol.kx li{font-size:17px;font-weight:700;line-height:1.6;padding-left:2px}.ks ol.kx li:before{display:none}.ks ol.kx li::marker{color:#b45309;font-weight:900}
 .ks ol.kx li .lnl,.ks ol.kx li .lnp,.ks ol.kx li .lnq{display:inline;white-space:normal}.ks ol.kx li .lsp{display:none}
-.ks .kfg{margin:10px 0 2px;padding:10px;background:#fff;border:2px solid #ffe08a;border-radius:14px;text-align:center}.ks .kfg svg{width:100%;height:auto;max-height:260px}.kgx{margin:8px 0 2px;padding:8px 10px;background:#fff8e1;border:2px solid #ffe08a;border-radius:12px;font-size:.92em;line-height:1.6;color:#3a2a00}.kgx>b{display:inline-block;margin-right:6px;padding:0 8px;border-radius:8px;background:#ffb000;color:#fff;font-size:.85em}.kgp{margin:4px 0 0;font:600 1.05em/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#1a1a1a}.kgxf{margin-top:6px;text-align:center}.kgxf svg{width:100%;height:auto;max-height:170px}
+.ks .kfg{margin:10px 0 2px;padding:10px;background:#fff;border:2px solid #ffe08a;border-radius:14px;text-align:center}.ks .kfg svg{width:100%;height:auto;max-height:260px}.xvar{font-family:"Times New Roman","Noto Serif","Liberation Serif",Georgia,serif;font-style:italic;font-weight:inherit;font-size:1.1em;line-height:0}.kgx{margin:8px 0 2px;padding:8px 10px;background:#fff8e1;border:2px solid #ffe08a;border-radius:12px;font-size:.92em;line-height:1.6;color:#3a2a00}.kgx>b{display:inline-block;margin-right:6px;padding:0 8px;border-radius:8px;background:#ffb000;color:#fff;font-size:.85em}.kgp{margin:4px 0 0;font:600 1.05em/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre;color:#1a1a1a}.kgxf{margin-top:6px;text-align:center}.kgxf svg{width:100%;height:auto;max-height:170px}
 .ks li .lnl,.ks li .lnp,.ks li .lnq,.kg li .lnl,.kg li .lnp,.kg li .lnq{display:inline;white-space:normal}.ks li .lsp,.kg li .lsp{display:none}
 .ks .acts .sec{border:2px solid #c7d2fe;color:#1f3fd6;background:#fff}
 .kg li.kgex{background:#eef3ff;border-radius:14px;padding:10px 14px 10px 40px;color:#1f3fd6}.kg li.kgex:before{left:14px;top:1.05em;background:#1f3fd6;box-shadow:none}
@@ -605,7 +605,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798622455"></script>
+<script src="battle.js?v=1798626342"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2194,7 +2194,15 @@ const jCnt=new WeakMap();function jWalk(n){if(n.nodeType===3){const jc=(jCnt.get
    const fr=document.createDocumentFragment();t.split(/(\u0001[^\u0003]*\u0003)/).forEach(x=>{if(!x)return;if(x[0]==='\u0001'){const [b,r]=x.slice(1,-1).split('\u0002'),e=document.createElement('ruby');e.setAttribute('data-nokj','');e.append(b);const rt=document.createElement('rt');rt.textContent=r;e.append(rt);fr.append(e)}else fr.append(x)});
    pe.replaceChild(fr,n);return}
   n.data=t;return}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA'||n.hasAttribute('data-nokj'))return;for(const c of n.childNodes)jWalk(c)}
-const jObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')jWalk(m.target);else m.addedNodes.forEach(jWalk)}});
+/* 文字式の x・y・a・b を 教科書のような 斜めの字に（× と 見分けやすく） */
+const MVF='"Times New Roman","Noto Serif","Liberation Serif",Georgia,serif',MVG=/(^|[^A-Za-z0-9□])([xyab])(?![A-Za-z])/g;
+function mvWalk(n){if(!n)return;if(n.nodeType===3){const pe=n.parentNode;if(!pe||!pe.closest||pe.closest('.xvar,textarea,input,[data-nomv]'))return;const t=n.data;MVG.lastIndex=0;if(!MVG.test(t))return;
+  const sv=pe.closest('svg'),fr=document.createDocumentFragment();let last=0;MVG.lastIndex=0;let m;
+  const ps=n.previousSibling,pt=ps&&ps.nodeType===1?ps.textContent:null;
+  while((m=MVG.exec(t))){const at=m.index+m[1].length;if(at===0&&pt!==null&&(!pt||/[0-9□]$/.test(pt)))continue;if(at>last)fr.append(t.slice(last,at));const e=sv?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('i');e.setAttribute('class','xvar');if(sv){e.setAttribute('font-style','italic');e.setAttribute('font-family',MVF)}e.textContent=m[2];fr.append(e);last=at+1;MVG.lastIndex=last}
+  if(!last)return;if(last<t.length)fr.append(t.slice(last));pe.replaceChild(fr,n);return}
+ if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='TEXTAREA')return;for(const c of [...n.childNodes])mvWalk(c)}
+const jObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){jWalk(m.target);mvWalk(m.target)}else m.addedNodes.forEach(x=>{jWalk(x);mvWalk(x)})}});
 /* ---------- タイトルロゴ（描き起こし） ---------- */
 function lgSamp(d){const t=d.match(/[MLHVQ]|-?[\d.]+/g);let i=0,x=0,y=0,pts=[];const n=()=>+t[i++];
  while(i<t.length){const c=t[i++];
