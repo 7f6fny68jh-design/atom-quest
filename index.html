@@ -310,6 +310,7 @@ h3.ph{margin:10px 0 0}
 .memo{border:2px dashed var(--line);border-radius:14px;padding:6px;display:grid;gap:6px;position:relative}
 .memo .mtog{justify-self:start;min-height:0;border:0;background:none;color:var(--sub);font:inherit;font-weight:900;font-size:15px;padding:4px 6px;cursor:pointer}
 .memo canvas{width:100%;height:clamp(150px,24vh,280px);touch-action:none;display:block;border-radius:10px;color:#2563eb;background-color:var(--card);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.memo.hsm canvas{background-image:none;height:auto;min-height:120px}.memo.hsm .mtog{padding-right:64px;font-size:14px;line-height:1.4;cursor:default}
 .memo .mclr{position:absolute;right:8px;top:6px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--sub);font:inherit;font-size:13px;padding:2px 10px}
 .paperw{position:relative;border-radius:18px;border:2px solid var(--line);background:var(--card);overflow:hidden;min-height:200px}
 .paperw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--ink)}
@@ -605,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798626342"></script>
+<script src="battle.js?v=1798627790"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -3508,13 +3509,13 @@ function kaiV(n){D.kn=n;const it=D.items[D.fix[n]],L=lvById(it.lv),g=L?L.gr:2,ti
 function fixQ(){const q=[];for(const i of D.fix){const p=D.items[i];q.push(p,...ruiOf(p))}return q}
 /* スマホ：もんだい・こたえ・ボタンは 1がめんに おさめ、けいさんメモだけ 下に スクロールして つかう */
 function phoneFit(){if(!matchMedia('(max-width:700px)').matches)return;const g=$('.dgrid'),m=$('#memow'),qb=$('.qbox');
- if(g&&m){g.after(m);m.classList.add('below');if(qb&&!qb.querySelector('.mjump')){const j=document.createElement('button');j.className='mjump';j.dataset.act='memoj';j.textContent=S.set.memo?'✏️ けいさんメモは 下に あるよ ↓':'✏️ けいさんメモを つかう ↓';qb.appendChild(j)}}
+ if(g&&m&&!m.classList.contains('hsm')){g.after(m);m.classList.add('below');if(qb&&!qb.querySelector('.mjump')){const j=document.createElement('button');j.className='mjump';j.dataset.act='memoj';j.textContent=S.set.memo?'✏️ けいさんメモは 下に あるよ ↓':'✏️ けいさんメモを つかう ↓';qb.appendChild(j)}}
  const pw=$('#padw');if(pw&&!pw.hidden){const vh=window.visualViewport?visualViewport.height:innerHeight,top=pw.getBoundingClientRect().top+scrollY,tl=$('.tools'),th=tl?tl.offsetHeight+12:0;pw.style.height=Math.max(130,Math.min(430,Math.floor(vh-top-th-8)))+'px'}}
 function drill(){
  const isFix=D.mode==='fix',p=curP(),L=D.lv==='note'||D.lv==='test'?null:LV[D.lv];
  const n=isFix?D.fq.length:D.items.length,pos=isFix?D.fi:D.i;
  if(D.big==null)D.big=D.items.every(x=>x.big);/* 1回の 練習の 中で 式の 大きさを そろえる */
- vals=p.a.map(()=> '');act=0;strokes=[];HS=null;D.op='';MEMO=null;const hs=inMode==='pen'?hsOf(p):null;
+ vals=p.a.map(()=> '');act=0;strokes=[];HS=null;D.op='';MEMO=null;const hs=inMode==='pen'?hsOf(p):null,hm=hs?null:hmOf(p);
  show('drill',`
  <div class="dtop"><button class="sec" data-act="quit">やめる</button><div class="ttl">${isFix?'なおし':D.lv==='test'?`${D.test.kind}・${esc(D.test.u)}`:L?`${esc(L.u)}・${esc(L.t)}`:'まちがいノート'}</div><div class="dots">${Array.from({length:n},(_,k)=>`<i class="${k<pos?'on':k===pos?'cur':''}"></i>`).join('')}</div><div id="timer"></div></div>
  <div class="dgrid">
@@ -3522,7 +3523,7 @@ function drill(){
    ${p.q?`<p class="qp">${qh(p.q,p.lv)}</p>`:''}${p.fig?`<div class="figw">${p.fig}</div>`:''}
    <button class="vtb" id="vtb" data-act="vt" hidden>ひっさんで みる</button>
    <div class="ln${p.big&&D.big?' big':''}${p.w&&p.w.cmp?' cmp':''}${p.w&&p.w.cho?' cho':''}" id="ln"></div>
-   ${hs?'':`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
+   ${hs?'':hm?`<div class="memo open hsm" id="memow"><span class="mtog">✏️ ${hm.op==='×'?'かけ算':'わり算'}の ひっさん（ここに 書いて 計算しよう${hm.op==='÷'&&hm.b.includes('.')?'。わる数が 整数に なるように 小数点を うつそう':''}）</span><canvas id="mc"></canvas><button class="mclr" data-act="mclr">けす</button></div>`:`<div class="memo${S.set.memo?' open':''}" id="memow"><button class="mtog" data-act="memo">✏️ けいさんメモ${S.set.memo?' を とじる':''}</button>${S.set.memo?'<canvas id="mc"></canvas><button class="mclr" data-act="mclr">メモを けす</button>':''}</div>`}
    <div class="hint" id="hint">${p.w&&p.w.cho?'ただしい ものを ボタンで えらんでね':p.w&&p.w.cmp?'おおきい ほうに ひらいた ＞ か ＜ の ボタンを おしてね':p.w?'しきを つくって、さいごに こたえを かこう。きごうは ボタンで えらんでね':hs?'ひっさんで とこう！ こたえは きいろの ますに 1けたずつ かいてね。くりあがりは どこに かいても いいよ':p.a.length>1?'□を おすと こたえる ばしょを えらべるよ':inMode==='pen'?'したの ますに こたえを かいてね':'ボタンで こたえを いれてね'}</div>
    <button class="pri wide" id="ok" data-act="ok">できた！</button>
    <div class="flash" id="flash"></div>
@@ -3537,8 +3538,8 @@ function drill(){
  paint();phoneFit();
  if(!isFix){const tm=$('#timer');const up=()=>{const s=Math.floor((Date.now()-D.t0)/1000);tm.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};up();tick=setInterval(up,1000)}
  if(hs)setupPaper(hs);else if(inMode==='pen'&&!(p.w&&p.w.cmp))setupPad();
- if(!hs&&S.set.memo)setupMemo();
- else if(!hs)requestAnimationFrame(fitDrill);
+ if(hm)setupHm(hm);else if(!hs&&S.set.memo)setupMemo();
+ if(!hs&&(hm||!S.set.memo))requestAnimationFrame(fitDrill);
 }
 /* せまい 画面：文が 長い ときは、数字の ボタンまで 1画面に 入るように 図と 文字を すこしずつ 小さくする */
 function fitDrill(){const g=$('.dgrid'),e=[$('#kp'),$('#padw'),$('#ok')].find(x=>x&&x.offsetParent);if(!g||!e||innerWidth>700)return;
@@ -3560,6 +3561,41 @@ function makeSketch(cv,o={}){const st={cv,ctx:cv.getContext('2d'),strokes:[],cur
  st.undo=()=>{st.strokes.pop();st.draw();if(st.onEnd)st.onEnd()};st.clear=()=>{st.strokes=[];st.draw();if(st.onEnd)st.onEnd()};
  return st}
 let MEMO=null,HS=null;
+/* かけ算・わり算の ひっさんメモ：ひっさんの 形を はじめから かいて おき、そこに 手で 書きこめる（答えは いつもどおり 下の らんで 答える） */
+const HMLV=new Set(['m4','m7','m5','d3','d4','dm1','dm2','dd1']);
+function hmOf(p){if(!p||p.a.length<1)return null;const L=lvById(p.lv);if(!HMLV.has(p.lv)&&!(L&&/ひっさん|筆算|小数の かけ算|小数の わり算|小数の かけ算・わり算/.test(L.u)&&L.gr>=3))return null;
+ const m=/^([\d.]+) ([×÷]) ([\d.]+) = □( あまり □)?$/.exec(p.t);if(!m)return null;const dg=s=>s.replace('.','').length;
+ if(m[2]==='×'&&dg(m[1])<2&&dg(m[3])<2)return null;if(m[2]==='÷'&&dg(m[1])<2)return null;return {a:m[1],op:m[2],b:m[3],ans:String(p.a[0]),rem:!!m[4]}}
+const hmD=s=>{const [i,f='']=s.split('.');return {d:((i+f).replace(/^0+/,'')).padStart(f.length+1,'0'),f:f.length,s}};
+function hmLayout(h){const A=hmD(h.a),B=hmD(h.b);
+ if(h.op==='×'){const an=h.ans.replace('.','').length,W=Math.max(A.d.length,B.d.length+1,an)+1;const rows=[{k:'carry',h:.55},{k:'a'},{k:'b'},{k:'line'}];
+  if(B.d.replace(/^0+/,'').length>1){for(let j=0;j<B.d.length;j++)rows.push({k:'cell'});rows.push({k:'line'})}rows.push({k:'cell',ans:1});return {W,rows,A,B,mul:1}}
+ const qf=(h.ans.split('.')[1]||'').length,ex=Math.max(0,qf+B.f-A.f),Ad=A.d+'0'.repeat(ex),Bd=B.d.replace(/^0+/,'')||'0',Lb=B.d.length,Ld=Ad.length;
+ /* わる数を 整数に した ときの わられる数の 先頭から、何けた目で 商が たつか */
+ const sh=B.f,AI=Ad;let st=Math.max(1,Ld-Bd.length+1-(Number(AI.slice(0,Bd.length))<Number(Bd)?1:0));st=Math.min(st,5);
+ const W=Lb+1+Ld,rows=[{k:'q'},{k:'div'}];for(let j=0;j<st;j++){rows.push({k:'cell'},{k:'line'},{k:'cell'})}
+ return {W,rows,A,B,Lb,Ld,ex,div:1,sh}}
+function setupHm(h){const c=$('#mc'),w=$('#memow');if(!c)return;const L=hmLayout(h);
+ MEMO=makeSketch(c,{lw:()=>Math.max(3,L.cs/15),
+  resize(){const ww=c.parentNode.clientWidth-12;L.cs=Math.min(ww>600?76:58,(ww-16)/L.W);let y=10;for(const r of L.rows){r.y=y;y+=r.k==='line'?L.cs*.22:L.cs*(r.h||1)}L.x0=(ww-L.cs*L.W)/2;c.style.height=Math.ceil(y+10)+'px'},
+  bg(g){const cs=L.cs,x0=L.x0,W=L.W,ink='#111827';g.save();g.textAlign='center';g.textBaseline='middle';g.font=`700 ${cs*.66}px "Zen Kaku Gothic New",sans-serif`;
+   const cell=(i,y,ty)=>{g.strokeStyle=ty==='q'?'#f59e0b':ty==='ans'?'rgba(245,158,11,.75)':'rgba(148,163,184,.55)';g.lineWidth=ty?2:1.3;g.setLineDash(ty?[]:[4,4]);if(ty){g.fillStyle='rgba(255,196,0,.14)';g.fillRect(x0+i*cs+3,y+3,cs-6,cs-6)}g.strokeRect(x0+i*cs+3,y+3,cs-6,cs-6);g.setLineDash([])};
+   const num=(D,end,y)=>{const t=D.d;g.fillStyle=ink;for(let i=0;i<t.length;i++)g.fillText(t[i],x0+(end-t.length+i+.5)*cs,y+cs*.56);if(D.f){const k=end-D.f;g.beginPath();g.arc(x0+k*cs,y+cs*.86,Math.max(2.2,cs*.06),0,7);g.fill()}};
+   const hl=(a,b,y)=>{g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.moveTo(x0+a*cs,y);g.lineTo(x0+b*cs,y);g.stroke()};
+   if(L.mul){for(const r of L.rows){if(r.k==='carry'){g.strokeStyle='rgba(148,163,184,.5)';g.setLineDash([3,3]);for(let i=1;i<W;i++)g.strokeRect(x0+i*cs+cs*.25,r.y+cs*.05,cs*.5,cs*.42);g.setLineDash([])}
+     if(r.k==='a')num(L.A,W,r.y);if(r.k==='b'){num(L.B,W,r.y);g.fillStyle=ink;g.fillText('×',x0+.5*cs,r.y+cs*.56)}
+     if(r.k==='line')hl(0,W,r.y+cs*.11);if(r.k==='cell')for(let i=1;i<W;i++)cell(i,r.y,r.ans?'ans':'')}}
+   else{const s=L.Lb+1;for(const r of L.rows){
+     if(r.k==='q')for(let i=s;i<W;i++)cell(i,r.y,'q');
+     if(r.k==='div'){num(L.B,L.Lb,r.y);const dd={d:L.A.d+'0'.repeat(L.ex),f:L.A.f+L.ex,s:''};g.fillStyle=ink;for(let i=0;i<L.A.d.length;i++)g.fillText(L.A.d[i],x0+(s+i+.5)*cs,r.y+cs*.56);
+      if(L.A.f){g.beginPath();g.arc(x0+(s+L.A.d.length-L.A.f)*cs,r.y+cs*.86,Math.max(2.2,cs*.06),0,7);g.fill()}
+      for(let i=L.A.d.length;i<L.Ld;i++)cell(s+i,r.y,'');
+      hl(s-.35,W,r.y+1);g.strokeStyle=ink;g.lineWidth=2.5;g.beginPath();g.moveTo(x0+(s-.35)*cs,r.y+1);g.quadraticCurveTo(x0+(s-.05)*cs,r.y+cs*.5,x0+(s-.42)*cs,r.y+cs);g.stroke()}
+     if(r.k==='cell')for(let i=s-1;i<W;i++)cell(i,r.y,'');
+     if(r.k==='line')hl(s-1,W,r.y+cs*.11)}}
+   g.restore()}});
+ MEMO.L=L}
+
 function setupMemo(){const c=$('#mc');MEMO=c?makeSketch(c,{lw:()=>3.5}):null}
 /* vertical paper: answer row cells are read one digit per column; everything else is free memo (くりあがり etc.) */
 function setupPaper(h){const c=$('#pc'),w=$('#paperw');if(!c)return;
