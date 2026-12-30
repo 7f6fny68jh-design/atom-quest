@@ -1,0 +1,102 @@
+# iPhone・iPad版を ネット上の Macで 組み立てる。
+#  - ios/ などを 変えると：ためしに 組み立てて、シミュレーターで 動作を 確かめる
+#  - Actions画面の「Run workflow」で upload を 選ぶと：App Store Connect（TestFlight）へ 送る
+name: iOS
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: App Store Connect へ 送る
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: ${{ !inputs.upload }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iphone, device: iPhone 17 Pro Max }
+          - { name: ipad, device: iPad Pro 13-inch (M5) }
+    steps:
+      - uses: actions/checkout@v4
+      - name: アプリに 入れる ファイルを 作る
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q fonttools brotli
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/prepare_web.py
+          command -v xcodegen >/dev/null || brew install -q xcodegen
+          cd ios && xcodegen generate
+      - name: 組み立てと 動作の 確認
+        run: |
+          xcodebuild test -project ios/Elementia.xcodeproj -scheme Elementia \
+            -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -resultBundlePath "$RUNNER_TEMP/r.xcresult" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*App/|Test Case|TEST|\*\*" 
+          exit "${PIPESTATUS[0]}"
+      - name: 画面の 写真を 取り出す
+        if: always()
+        run: xcrun xcresulttool export attachments --path "$RUNNER_TEMP/r.xcresult" --output-path "$RUNNER_TEMP/shots" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.name }}
+          path: |
+            ${{ runner.temp }}/shots
+            ${{ runner.temp }}/build.log
+
+  upload:
+    if: ${{ inputs.upload && github.ref == 'refs/heads/main' }}
+    runs-on: macos-26
+    timeout-minutes: 60
+    environment: app-store   # 鍵は この 環境の Secrets に 入れる（ファイルとしては 置かない）
+    steps:
+      - uses: actions/checkout@v4
+      - name: アプリに 入れる ファイルを 作る
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q fonttools brotli
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/prepare_web.py
+          command -v xcodegen >/dev/null || brew install -q xcodegen
+          cd ios && xcodegen generate
+      - name: 組み立てて 送る
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
+            [ -n "${!v}" ] || { echo "::error::Secrets に $v が ありません"; exit 1; }
+          done
+          KEY="$RUNNER_TEMP/key.p8"; umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY"
+          trap 'rm -f "$KEY"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
+          # 署名なしで 組み立て、書き出しの ときに Apple側の 証明書で 署名する（Macも 証明書ファイルも いらない）
+          xcodebuild archive -project ios/Elementia.xcodeproj -scheme Elementia -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Elementia.xcarchive" CODE_SIGNING_ALLOWED=NO \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" DEVELOPMENT_TEAM="$APPLE_TEAM_ID" | grep -E "error:|\*\*"
+          cat > "$RUNNER_TEMP/export.plist" <<P
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>teamID</key><string>$APPLE_TEAM_ID</string>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          P
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Elementia.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/out" "${AUTH[@]}"

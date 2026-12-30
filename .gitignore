@@ -1,1 +1,9 @@
 tools/kanji-audit-out/
+
+# iOSアプリ
+ios/build/
+ios/*.xcodeproj/
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
