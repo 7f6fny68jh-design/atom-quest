@@ -33,7 +33,7 @@ final class ElementiaUITests: XCTestCase {
     }
 
     private func openParent(_ app: XCUIApplication) {
-        let gate = button(app, "おうちのかたへ")
+        let gate = button(app, "おうちの方へ")
         XCTAssertTrue(gate.waitForExistence(timeout: 60))
         scrollTo(app, gate)
         gate.tap()
@@ -57,15 +57,10 @@ final class ElementiaUITests: XCTestCase {
         shot("check-share")
     }
 
-    /// Webの保存場所が消えても、控えから記録が戻る
+    /// 練習を始めた記録が、Webの保存場所が消えても控えから戻る
     func test2_RecordSurvivesLostWebStorage() {
         var app = launch(["-resetRecord"])
-        let stage = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "□")).firstMatch
-        XCTAssertTrue(stage.waitForExistence(timeout: 60))
-        scrollTo(app, stage)
-        stage.tap()
-        sleep(3)
-        shot("check-drill")
+        startFirstSet(app)
         XCUIDevice.shared.press(.home)
         sleep(2)
         app.terminate()
@@ -73,5 +68,64 @@ final class ElementiaUITests: XCTestCase {
         app = launch(["-loseWebStorage"])
         openParent(app)
         XCTAssertFalse(text(app, "まだありません").exists, "控えから戻っていない")
+    }
+
+    /// ストアにのせる画面写真。見本の記録を入れて、実際の画面をとる
+    func test3_StoreScreenshots() throws {
+        let demo = try demoRecord()
+        func fresh() -> XCUIApplication {
+            let app = launch(["-resetRecord"], demo: demo)
+            XCTAssertTrue(button(app, "3年生").waitForExistence(timeout: 60))
+            sleep(3)
+            return app
+        }
+        var app = fresh()
+        shot("store-1-home")
+        startFirstSet(app)
+        shot("store-2-drill")
+        app = fresh()
+        let battle = button(app, "をといてこうげき")
+        scrollTo(app, battle)
+        battle.tap()
+        sleep(4)
+        shot("store-3-battle")
+        app = fresh()
+        let monsters = button(app, "モンスター")
+        scrollTo(app, monsters)
+        monsters.tap()
+        sleep(3)
+        shot("store-4-monsters")
+        app = fresh()
+        openParent(app)
+        sleep(2)
+        shot("store-5-parent")
+    }
+
+    private func startFirstSet(_ app: XCUIApplication) {
+        let stage = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "□")).firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout: 60))
+        scrollTo(app, stage)
+        stage.tap()
+        let start = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "かいし", "開始")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        let ok = button(app, "わかった")          // はじめての単元だけ、考え方が先に出る
+        if ok.waitForExistence(timeout: 5) { shot("check-hint"); scrollTo(app, ok); ok.tap() }
+        sleep(2)
+        shot("check-drill")
+    }
+
+    /// demo.json の日付は「何ミリ秒前か」で書いてあるので、今の時刻を足す
+    private func demoRecord() throws -> String {
+        let url = Bundle(for: Self.self).url(forResource: "demo", withExtension: "json")!
+        var j = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
+        let now = (Date().timeIntervalSince1970 * 1000).rounded()
+        j["upd"] = now
+        j["hist"] = (j["hist"] as! [[String: Any]]).map { h -> [String: Any] in
+            var h = h
+            h["d"] = now + (h["d"] as! Double)
+            return h
+        }
+        return String(data: try JSONSerialization.data(withJSONObject: j), encoding: .utf8)!
     }
 }
