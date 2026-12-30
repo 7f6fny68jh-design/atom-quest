@@ -1,6 +1,7 @@
 /* Android版だけで読みこむ つなぎ。Web版の コードは そのまま使う。 */
 (()=>{
 const A=window.ElementiaAndroid;if(!A)return;
+history.scrollRestoration='manual'; /* ポリシーから もどった ホームを、途中からでなく 上から 見せる */
 /* 記録の書き出し: WebViewには 共有が ないので、Androidの「保存先を選ぶ」画面に つなぐ */
 let wait=null;
 window.__saved=r=>{const w=wait;wait=null;if(!w)return;
