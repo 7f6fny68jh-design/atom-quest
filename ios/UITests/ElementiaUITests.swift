@@ -1,0 +1,137 @@
+import XCTest
+
+final class ElementiaUITests: XCTestCase {
+    override func setUp() { continueAfterFailure = false }
+
+    private func launch(_ args: [String], demo: String? = nil) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = args
+        if let demo { app.launchEnvironment["DEMO_RECORD"] = demo }
+        app.launch()
+        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 60))
+        return app
+    }
+
+    private func text(_ app: XCUIApplication, _ s: String) -> XCUIElement {
+        app.webViews.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch
+    }
+
+    private func button(_ app: XCUIApplication, _ s: String) -> XCUIElement {
+        app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", s)).firstMatch
+    }
+
+    private func shot(_ name: String) {
+        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        a.name = name
+        a.lifetime = .keepAlways
+        add(a)
+    }
+
+    private func scrollTo(_ app: XCUIApplication, _ e: XCUIElement) {
+        for _ in 0..<40 where !e.isHittable { app.swipeUp(velocity: .fast) }
+        XCTAssertTrue(e.isHittable, "見える所に来ない: \(e)")
+    }
+
+    private func openParent(_ app: XCUIApplication) {
+        let gate = button(app, "おうちの方へ")
+        XCTAssertTrue(gate.waitForExistence(timeout: 60))
+        scrollTo(app, gate)
+        gate.tap()
+        let hold = button(app, "長押しで開く")
+        XCTAssertTrue(hold.waitForExistence(timeout: 20))
+        hold.press(forDuration: 2.6)
+        XCTAssertTrue(text(app, "学習の記録").waitForExistence(timeout: 20))
+    }
+
+    func test1_ParentPageHasPolicyAndExport() {
+        let app = launch(["-resetRecord"])
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 60))
+        shot("check-home")
+        openParent(app)
+        shot("check-parent")
+        XCTAssertTrue(text(app, "このアプリは、氏名").waitForExistence(timeout: 10))
+        let out = button(app, "書き出す")
+        scrollTo(app, out)
+        // 下へ動かしたあとも、見出しのボタンが時計や電池の表示と重ならない
+        let web = app.webViews.firstMatch.frame, home = button(app, "ホームへ").frame
+        XCTAssertGreaterThan(web.minY, 20)
+        XCTAssertGreaterThanOrEqual(home.minY, web.minY)
+        shot("check-scrolled")
+        out.tap()
+        let sheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(sheet.waitForExistence(timeout: 30), "共有画面が開かない")
+        shot("check-share")
+    }
+
+    /// 練習を始めた記録が、Webの保存場所が消えても控えから戻る
+    func test2_RecordSurvivesLostWebStorage() {
+        var app = launch(["-resetRecord"])
+        startFirstSet(app)
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.terminate()
+
+        app = launch(["-loseWebStorage"])
+        openParent(app)
+        XCTAssertFalse(text(app, "まだありません").exists, "控えから戻っていない")
+    }
+
+    /// ストアにのせる画面写真。見本の記録を入れて、実際の画面をとる
+    func test3_StoreScreenshots() throws {
+        let demo = try demoRecord()
+        func fresh() -> XCUIApplication {
+            let app = launch(["-resetRecord"], demo: demo)
+            XCTAssertTrue(button(app, "3年生").waitForExistence(timeout: 60))
+            sleep(3)
+            return app
+        }
+        var app = fresh()
+        shot("store-1-home")
+        startFirstSet(app)
+        shot("store-2-drill")
+        app = fresh()
+        let battle = button(app, "をといてこうげき")
+        scrollTo(app, battle)
+        battle.tap()
+        sleep(4)
+        shot("store-3-battle")
+        app = fresh()
+        let monsters = button(app, "モンスター")
+        scrollTo(app, monsters)
+        monsters.tap()
+        sleep(3)
+        shot("store-4-monsters")
+        app = fresh()
+        openParent(app)
+        sleep(2)
+        shot("store-5-parent")
+    }
+
+    private func startFirstSet(_ app: XCUIApplication) {
+        let stage = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@", "□")).firstMatch
+        XCTAssertTrue(stage.waitForExistence(timeout: 60))
+        scrollTo(app, stage)
+        stage.tap()
+        let start = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "かいし", "開始")).firstMatch
+        XCTAssertTrue(start.waitForExistence(timeout: 20))
+        start.tap()
+        let ok = button(app, "わかった")          // はじめての単元だけ、考え方が先に出る
+        if ok.waitForExistence(timeout: 5) { shot("check-hint"); scrollTo(app, ok); ok.tap() }
+        sleep(2)
+        shot("check-drill")
+    }
+
+    /// demo.json の日付は「何ミリ秒前か」で書いてあるので、今の時刻を足す
+    private func demoRecord() throws -> String {
+        let url = Bundle(for: Self.self).url(forResource: "demo", withExtension: "json")!
+        var j = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
+        let now = (Date().timeIntervalSince1970 * 1000).rounded()
+        j["upd"] = now
+        j["hist"] = (j["hist"] as! [[String: Any]]).map { h -> [String: Any] in
+            var h = h
+            h["d"] = now + (h["d"] as! Double)
+            return h
+        }
+        return String(data: try JSONSerialization.data(withJSONObject: j), encoding: .utf8)!
+    }
+}

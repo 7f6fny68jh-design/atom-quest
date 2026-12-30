@@ -1,0 +1,4 @@
+/* Web版の「ホーム画面に追加」と同じ余白を、アプリでも付ける */
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-touch-callout:none}
+body:not(:has(input:focus)){-webkit-user-select:none;user-select:none}
+input,textarea,select{-webkit-user-select:auto;user-select:auto}
