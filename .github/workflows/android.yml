@@ -17,12 +17,14 @@ jobs:
         run: cd android && ./gradlew -q :app:assembleDebug
       - name: 仮のAndroidを用意
         run: |
+          # avdmanagerとemulatorで 置き場所が ずれるのを ふせぐ
+          export ANDROID_AVD_HOME=$HOME/avd && mkdir -p $ANDROID_AVD_HOME
           sudo chmod 666 /dev/kvm
           S=$ANDROID_HOME/cmdline-tools/latest/bin
           (yes || true) | $S/sdkmanager emulator platform-tools "system-images;android-36;google_apis;x86_64" >/dev/null
           echo no | $S/avdmanager create avd -n t -k "system-images;android-36;google_apis;x86_64" -d pixel_6
           nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-snapshot -no-boot-anim -gpu swiftshader_indirect -memory 4096 >emu.log 2>&1 &
-          timeout 600 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          timeout 360 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { cat emu.log; exit 1; }
       - name: 動かして確かめる
         run: python3 android/tools/smoke.py
       - uses: actions/upload-artifact@v4
