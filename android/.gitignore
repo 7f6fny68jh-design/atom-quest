@@ -1,0 +1,10 @@
+.gradle/
+build/
+local.properties
+# 署名の 鍵は ぜったいに 入れない
+*.jks
+*.keystore
+*.p12
+keystore.properties
+*.aab
+*.apk

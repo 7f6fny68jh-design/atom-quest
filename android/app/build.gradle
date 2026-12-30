@@ -1,0 +1,80 @@
+plugins { id 'com.android.application' }
+
+// 署名の情報は リポジトリの外に置き、-PkeystoreProps=<ファイル> で わたす
+def ksFile = findProperty('keystoreProps') ? file(findProperty('keystoreProps')) : null
+def ks = new Properties()
+if (ksFile) ksFile.withInputStream { ks.load(it) }
+
+android {
+    namespace 'com.nzlab.elementia'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.nzlab.elementia'
+        minSdk 26
+        targetSdk 36
+        versionCode VERSION_CODE as int
+        versionName VERSION_NAME
+    }
+    signingConfigs {
+        if (ksFile) upload {
+            storeFile new File(ksFile.parentFile, ks['storeFile'])
+            storePassword ks['storePassword']
+            keyAlias ks['keyAlias']
+            keyPassword ks['keyPassword']
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (ksFile) signingConfig signingConfigs.upload
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // webp・woff2 は もう圧縮ずみ
+    androidResources { noCompress 'webp', 'woff2', 'png' }
+}
+
+// Web版（リポジトリの一番上）を そのまま取りこみ、アプリ用に つなぎかえる
+abstract class PrepareWeb extends DefaultTask {
+    @InputDirectory abstract DirectoryProperty getImg()
+    @InputDirectory abstract DirectoryProperty getIcons()
+    @InputFile abstract RegularFileProperty getIndex()
+    @InputFile abstract RegularFileProperty getBattle()
+    @InputDirectory abstract DirectoryProperty getExtra()
+    @InputFile abstract RegularFileProperty getPrivacy()
+    @OutputDirectory abstract DirectoryProperty getOut()
+    @javax.inject.Inject abstract FileSystemOperations getFs()
+
+    static String swap(String s, String pattern, String to, String what) {
+        def m = java.util.regex.Pattern.compile(pattern, java.util.regex.Pattern.DOTALL).matcher(s)
+        if (!m.find()) throw new GradleException("index.html の形が変わったため、つなぎかえ できません: " + what)
+        return m.replaceAll(java.util.regex.Matcher.quoteReplacement(to))
+    }
+
+    @TaskAction void run() {
+        fs.sync { it.into(out.dir('www')); it.from(img) { it.into('img') }; it.from(icons) { it.into('icons') }
+            it.from(battle); it.from(extra); it.from(privacy) }
+        String s = index.get().asFile.getText('UTF-8')
+        s = swap(s, '<link rel="preconnect" href="https://fonts\\.googleapis\\.com">\\s*', '', 'preconnect')
+        s = swap(s, '<link href="https://fonts\\.googleapis\\.com/[^>]*>',
+            '<link href="fonts/fonts.css" rel="stylesheet"><script src="android-shim.js"></script>', 'fonts')
+        s = swap(s, '<link rel="manifest"[^>]*>\\s*', '', 'manifest')
+        s = swap(s, "<script>if\\('serviceWorker' in navigator\\)[^<]*</script>", '', 'serviceWorker')
+        if (s.contains('https://')) throw new GradleException('外部へのリンクが 残っています')
+        out.file('www/index.html').get().asFile.setText(s, 'UTF-8')
+    }
+}
+
+def web = rootProject.file('..')
+def prepareWeb = tasks.register('prepareWeb', PrepareWeb) {
+    img.set(new File(web, 'img')); icons.set(new File(web, 'icons'))
+    index.set(new File(web, 'index.html')); battle.set(new File(web, 'battle.js'))
+    privacy.set(new File(web, 'privacy.html'))
+    extra.set(file('src/main/assets-src'))
+}
+androidComponents.onVariants(androidComponents.selector().all()) { v ->
+    v.sources.assets.addGeneratedSourceDirectory(prepareWeb) { it.out }
+}
