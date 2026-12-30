@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '21' }
       - name: 組み立て
-        run: cd android && gradle -q :app:assembleDebug
+        run: cd android && ./gradlew -q :app:assembleDebug
       - name: 仮のAndroidを用意
         run: |
           sudo chmod 666 /dev/kvm

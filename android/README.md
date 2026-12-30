@@ -10,7 +10,7 @@
 
 ```
 cd android
-gradle :app:bundleRelease -PkeystoreProps=/リポジトリの外/upload-key.properties
+./gradlew :app:bundleRelease -PkeystoreProps=/リポジトリの外/upload-key.properties
 ```
 
 できあがり: `app/build/outputs/bundle/release/app-release.aab`
