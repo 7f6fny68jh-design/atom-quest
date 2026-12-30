@@ -45,12 +45,18 @@ final class ElementiaUITests: XCTestCase {
 
     func test1_ParentPageHasPolicyAndExport() {
         let app = launch(["-resetRecord"])
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 60))
         shot("check-home")
         openParent(app)
         shot("check-parent")
         XCTAssertTrue(text(app, "このアプリは、氏名").waitForExistence(timeout: 10))
         let out = button(app, "書き出す")
         scrollTo(app, out)
+        // 下へ動かしたあとも、見出しのボタンが時計や電池の表示と重ならない
+        let web = app.webViews.firstMatch.frame, home = button(app, "ホームへ").frame
+        XCTAssertGreaterThan(web.minY, 20)
+        XCTAssertGreaterThanOrEqual(home.minY, web.minY)
+        shot("check-scrolled")
         out.tap()
         let sheet = app.otherElements["ActivityListView"]
         XCTAssertTrue(sheet.waitForExistence(timeout: 30), "共有画面が開かない")

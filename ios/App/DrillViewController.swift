@@ -5,6 +5,7 @@ final class DrillViewController: UIViewController {
     private let store = RecordStore()
     private var webView: WKWebView!
 
+    override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
     override var prefersHomeIndicatorAutoHidden: Bool { false }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .bottom }
 
@@ -45,7 +46,7 @@ final class DrillViewController: UIViewController {
                                         injectionTime: .atDocumentStart, forMainFrameOnly: true))
 
         let web = WKWebView(frame: view.bounds, configuration: config)
-        web.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        web.translatesAutoresizingMaskIntoConstraints = false
         web.navigationDelegate = self
         web.uiDelegate = self
         web.allowsLinkPreview = false
@@ -57,6 +58,13 @@ final class DrillViewController: UIViewController {
         web.isInspectable = true
         #endif
         view.addSubview(web)
+        // 上は時計などの下から始める(下へ動かしたとき、見出しと時計が重ならないように)。横と下の余白はCSSで取る
+        NSLayoutConstraint.activate([
+            web.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            web.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            web.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            web.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+        ])
         webView = web
         web.load(URLRequest(url: BundleSchemeHandler.start))
     }
