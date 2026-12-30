@@ -16,3 +16,5 @@ cd android
 できあがり: `app/build/outputs/bundle/release/app-release.aab`
 
 出すたびに `gradle.properties` の `VERSION_CODE` を1ふやします。鍵とパスワードは このリポジトリに入れません（公開リポジトリです）。
+
+Web版の文字が増えたら `python3 android/tools/fonts.py` で フォントを入れ直します。
