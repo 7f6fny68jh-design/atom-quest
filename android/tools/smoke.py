@@ -25,12 +25,12 @@ def has(t): return lambda n: t in label(n)
 W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm', 'size'))[-1])
 def seek(test, what):
     """見える所まで 下へ送って 見つける"""
-    for _ in range(25):
+    for _ in range(40):
         for n in nodes():
             if test(n):
                 a, b, c, d = box(n)
                 if H * .12 < b and d < H * .9 and d > b: return n
-        sh('input', 'swipe', str(W // 2), str(H * 3 // 4), str(W // 2), str(H * 45 // 100), '500'); time.sleep(1)
+        sh('input', 'swipe', str(W // 2), str(H * 78 // 100), str(W // 2), str(H * 28 // 100), '400'); time.sleep(1)
     shot('fail'); print([label(n) for n in nodes()][:80]); sys.exit('NG: ' + what)
 def tap(n, ms=0):
     a, b, c, d = box(n); x, y = str((a + c) // 2), str((b + d) // 2)

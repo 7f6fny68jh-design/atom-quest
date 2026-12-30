@@ -27,6 +27,17 @@ jobs:
           timeout 360 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { cat emu.log; exit 1; }
       - name: 動かして確かめる
         run: python3 android/tools/smoke.py
+      - name: 小さくした画面を 記録に出す
+        if: always()
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import base64, glob, io
+          from PIL import Image
+          for f in sorted(glob.glob('shots/*.png')):
+              im = Image.open(f).convert('RGB'); im.thumbnail((1000, 1000)); b = io.BytesIO(); im.save(b, 'WEBP', quality=60)
+              print('SHOT', f, base64.b64encode(b.getvalue()).decode())
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screens, path: shots }
