@@ -25,12 +25,15 @@ def has(t): return lambda n: t in label(n)
 W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm', 'size'))[-1])
 def seek(test, what):
     """見える所まで 下へ送って 見つける"""
-    for _ in range(40):
+    last = None
+    for _ in range(60):
         for n in nodes():
             if test(n):
                 a, b, c, d = box(n)
+                if last != (last := n['bounds']) and b < H: break  # 画面が 止まるまで 待つ
                 if H * .14 < (b + d) / 2 < H * .95 and d > b: return n
-        sh('input', 'swipe', str(W // 2), str(H * 78 // 100), str(W // 2), str(H * 28 // 100), '400'); time.sleep(1)
+        else: sh('input', 'swipe', str(W // 2), str(H * 78 // 100), str(W // 2), str(H * 28 // 100), '400')
+        time.sleep(1)
     shot('fail'); print([label(n) for n in nodes()][:80]); sys.exit('NG: ' + what)
 def tap(n, ms=0):
     a, b, c, d = box(n); x, y = str((a + c) // 2), str((b + d) // 2)
@@ -47,7 +50,8 @@ switch = lambda: seek(lambda n: n.get('class') == 'android.widget.CheckBox' and 
 subprocess.run([ADB, 'install', '-r', APK], check=True)
 start(); shot('1_home'); ok('起動してホームが出る')
 parent(); shot('2_parent'); ok('保護者ページが開く')
-c = switch(); assert c['checked'] == 'false'; tap(c); assert switch()['checked'] == 'true'
+c = switch(); assert c['checked'] == 'false'; tap(c); shot('2b_switch'); print(c['bounds'])
+wait(lambda n: n.get('class') == 'android.widget.CheckBox' and 'すべての' in label(n) and n['checked'] == 'true', 'チェックが 入らない', 20)
 tap(seek(lambda n: label(n).strip() == '書き出す', '書き出すボタン')); time.sleep(3); shot('3_export')
 assert PKG not in front(), front(); ok('書き出すと 保存先を選ぶ画面が出る')
 for _ in range(3):
