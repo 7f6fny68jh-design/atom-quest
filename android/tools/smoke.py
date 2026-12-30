@@ -22,6 +22,7 @@ def wait(test, what, sec=60):
         time.sleep(1)
     shot('fail'); print(sh('logcat', '-d', '-b', 'crash')[-3000:]); print([label(n) for n in nodes()][:60]); sys.exit('NG: ' + what)
 def has(t): return lambda n: t in label(n)
+def at_home(n): return label(n).strip() == '考え方'  # 単元ごとの ボタン。ホームにだけ ある
 W, H = map(int, re.findall(r'(\d+)x(\d+)', sh('wm', 'size'))[-1])
 def seek(test, what):
     """見える所まで 下へ送って 見つける"""
@@ -40,7 +41,7 @@ def tap(n, ms=0):
     sh('input', *(('swipe', x, y, x, y, str(ms)) if ms else ('tap', x, y))); time.sleep(1.5)
 def top(): return sh('dumpsys', 'activity', 'activities')
 def front(): return re.search(r'topResumedActivity=.*? (\S+/\S+)', top()).group(1)
-def start(): sh('am', 'start', '-W', '-n', PKG + '/.MainActivity'); wait(has('年生'), 'ホームが出ない')
+def start(): sh('am', 'start', '-W', '-n', PKG + '/.MainActivity'); wait(at_home, 'ホームが出ない')
 def ok(m): print('OK:', m, flush=True)
 def parent():
     tap(seek(lambda n: has('おうちの')(n) and n.get('clickable') == 'true', 'おうちのかたへ が ない'))
@@ -59,11 +60,11 @@ for _ in range(3):
     sh('input', 'keyevent', 'BACK'); time.sleep(2)
 assert PKG in front(); ok('書き出しを やめると アプリにもどる')
 tap(seek(lambda n: label(n).strip() == '読む', 'ポリシーのボタン')); wait(has('集める情報'), 'ポリシー'); shot('4_policy')
-sh('input', 'keyevent', 'BACK'); wait(has('年生'), 'ポリシーから もどれない'); ok('ポリシーを読んで もどれる')
+sh('input', 'keyevent', 'BACK'); wait(at_home, 'ポリシーから もどれない'); ok('ポリシーを読んで もどれる')
 time.sleep(2); sh('am', 'force-stop', PKG); start(); time.sleep(2)
 assert not any(has('ひらくよ')(n) for n in nodes()), '設定が 残っていない'; ok('アプリを閉じても 設定が残る'); parent()
-sh('input', 'keyevent', 'BACK'); wait(has('年生'), '戻るで ホームへ'); assert PKG in front()
+sh('input', 'keyevent', 'BACK'); wait(at_home, '戻るで ホームへ'); assert PKG in front()
 sh('settings', 'put', 'system', 'accelerometer_rotation', '0'); sh('settings', 'put', 'system', 'user_rotation', '1'); time.sleep(4)
-wait(has('年生'), '横向き'); shot('5_landscape'); sh('settings', 'put', 'system', 'user_rotation', '0'); time.sleep(3)
+wait(at_home, '横向き'); shot('5_landscape'); sh('settings', 'put', 'system', 'user_rotation', '0'); time.sleep(3)
 sh('input', 'keyevent', 'BACK'); time.sleep(2); assert PKG not in front(), front(); ok('戻るで ホーム、もう一度で アプリの外へ')
 crash = sh('logcat', '-d', '-b', 'crash'); assert PKG not in crash, crash; ok('落ちた記録なし')
