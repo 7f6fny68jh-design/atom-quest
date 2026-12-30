@@ -11,6 +11,11 @@ on:
         description: App Store Connect へ 送る
         type: boolean
         default: false
+      runner:
+        description: 使う Mac（混んでいて 始まらない ときに 変える）
+        type: choice
+        options: [macos-26-intel, macos-26, xcode-27]
+        default: macos-26-intel
 permissions:
   contents: read
 concurrency:
@@ -20,14 +25,14 @@ concurrency:
 jobs:
   check:
     if: ${{ !inputs.upload }}
-    runs-on: macos-26-intel   # arm64版の Macは 混んでいて 割り当てられない ことが 多い
+    runs-on: ${{ matrix.runner }}   # Macは 混んでいて 割り当てられない ことが あるので、種類を 分ける
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: iphone, device: iPhone 17 Pro Max }
-          - { name: ipad, device: iPad Pro 13-inch (M5) }
+          - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel }
+          - { name: ipad, device: iPad Pro 13-inch (M5), runner: xcode-27 }
     steps:
       - uses: actions/checkout@v4
       - name: アプリに 入れる ファイルを 作る
@@ -54,9 +59,27 @@ jobs:
             ${{ runner.temp }}/shots
             ${{ runner.temp }}/build.log
 
+  check-key:
+    if: ${{ inputs.upload && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: app-store
+    steps:
+      - uses: actions/checkout@v4
+      - name: 鍵と アプリの 登録を 確かめる
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q 'pyjwt[crypto]'
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/check_key.py
+
   upload:
     if: ${{ inputs.upload && github.ref == 'refs/heads/main' }}
-    runs-on: macos-26-intel   # arm64版の Macは 混んでいて 割り当てられない ことが 多い
+    needs: check-key
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 90
     environment: app-store   # 鍵は この 環境の Secrets に 入れる（ファイルとしては 置かない）
     steps:
@@ -74,9 +97,7 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          for v in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8 APPLE_TEAM_ID; do
-            [ -n "${!v}" ] || { echo "::error::Secrets に $v が ありません"; exit 1; }
-          done
+          set -o pipefail
           KEY="$RUNNER_TEMP/key.p8"; umask 077; printf '%s\n' "$ASC_KEY_P8" > "$KEY"
           trap 'rm -f "$KEY"' EXIT
           AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$KEY" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID")
