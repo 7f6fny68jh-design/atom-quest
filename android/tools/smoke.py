@@ -48,10 +48,10 @@ def parent():
 switch = lambda: seek(lambda n: n.get('class') == 'android.widget.CheckBox' and 'すべての' in label(n), 'すべてのステージの チェック')
 
 subprocess.run([ADB, 'install', '-r', APK], check=True)
-start(); shot('1_home'); ok('起動してホームが出る')
+start(); LOCKED = nodes(); shot('1_home'); ok('起動してホームが出る')
 parent(); shot('2_parent'); ok('保護者ページが開く')
-c = switch(); assert c['checked'] == 'false'; tap(c); shot('2b_switch'); print(c['bounds'])
-wait(lambda n: n.get('class') == 'android.widget.CheckBox' and 'すべての' in label(n) and n['checked'] == 'true', 'チェックが 入らない', 20)
+assert any(has('ひらくよ')(n) for n in LOCKED), 'はじめは 先のステージが 閉じているはず'
+tap(switch()); shot('2b_switch')  # 入ったかどうかは、開き直した ホームで 確かめる
 tap(seek(lambda n: label(n).strip() == '書き出す', '書き出すボタン')); time.sleep(3); shot('3_export')
 assert PKG not in front(), front(); ok('書き出すと 保存先を選ぶ画面が出る')
 for _ in range(3):
@@ -60,8 +60,8 @@ for _ in range(3):
 assert PKG in front(); ok('書き出しを やめると アプリにもどる')
 tap(seek(lambda n: label(n).strip() == '読む', 'ポリシーのボタン')); wait(has('集める情報'), 'ポリシー'); shot('4_policy')
 sh('input', 'keyevent', 'BACK'); wait(has('年生'), 'ポリシーから もどれない'); ok('ポリシーを読んで もどれる')
-time.sleep(2); sh('am', 'force-stop', PKG); start(); parent()
-assert switch()['checked'] == 'true'; ok('アプリを閉じても 記録が残る')
+time.sleep(2); sh('am', 'force-stop', PKG); start(); time.sleep(2)
+assert not any(has('ひらくよ')(n) for n in nodes()), '設定が 残っていない'; ok('アプリを閉じても 設定が残る'); parent()
 sh('input', 'keyevent', 'BACK'); wait(has('年生'), '戻るで ホームへ'); assert PKG in front()
 sh('settings', 'put', 'system', 'accelerometer_rotation', '0'); sh('settings', 'put', 'system', 'user_rotation', '1'); time.sleep(4)
 wait(has('年生'), '横向き'); shot('5_landscape'); sh('settings', 'put', 'system', 'user_rotation', '0'); time.sleep(3)
