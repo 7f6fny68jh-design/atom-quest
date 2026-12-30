@@ -3,9 +3,6 @@
 #  - Actions画面の「Run workflow」で upload を 選ぶと：App Store Connect（TestFlight）へ 送る
 name: iOS
 on:
-  push:
-    branches: ['claude/**']
-    paths: ['ios/**', '.github/workflows/ios.yml']
   pull_request:
     paths: ['ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
@@ -23,8 +20,8 @@ concurrency:
 jobs:
   check:
     if: ${{ !inputs.upload }}
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: macos-26-intel   # arm64版の Macは 混んでいて 割り当てられない ことが 多い
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -59,8 +56,8 @@ jobs:
 
   upload:
     if: ${{ inputs.upload && github.ref == 'refs/heads/main' }}
-    runs-on: macos-26
-    timeout-minutes: 60
+    runs-on: macos-26-intel   # arm64版の Macは 混んでいて 割り当てられない ことが 多い
+    timeout-minutes: 90
     environment: app-store   # 鍵は この 環境の Secrets に 入れる（ファイルとしては 置かない）
     steps:
       - uses: actions/checkout@v4
