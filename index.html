@@ -59,6 +59,10 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 14px}
 .tabs button{border:3px solid var(--line);font-size:18px}
 .tabs button[aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tabs button .gcl{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#ffd23f;color:#5a3b00;font-size:12px;font-style:normal;font-weight:900;vertical-align:2px}
+.gskip{grid-column:1/-1;background:linear-gradient(135deg,#fff8e1,#ffe9b0);border:3px solid #ffd23f;border-radius:16px;padding:14px 16px;display:grid;gap:8px;color:#3b2a00}
+.gskip b{font-size:19px;line-height:1.4}.gskip p{margin:0;font-size:15px;line-height:1.6;font-weight:700}.gskip button{justify-self:start}
+.gskip.ok{background:linear-gradient(135deg,#e8fff1,#c9f5da);border-color:#2bb673;color:#0d3b22}
 .units{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
 .unit{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
 .unit h3{margin:0 0 2px;font-size:18px;display:flex;gap:10px;align-items:center;line-height:1.25}
@@ -601,7 +605,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798619721"></script>
+<script src="battle.js?v=1798620516"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1786,6 +1790,11 @@ const T_UP=['e09','e10','e11','e12','e13','e14','e15','e16','e32','e40','e41','e
 function tFoeId(t){const T=S.tst[t.id]||{},a=T.pass?(T.again||0):0;if(t.gr===6&&t.year)return T_ULT;if(t.gr===6&&t.k>=1&&t.k<=3)return [T_BOSS[2*t.k-1],T_BOSS[2*t.k]].join(',');if(t.year){const b=BOSSES.indexOf(T_BOSS[t.gr]);return BOSSES[(b+a)%(t.gr<6?5:6)]}return T_UP[(3*(t.gr-1)+t.k-1+a)%T_UP.length]}
 const tFoes=id=>id.split(',').map(x=>battle.ene(x)).filter(Boolean),tFoe=t=>{if(!(battle&&S.set.battle!==false&&battle.ene))return null;const L=tFoes(tFoeId(t));return L.length?L:null};
 function foeBox(f,left,big){if(!f)return '';const L=Array.isArray(f)?f:[f],ul=L[0].r==='ult';if(L.length>1)return `<div class="tpair">${L.map(x=>foeBox(x,left,big)).join('')}</div>`;f=L[0];return `<div class="tfoe${big?' big':''}${ul?' ult':''}"><img src="${f.img}" alt="${esc(f.n)}"><div><p class="tfk">${ul?'さいきょう ボス':f.r==='boss'?'ボス':'つよい てき'}</p><b>${esc(f.n)}</b><span class="tfp">${battle.habit(f)}</span>${zTag(f.z)}<span class="bt-bar"><i style="width:${Math.round(left*100)}%"></i></span></div></div>`}
+/* 下の 学年は、学年末テストに ごうかく すれば その 学年は クリア（たんげんを ぜんぶ やらなくても よい） */
+const grYear=gr=>tests(gr).find(t=>t.year),grClr=gr=>{const t=grYear(gr);return !!(t&&tDone(t))};
+function gSkip(gr){if(!(gr<S.set.grade))return '';const t=grYear(gr);if(!t)return '';
+ if(grClr(gr))return `<div class="gskip ok"><b>${gr}ねんせい クリア！</b><p>がくねんまつ テストに ごうかく したよ。にがてな ところが あったら、すきな たんげんで れんしゅう できるよ。</p></div>`;
+ return `<div class="gskip"><b>${gr}ねんせいは、がくねんまつ テストに ごうかく すれば クリア！</b><p>${S.set.grade}ねんせいの きみは、${gr}ねんせいの たんげんを ぜんぶ やらなくても いいよ。テストで まちがえた ところは、その たんげんを れんしゅうしてから もう いちど ちょうせん しよう。</p><button class="pri" data-test="${t.id}">テストに ちょうせん</button></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
@@ -2335,9 +2344,9 @@ function home(){
  <div class="hxt">
   <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr" data-nokj>算数ドリル</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
  </div></section>
- <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
+ <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい${g<S.set.grade&&grClr(g)?'<i class="gcl">クリア</i>':''}</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
- `<div class="units">${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-sg="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l))+(bPhase(i)?`<small class="sbk">バトルでも OK</small>`:''):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ☆を ${i>0?pfNeed(LV[i-1]):PF}こ あつめると ひらくよ`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
+ `<div class="units">${gSkip(homeGr)}${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-sg="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l))+(bPhase(i)?`<small class="sbk">バトルでも OK</small>`:''):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ☆を ${i>0?pfNeed(LV[i-1]):PF}こ あつめると ひらくよ`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
  <div class="more">
   <button data-act="note">${ICON.note}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
   <button data-act="zukan">${ICON.card}<span>モンスター<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
