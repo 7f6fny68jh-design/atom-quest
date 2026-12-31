@@ -606,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798681615"></script>
+<script src="battle.js?v=1798681785"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1978,6 +1978,42 @@ const KDL0=`年生/ねんせい
 くるま
 こうもく
 ちょうせん
+きょうと
+きょうりゅう
+きょうぎ
+きょうりょく
+きょうこく
+きゅうそく
+きゅうしゅう
+おおいた
+ながさき
+ひょうご
+まえばし
+まえば
+はんしゃ
+はんのう
+はんどうたい
+てんのうせい
+にちりん
+まんねんひつ
+!給食/きゅうしょく
+教科書/きょうかしょ
+教室/きょうしつ
+ねん土/ねんど
+番目/ばん目
+買いました/かいました
+表そう/あらわそう
+赤くない/あかくない
+個数/こ数/こすう
+弁当/べん当/べんとう
+野菜/野さい/やさい
+生産額/生産がく
+縦/たて
+順に/じゅんに
+えんしょくはんのう
+かこうにも
+並べ/ならべ
+並んで/ならんで
 真ん中/まん中/まんなか
 出やすさ/でやすさ
 考え方/考えかた/かんがえかた
@@ -1995,7 +2031,7 @@ const KDL0=`年生/ねんせい
 何円/なん円
 何倍/なんばい
 何回/なんかい
-何さつ/なんさつ
+何冊/何さつ/なんさつ
 何度/なん度
 何わ/なんわ
 何まい/なんまい
@@ -2163,6 +2199,7 @@ const KDL0=`年生/ねんせい
 きゅうに
 量ずつ/りょうずつ
 !展開図/てんかいず
+!砂場/すなば
 !偶数/ぐうすう
 !奇数/きすう
 花より/はなより`.split('\n');
@@ -2170,16 +2207,20 @@ const KDL=KDL0.map(l=>{const r=l[0]==='!';const fs=(r?l.slice(1):l).split('/');f
 const isK=c=>/[\u4e00-\u9fff]/.test(c);
 function kanjiOK(w,g){for(const ch of w)if(isK(ch)&&!(KJG[ch]<=g))return false;return true}
 const KF={};for(const fs of KDL)for(const f of fs){const k=[...f].some(isK);if(!fs.ruby&&k&&[...f].length<2)continue;if(fs.ruby&&!k&&[...f].length<4)continue;if(!KF[f])KF[f]=fs}
-const KNUM={'じはん':'時半','じ':'時','こ':'個','まい':'枚','ふん':'分','ぷん':'分','びょう':'秒','ほん':'本','ぼん':'本','ぽん':'本','にん':'人','えん':'円','ばんめ':'番目','まん':'万','かい':'回','ど':'度','ばい':'倍','ねん':'年','がつ':'月','にち':'日','じかん':'時間','ふんかん':'分間','ぷんかん':'分間','だい':'台','さつ':'冊','ねんせい':'年生','わり':'割'};
+const KNUM={'じはん':'時半','じ':'時','こ':'個','まい':'枚','ふん':'分','ぷん':'分','びょう':'秒','ほん':'本','ぼん':'本','ぽん':'本','にん':'人','えん':'円','ばんめ':'番目','まん':'万','かい':'回','ど':'度','ばい':'倍','ねんかん':'年間','ねん':'年','がつ':'月','にち':'日','じかん':'時間','ふんかん':'分間','ぷんかん':'分間','だい':'台','さつ':'冊','ねんせい':'年生','わり':'割'};
 const rxe=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const KRE=new RegExp('(?<=[0-9□])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?!(?!から|まで)[あいうえおかきくけこさしすせそたちつてぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
+const KRE=new RegExp('(?<=[0-9□△○x])(?:'+Object.keys(KNUM).sort((a,b)=>b.length-a.length).join('|')+')(?!(?!から|まで)[あいうえおかきくけこさしすせそたちつてぬねまみむめらりるれろわん])|なん(?=[A-Za-z])|'+Object.keys(KF).sort((a,b)=>b.length-a.length).map(rxe).join('|'),'g');
 const JC='ぁ-んァ-ヶー\u4e00-\u9fff々、。「」？！・（）';
 const KSP=new RegExp(`(?<=[${JC}])[ ](?=[${JC}0-9])|(?<=[0-9A-Za-z%\\]）)])[ ](?=[${JC}])`,'g');
 const KSR=new RegExp(`(?<=[${JC}]) (?=\u0001)|(?<=\u0003) (?=[${JC}0-9])`,'g');
 let kjGr=1;
 function J(t,g){g=g||kjGr;
  t=t.replace(KRE,(m,o,s)=>{
-  if(KNUM[m]&&/[0-9□]/.test(s[o-1]||'')){const k=KNUM[m];return kanjiOK(k,g)?k:m}
+  /* ことばの とちゅうは 漢字に しない：つぎが 小さい ゃゅょ（にちょうせん→日ょうせん）、漢字の 送りがな（聞きました→聞来ました・思いうかべる→思言うかべる） */
+  if(/[ぁ-ん]$/.test(m)&&/[ゃゅょ]/.test(s[o+m.length]||''))return m;
+  if((m==='きました'||m==='いう')&&isK(s[o-1]||''))return m;
+  if(m==='たて'&&/[ぁ-んァ-ヶ一-鿿]/.test(s[o+2]||'')&&!/[とにの]/.test(s[o+2]))return m;if(m==='こ数'&&/[えう]/.test(s[o+2]||''))return m;
+  if(KNUM[m]&&/[0-9□△○x]/.test(s[o-1]||'')){const k=KNUM[m];return kanjiOK(k,g)?k:m}
   if(m==='なん')return kanjiOK('何',g)?'何':m;
   if(m==='えん'&&s[o+2]==='筆')return m;const fs=KF[m];if(!fs)return m;const kana=![...m].some(isK);
   if(kana&&/[ぁ-ん]/.test(s[o-1]||''))return m;
@@ -2187,6 +2228,8 @@ function J(t,g){g=g||kjGr;
   for(const f of fs)if(kanjiOK(f,g))return f;
   if(kana&&!fs.ruby)return m;
   return fs.ruby?'\u0001'+fs[0]+'\u0002'+fs[fs.length-1]+'\u0003':fs[fs.length-1]});
+ /* かなの まま 出る 数え方の 読み（3びき・6ぴき・10ぷん・0ひき） */
+ t=t.replace(/(\d*)(\d)([ひびぴ]き|[ふぷ]ん)(?![ざ算])/g,(_,h,d,c)=>{const z=!h&&d==='0';return h+d+(c[1]==='き'?(z?'ひき':d==='3'?'びき':'1680'.includes(d)?'ぴき':'ひき'):!z&&'134680'.includes(d)?'ぷん':'ふん')});
  if(g>=3)t=t.replace(KSP,'').replace(KSR,'');
  return t}
 function kjAudit(g,t){const o=[];for(const ch of t)if(isK(ch)&&!(KJG[ch]<=g))o.push(ch);return o}
