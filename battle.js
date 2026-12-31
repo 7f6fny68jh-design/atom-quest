@@ -129,7 +129,15 @@ const CSS=`
 .bt.figl .bt-in{grid-column:2;grid-row:1/3;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:stretch;min-height:0;padding:8px 10px;gap:10px}.bt.figl .bt-in>div:first-child{display:flex;flex-direction:column;min-height:0;justify-content:center}
 .bt.figl .bt-q.rich{flex:1 1 auto;min-height:0;justify-content:center}.bt.figl .bt-fig{flex:1 1 0;min-height:60px;align-items:center;overflow:hidden}.bt.figl .bt-qp,.bt.figl .bt-ln{flex:none}.bt.figl .bt-fig svg{height:100%!important;max-height:100%;width:100%!important;max-width:100%!important}.bt.figl .bt-qp{font-size:clamp(13px,1.7vw,18px)!important}
 .bt.figl .bt-kp,.bt.figl .bt-ch{align-self:center}.bt.figl .bt-kp{grid-template-columns:repeat(4,minmax(0,1fr))}.bt.figl .bt-kp [data-n="7"]{order:1}.bt.figl .bt-kp [data-n="8"]{order:2}.bt.figl .bt-kp [data-n="9"]{order:3}.bt.figl .bt-kp [data-n="del"]{order:4}.bt.figl .bt-kp [data-n="4"]{order:5}.bt.figl .bt-kp [data-n="5"]{order:6}.bt.figl .bt-kp [data-n="6"]{order:7}.bt.figl .bt-kp [data-n="."]{order:8}.bt.figl .bt-kp [data-n="1"]{order:9}.bt.figl .bt-kp [data-n="2"]{order:10}.bt.figl .bt-kp [data-n="3"]{order:11}.bt.figl .bt-kp [data-n="0"]{order:12}.bt.figl .bt-kp [data-n="ok"]{order:13}.bt.figl .bt-kp [data-n="ok"]{grid-column:1/-1}.bt.figl .bt-kp button{min-height:clamp(34px,9vh,64px)}
-.bt.figl.memo-on{grid-template-columns:minmax(0,48%) minmax(0,1fr)}.bt.figl.memo-on .bt-stage{grid-row:1/3}}
+.bt.figl.memo-on{grid-template-columns:minmax(0,48%) minmax(0,1fr)}.bt.figl.memo-on .bt-stage{grid-row:1/3}
+.bt.figl .bt-wave{left:6px;top:6px;padding:3px 8px;font-size:12px;border-radius:9px}
+.bt.figl .bt-snd{top:6px!important;right:6px;bottom:auto!important;min-height:0!important;padding:3px 8px;font-size:11px;border-radius:9px}
+.bt.figl .bt-fb{left:6px;right:6px;top:34px;width:auto!important;padding:4px 8px;border-radius:9px}.bt.figl .bt-fb b{font-size:13px}.bt.figl .bt-pf{display:none}
+.bt.figl .bt-foe,.bt.figl .bt-foe.boss{right:3%;bottom:34%;width:min(56cqw,42cqh)}
+.bt.figl .bt-h{--w:min(36cqw,30cqh)}.bt.figl .bt-h0{left:34%;bottom:3%}.bt.figl .bt-h1{left:2%;bottom:3%}.bt.figl .bt-h2{left:6%;bottom:34%;--w:min(30cqw,25cqh)}
+.bt.figl .bt-mbtn{left:auto;right:6px;bottom:6px;font-size:12px;padding:3px 9px;border-radius:10px}
+.bt.figl .bt-pc{padding:2px 6px}.bt.figl .bt-pc b{display:block;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}.bt.figl .bt-pc>span:not(.bt-bar){font-size:10.5px}
+}
 /* テストで 出す「えらぶ」「＞＜」「しき」の 問題の ボタン */
 .bt-kp[hidden],.bt-ch[hidden],.bt-opr[hidden]{display:none}
 .bt-ch{display:grid;gap:8px;grid-template-columns:repeat(var(--n,1),minmax(0,1fr))}.bt-ch button{min-height:clamp(42px,7.4vh,72px);padding:4px 8px;background:#24356f;color:#fff;font-size:20px;line-height:1.2;white-space:normal;border:3px solid transparent}.bt-ch.lng button{font-size:16px}.bt-ch button.on,.bt-opr button.on{border-color:#ffc400;background:#3a52a8}.bt-ch .ok{grid-column:1/-1;background:#ff5a1f;border:0}.bt-ch .ok:disabled{opacity:.45}
