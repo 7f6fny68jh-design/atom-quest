@@ -132,6 +132,22 @@ final class ElementiaUITests: XCTestCase {
         XCTAssertFalse(button(app, "とじる").isHittable, "メモが閉じない")
     }
 
+    /// 「報告を送る」で、文章を送るiOSの共有画面が開く
+    func test5_ReportOpensShareSheet() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord())
+        openParent(app)
+        let send = button(app, "報告を送る")
+        XCTAssertTrue(send.waitForExistence(timeout: 20))
+        scrollTo(app, send)
+        shot("check-report")
+        send.tap()
+        let sheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(sheet.waitForExistence(timeout: 30), "共有画面が開かない")
+        sleep(2)
+        shot("check-report-share")
+        XCTAssertFalse(button(app, "コピーする").isHittable, "共有できず、コピーの形になった")
+    }
+
     private func openTest(_ app: XCUIApplication) {
         let test = button(app, "1がっきまつ")
         XCTAssertTrue(test.waitForExistence(timeout: 60))
