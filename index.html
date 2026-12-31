@@ -245,6 +245,7 @@ li[style] .mk *{animation-delay:inherit}
 .card.big .cn{font-size:24px}.card.big .cs{font-size:14px}.card.big .ca{min-height:230px}
 .set{background:var(--card);border-radius:16px;padding:6px 18px;border:2px solid var(--line)}
 .set label,.set .r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.rpt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}.rpt>span{flex:1 1 220px;font-weight:800}.rpt small{display:block;font-weight:500;opacity:.75;font-size:12px}.rpt select{font-size:15px;padding:6px 8px;border-radius:10px}#rpBox textarea{width:100%;background:#fff;color:#111827;box-sizing:border-box;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;border:2px solid var(--line);font-family:inherit;resize:vertical}
 .set .r:last-child{border:0}
 .set select{font:inherit;font-size:17px;min-height:44px;border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .set input[type=checkbox]{width:28px;height:28px;accent-color:var(--blue)}
@@ -606,7 +607,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798687098"></script>
+<script src="battle.js?v=1798687258"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -3847,6 +3848,19 @@ function gate(){
 const dkey=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const fmtMin=s=>s<60?`${s}秒`:`${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`;
 let bDone=false;
+/* 保護者への 報告：学習の 記録（日付・単元・点数・時間）だけを 文章に する。名前などは 入れない */
+function reportText(days){const day=86400000,now=Date.now(),t0=new Date(now-(days-1)*day);t0.setHours(0,0,0,0);
+ const H=S.hist.filter(h=>h.d>=+t0),md=d=>`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;
+ const n=H.reduce((a,h)=>a+h.n,0),ok=H.reduce((a,h)=>a+h.ok,0),sec=H.reduce((a,h)=>a+h.sec,0);
+ const by={};let streak=0;for(const h of S.hist)by[dkey(h.d)]=1;for(let i=0;i<400;i++){if(by[dkey(now-i*day)])streak++;else if(i>0)break}
+ const L=['算数ドリル～エレメンティア～ 学習の報告',days===1?`${md(new Date(now))}の記録`:`${md(t0)}〜${md(new Date(now))}（${days}日間）の記録`,''];
+ if(!H.length){L.push('この期間は まだ 取り組んでいません。')}else{
+  L.push(`取り組んだセット：${H.length}セット（${n}問）`,`正答率（1回目）：${n?Math.round(ok/n*100):0}%`,`取り組み時間：${fmtMin(sec)}`);if(days>1)L.push(`取り組んだ日：${new Set(H.map(h=>dkey(h.d))).size}日`);L.push(`連続で取り組んだ日数：${streak}日`);
+  const us={};for(const h of H){if(h.lv==='test'||h.lv==='note')continue;const l=lvById(h.lv);if(!l)continue;const k=l.gr+'年 '+l.u,u=us[k]||(us[k]={n:0,ok:0,c:0});u.n+=h.n;u.ok+=h.ok;u.c++}
+  const uk=Object.keys(us);if(uk.length){L.push('','【取り組んだ単元】');uk.forEach(k=>{const u=us[k];L.push(`・${k}：${u.c}セット 正答率 ${Math.round(u.ok/u.n*100)}%`)})}
+  const ts=H.filter(h=>h.lv==='test');if(ts.length){L.push('','【テスト】');ts.slice().reverse().forEach(h=>L.push(`・${h.tn}：${h.ok} / ${h.n}問（${Math.round(h.ok/h.n*100)}%）`))}
+  const nt=H.filter(h=>h.lv==='note');if(nt.length)L.push('',`まちがいノートの直し：${nt.length}回`)}
+ L.push('',`まちがいノートに 残っている問題：${revCount()}問`);return L.join('\n')}
 function parent(){
  const H=S.hist,now=Date.now(),day=86400000,byDay={};
  for(const h of H){const k=dkey(h.d),b=byDay[k]||(byDay[k]={sets:0,n:0,ok:0,sec:0});b.sets++;b.n+=h.n;b.ok+=h.ok;b.sec+=h.sec}
@@ -3861,6 +3875,8 @@ function parent(){
  show('parent',`<h2>学習の記録</h2>
  <p class="note">最終の記録：${S.upd?(d=>`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date(S.upd)):'まだありません'}　この記録は、このタブレットの中に保存されています。</p>
  <div class="kpis"><div><b>${wk.sets}</b><span>この7日のセット数</span></div><div><b>${wk.n?Math.round(wk.ok/wk.n*100):0}<small>%</small></b><span>この7日の正答率（1回目）</span></div><div><b>${fmtMin(wk.sec)}</b><span>この7日の取り組み時間</span></div><div><b>${streak}<small>日</small></b><span>連続で取り組んだ日数</span></div></div>
+ <div class="r rpt"><span>報告を送る<small>学習の記録（日付・単元・点数・時間）だけを文章にして、ラインやメールなどで送れます</small></span><select id="rpD" aria-label="報告の期間"><option value="1">きょう</option><option value="7">この7日間</option></select><button class="pri" id="rpGo">報告を送る</button></div>
+ <div id="rpBox" hidden><p class="note">下の文章をコピーして、ラインやメールに貼りつけて送ってください。</p><textarea id="rpTx" readonly rows="10"></textarea><div class="acts"><button class="pri" id="rpCp">コピーする</button><button class="sec" id="rpX">とじる</button></div><p class="note" id="rpMsg" role="status"></p></div>
  <h3>この2週間（解いた問題数）</h3>
  <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>
  <h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、受験コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p>
@@ -3903,6 +3919,10 @@ function parent(){
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
  const bMsg=(t,ok)=>{$('#bRow').hidden=false;$('#bMsg').textContent=t;$('#bOk').hidden=!ok};let bPend=null;
  if(bDone){bMsg('もどしました。');bDone=false}
+ const rpShow=t=>{$('#rpBox').hidden=false;$('#rpTx').value=t;$('#rpMsg').textContent='';$('#rpTx').scrollIntoView({block:'center'})};
+ $('#rpGo').onclick=()=>{const t=reportText(+$('#rpD').value);if(navigator.share){let p;try{p=navigator.share({text:t})}catch(e){rpShow(t);return}Promise.resolve(p).catch(e=>{if(!e||e.name!=='AbortError')rpShow(t)})}else rpShow(t)};
+ $('#rpX').onclick=()=>{$('#rpBox').hidden=true};
+ $('#rpCp').onclick=async()=>{const x=$('#rpTx');let ok=false;try{await navigator.clipboard.writeText(x.value);ok=true}catch(e){try{x.focus();x.select();ok=document.execCommand('copy')}catch(e2){}}$('#rpMsg').textContent=ok?'コピーしました。ラインやメールに貼りつけてください。':'コピーできませんでした。文章を長押しして選んでください。'};
  $('#bOut').onclick=async()=>{if(self.claude&&self.claude.use){bMsg('Claude版の記録は Claudeアカウントに保存されているので、書き出しは いりません。');return}const txt=JSON.stringify({app:'elementia',at:Date.now(),data:S}),d=new Date(),nm=`elementia-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;let done=false;
   try{const f=new File([txt],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}}catch(e){if(e&&e.name==='AbortError')return}
   if(!done){try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);done=true}catch(e){}}
