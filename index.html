@@ -606,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798627790"></script>
+<script src="battle.js?v=1798681615"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -3575,9 +3575,9 @@ function hmLayout(h){const A=hmD(h.a),B=hmD(h.b);
  const sh=B.f,AI=Ad;let st=Math.max(1,Ld-Bd.length+1-(Number(AI.slice(0,Bd.length))<Number(Bd)?1:0));st=Math.min(st,5);
  const W=Lb+1+Ld,rows=[{k:'q'},{k:'div'}];for(let j=0;j<st;j++){rows.push({k:'cell'},{k:'line'},{k:'cell'})}
  return {W,rows,A,B,Lb,Ld,ex,div:1,sh}}
-function setupHm(h){const c=$('#mc'),w=$('#memow');if(!c)return;const L=hmLayout(h);
- MEMO=makeSketch(c,{lw:()=>Math.max(3,L.cs/15),
-  resize(){const ww=c.parentNode.clientWidth-12;L.cs=Math.min(ww>600?76:58,(ww-16)/L.W);let y=10;for(const r of L.rows){r.y=y;y+=r.k==='line'?L.cs*.22:L.cs*(r.h||1)}L.x0=(ww-L.cs*L.W)/2;c.style.height=Math.ceil(y+10)+'px'},
+function setupHm(h,c0,maxH){const c=c0||$('#mc');if(!c)return null;const L=hmLayout(h),U=L.rows.reduce((t,r)=>t+(r.k==='line'?.22:(r.h||1)),0);
+ const sk=makeSketch(c,{lw:()=>Math.max(3,L.cs/15),
+  resize(){const ww=c.parentNode.clientWidth-12;L.cs=Math.min(ww>600?76:58,(ww-16)/L.W,maxH?Math.max(18,(maxH()-20)/U):1e9);let y=10;for(const r of L.rows){r.y=y;y+=r.k==='line'?L.cs*.22:L.cs*(r.h||1)}L.x0=(ww-L.cs*L.W)/2;c.style.height=Math.ceil(y+10)+'px'},
   bg(g){const cs=L.cs,x0=L.x0,W=L.W,ink='#111827';g.save();g.textAlign='center';g.textBaseline='middle';g.font=`700 ${cs*.66}px "Zen Kaku Gothic New",sans-serif`;
    const cell=(i,y,ty)=>{g.strokeStyle=ty==='q'?'#f59e0b':ty==='ans'?'rgba(245,158,11,.75)':'rgba(148,163,184,.55)';g.lineWidth=ty?2:1.3;g.setLineDash(ty?[]:[4,4]);if(ty){g.fillStyle='rgba(255,196,0,.14)';g.fillRect(x0+i*cs+3,y+3,cs-6,cs-6)}g.strokeRect(x0+i*cs+3,y+3,cs-6,cs-6);g.setLineDash([])};
    const num=(D,end,y)=>{const t=D.d;g.fillStyle=ink;for(let i=0;i<t.length;i++)g.fillText(t[i],x0+(end-t.length+i+.5)*cs,y+cs*.56);if(D.f){const k=end-D.f;g.beginPath();g.arc(x0+k*cs,y+cs*.86,Math.max(2.2,cs*.06),0,7);g.fill()}};
@@ -3594,7 +3594,9 @@ function setupHm(h){const c=$('#mc'),w=$('#memow');if(!c)return;const L=hmLayout
      if(r.k==='cell')for(let i=s-1;i<W;i++)cell(i,r.y,'');
      if(r.k==='line')hl(s-1,W,r.y+cs*.11)}}
    g.restore()}});
- MEMO.L=L}
+ sk.L=L;if(!c0)MEMO=sk;return sk}
+/* テスト（バトル）の メモ：ひっさんの 問題は ひっさんの 形、ほかは ます目の メモ */
+function memoFor(c,p,maxH){const h=hmOf(p);return h?setupHm(h,c,maxH):makeSketch(c,{lw:()=>3.5})}
 
 function setupMemo(){const c=$('#mc');MEMO=c?makeSketch(c,{lw:()=>3.5}):null}
 /* vertical paper: answer row cells are read one digit per column; everything else is free memo (くりあがり etc.) */
@@ -3826,7 +3828,7 @@ function parent(){
 }
 
 /* ---------- battle (battle.js) ---------- */
-const battle=self.AtomBattle?self.AtomBattle({qh,okOf:(p,v,o)=>okOf(p,v,o),stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,fitLn,lnFsFor,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
+const battle=self.AtomBattle?self.AtomBattle({qh,memoFor,hmOf,okOf:(p,v,o)=>okOf(p,v,o),stageWin:i=>{const L=LV[i],s=S.lv[L.id]||(S.lv[L.id]={stars:0,best:0,plays:0}),N=pfNeed(L),b=s.pf||0;if(b<N)s.pf=b+1;save();const done=s.pf>=N,nx=done&&i+1<LV.length&&unlocked(i+1)?i+1:i;return{h:pfH(s.pf,N),done,left:N-s.pf,next:nx}},gr:()=>curGr(),esc,zOf,zMul,zTag,city:(k,r)=>{const g=curGr(),ks=[...k].filter(ch=>/[\u4e00-\u9fff]/.test(ch));return !ks.length||ks.every(ch=>(KJG[ch]||9)<=g)?esc(k):g<=2?esc(r):`<ruby>${esc(k)}<rt>${esc(r)}</rt></ruby>`},show,save,gen,lineHTML,fitLn,lnFsFor,LV,nextLevel,ecBy,mStat,addXP,S:()=>S,isNew:c=>NEWART.has(c.s),src:c=>`img/${NEWART.has(c.s)?'n':'m'}/${c.s.toLowerCase()}.webp`}):null;
 
 /* ---------- events ---------- */
 app.addEventListener('click',e=>{
