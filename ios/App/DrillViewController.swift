@@ -44,6 +44,15 @@ final class DrillViewController: UIViewController {
         let saved = store.load().flatMap { try? JSONEncoder().encode($0) }.flatMap { String(data: $0, encoding: .utf8) } ?? "null"
         user.addUserScript(WKUserScript(source: "window.__savedRecord=\(saved);",
                                         injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        #if DEBUG
+        if CommandLine.arguments.contains("-calm") {
+            // GitHubのMacには画面を速く描く部品がなく、バトルの動きだけで確認が止まる。「視差効果を減らす」と同じ見た目にする
+            user.addUserScript(WKUserScript(source: """
+                const s=document.createElement('style');s.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';
+                document.head.appendChild(s);
+                """, injectionTime: .atDocumentEnd, forMainFrameOnly: true))
+        }
+        #endif
 
         let web = WKWebView(frame: view.bounds, configuration: config)
         web.translatesAutoresizingMaskIntoConstraints = false

@@ -31,8 +31,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel }
-          - { name: ipad, device: iPad Pro 13-inch (M5), runner: macos-26-intel }
+          # 1つずつは 遅いので、画面の 写真と 動作の 確認を 分けて 同時に 動かす
+          - { name: iphone-shots, device: iPhone 17 Pro Max, runner: macos-26-intel, pick: '-only-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel, pick: '-skip-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: ipad-shots, device: iPad Pro 13-inch (M5), runner: macos-26-intel, pick: '-only-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: ipad, device: iPad Pro 13-inch (M5), runner: macos-26-intel, pick: '-skip-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
     steps:
       - uses: actions/checkout@v4
       - name: アプリに 入れる ファイルを 作る
@@ -44,7 +47,7 @@ jobs:
       - name: 組み立てと 動作の 確認
         run: |
           xcodebuild test -project ios/Elementia.xcodeproj -scheme Elementia \
-            -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -destination "platform=iOS Simulator,name=${{ matrix.device }}" ${{ matrix.pick }} \
             -resultBundlePath "$RUNNER_TEMP/r.xcresult" -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*App/|Test Case|TEST|\*\*" 
           exit "${PIPESTATUS[0]}"

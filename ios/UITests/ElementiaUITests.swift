@@ -5,7 +5,7 @@ final class ElementiaUITests: XCTestCase {
 
     private func launch(_ args: [String], demo: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = args
+        app.launchArguments = args + ["-calm"]
         if let demo { app.launchEnvironment["DEMO_RECORD"] = demo }
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 60))
@@ -33,7 +33,7 @@ final class ElementiaUITests: XCTestCase {
     }
 
     private func openParent(_ app: XCUIApplication) {
-        let gate = button(app, "おうちの方へ")
+        let gate = button(app, "おうちの")
         XCTAssertTrue(gate.waitForExistence(timeout: 60))
         scrollTo(app, gate)
         gate.tap()
@@ -74,7 +74,7 @@ final class ElementiaUITests: XCTestCase {
 
         app = launch(["-loseWebStorage"])
         openParent(app)
-        XCTAssertFalse(text(app, "まだありません").exists, "控えから戻っていない")
+        XCTAssertFalse(text(app, "まだ記録がありません").exists, "控えから戻っていない")
     }
 
     /// ストアにのせる画面写真。見本の記録を入れて、実際の画面をとる
@@ -149,7 +149,7 @@ final class ElementiaUITests: XCTestCase {
     }
 
     private func openTest(_ app: XCUIApplication) {
-        let test = button(app, "1がっきまつ")
+        let test = button(app, "1学期まつ")
         XCTAssertTrue(test.waitForExistence(timeout: 60))
         scrollTo(app, test)
         test.tap()
@@ -172,7 +172,7 @@ final class ElementiaUITests: XCTestCase {
         let start = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "かいし", "開始")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 20))
         start.tap()
-        let ok = button(app, "わかった")          // はじめての単元だけ、考え方が先に出る
+        let ok = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "わかった", "分かった")).firstMatch          // はじめての単元だけ、考え方が先に出る
         if ok.waitForExistence(timeout: 5) { shot("check-hint"); scrollTo(app, ok); ok.tap() }
         sleep(2)
         shot("check-drill")
