@@ -606,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798683696"></script>
+<script src="battle.js?v=1798683851"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1801,7 +1801,7 @@ function foeBox(f,left,big){if(!f)return '';const L=Array.isArray(f)?f:[f],ul=L[
 const grYear=gr=>tests(gr).find(t=>t.year),grClr=gr=>{const t=grYear(gr);return !!(t&&tDone(t))};
 function gSkip(gr){if(!(gr<S.set.grade))return '';const t=grYear(gr);if(!t)return '';
  if(grClr(gr))return `<div class="gskip ok"><b>${gr}ねんせい クリア！</b><p>がくねんまつ テストに ごうかく したよ。にがてな ところが あったら、すきな たんげんで れんしゅう できるよ。</p></div>`;
- return `<div class="gskip"><b>${gr}ねんせいは、がくねんまつ テストに ごうかく すれば クリア！</b><p>${S.set.grade}ねんせいの きみは、${gr}ねんせいの たんげんを ぜんぶ やらなくても いいよ。テストで まちがえた ところは、その たんげんを れんしゅうしてから もう いちど ちょうせん しよう。</p><button class="pri" data-test="${t.id}">テストに ちょうせん</button></div>`}
+ return `<div class="gskip"><b>${gr}ねんせいは、がくねんまつ テストに ごうかく すれば クリア！</b><p>${S.set.grade>6?'ぜんがくねん モードでは、':S.set.grade+'ねんせいの きみは、'}${gr}ねんせいの たんげんを ぜんぶ やらなくても いいよ。テストで まちがえた ところは、その たんげんを れんしゅうしてから もう いちど ちょうせん しよう。</p><button class="pri" data-test="${t.id}">テストに ちょうせん</button></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
@@ -2761,10 +2761,10 @@ function kjFor(v){if(v==='gate'||v==='parent')return 6;if(kjNext!=null){const g=
  if(D&&['drill','mark','kai','result','reward'].includes(v)){if(D.lv==='test'){const t=D.test&&testById(D.test.id);if(t)return t.gr}else{const L=typeof D.lv==='number'?LV[D.lv]:lvById(D.lv);if(L)return L.gr}}
  return homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))}
 function show(v,html){view=v;clearInterval(tick);kjGr=kjFor(v);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
-function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=S.set.grade&&!mastered(i))cur=i});return cur<0?last:cur}
+function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=(S.set.grade>6?1:S.set.grade)&&!mastered(i))cur=i});return cur<0?last:cur}
 function home(){
  tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
- if(homeGr===null)homeGr=Math.min(6,Math.max(1,S.set.grade));
+ if(homeGr===null)homeGr=S.set.grade>6?1:Math.min(6,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
  const shw=[...new Set([...S.party,...Object.keys(S.mon||{}),'Fe','Au','U','Ne','C'])].map(ecBy).filter(c=>c&&NEWART.has(c.s)).slice(0,4);
  const mimg=(c,k)=>`<img class="hxm hxm${k}" src="img/n/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}">`;
@@ -3845,7 +3845,7 @@ function parent(){
  <ul class="nlist">${GR.filter(g=>g<=S.set.grade).flatMap(tests).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>
  <h2>設定</h2>
  <div class="set">
-  <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}</select></label>
+  <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます。「全学年」は1〜6年のすべての単元とテストに取り組めます。中学生の復習などに）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}<option value="7" ${S.set.grade>6?'selected':''}>全学年（1〜6年）</option></select></label>
   <label>コース（受験コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます。つるかめ算・旅人算などの問題は受験コースだけに出ます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>受験コース</option></select></label>
   <label>ステージ合格に必要な☆の数（全問正解か、直しまでできたら☆1つ。多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・受験 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
   <label>直しの前に、まちがえた問題の正しい答えと考え方を1問ずつ見せる<select id="sKai"><option value="1" ${KAI()?'selected':''}>見せる</option><option value="0" ${!KAI()?'selected':''}>見せない（すぐに直しを始める）</option></select></label>
