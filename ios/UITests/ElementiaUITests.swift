@@ -85,26 +85,66 @@ final class ElementiaUITests: XCTestCase {
             sleep(3)
             return app
         }
+        // 「教育」だけに出すので、学年のタブや保護者のページは写さない
         var app = fresh()
-        shot("store-1-home")
-        startFirstSet(app)
-        shot("store-2-drill")
-        app = fresh()
         let battle = button(app, "をといてこうげき")
         scrollTo(app, battle)
         battle.tap()
         sleep(4)
-        shot("store-3-battle")
+        shot("store-1-battle")
+        app = fresh()
+        startFirstSet(app)
+        shot("store-2-drill")
+        app = fresh()
+        let web = app.webViews.firstMatch, tab = button(app, "3年生")
+        for _ in 0..<12 where tab.exists && tab.frame.maxY > web.frame.minY + 60 {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+                .press(forDuration: 0.1, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)),
+                       withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        sleep(1)
+        shot("store-3-units")
+        app = fresh()
+        openTest(app)
+        shot("store-4-test")
         app = fresh()
         let monsters = button(app, "モンスター")
         scrollTo(app, monsters)
         monsters.tap()
         sleep(3)
-        shot("store-4-monsters")
-        app = fresh()
-        openParent(app)
-        sleep(2)
-        shot("store-5-parent")
+        shot("store-5-monsters")
+    }
+
+    /// テストの途中でメモを開いて書き、閉じても問題がそのまま続く
+    func test4_TestMemo() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord())
+        openTest(app)
+        button(app, "メモ").tap()
+        let close = button(app, "とじる")
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "メモが開かない")
+        let web = app.webViews.firstMatch
+        web.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3))
+            .press(forDuration: 0.05, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5)))
+        shot("check-memo")
+        close.tap()
+        XCTAssertTrue(button(app, "こうげき").waitForExistence(timeout: 10))
+        XCTAssertFalse(button(app, "とじる").isHittable, "メモが閉じない")
+    }
+
+    private func openTest(_ app: XCUIApplication) {
+        let test = button(app, "1がっきまつ")
+        XCTAssertTrue(test.waitForExistence(timeout: 60))
+        scrollTo(app, test)
+        test.tap()
+        for name in ["ちょうせん", "このなかまで"] {
+            let b = button(app, name)
+            XCTAssertTrue(b.waitForExistence(timeout: 20))
+            sleep(1)
+            scrollTo(app, b)
+            b.tap()
+        }
+        XCTAssertTrue(button(app, "メモ").waitForExistence(timeout: 20))
+        sleep(4)
     }
 
     private func startFirstSet(_ app: XCUIApplication) {
