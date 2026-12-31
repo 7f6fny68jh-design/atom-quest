@@ -30,7 +30,12 @@ final class ElementiaUITests: XCTestCase {
     }
 
     private func scrollTo(_ app: XCUIApplication, _ e: XCUIElement) {
-        for _ in 0..<40 where !e.isHittable { app.swipeUp(velocity: .fast) }
+        // 遠いうちは速く、近づいたらゆっくり動かす。通りすぎたら、もどる
+        for _ in 0..<40 where !e.isHittable {
+            let screen = app.frame, y = e.frame.midY
+            if y < screen.midY { app.swipeDown(velocity: .slow) }
+            else { app.swipeUp(velocity: y > screen.maxY + screen.height ? .fast : .slow) }
+        }
         XCTAssertTrue(e.isHittable, "見える所に来ない: \(e)")
     }
 
