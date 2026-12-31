@@ -45,7 +45,8 @@ final class ElementiaUITests: XCTestCase {
 
     func test1_ParentPageHasPolicyAndExport() {
         let app = launch(["-resetRecord"])
-        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 60))
+        // 組み立て直後の最初の起動だけ、画面が出るまでに1分をこえることがある
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 240))
         shot("check-home")
         openParent(app)
         shot("check-parent")

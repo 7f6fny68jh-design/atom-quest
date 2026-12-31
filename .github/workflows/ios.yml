@@ -25,14 +25,14 @@ concurrency:
 jobs:
   check:
     if: ${{ !inputs.upload }}
-    runs-on: ${{ matrix.runner }}   # Macは 混んでいて 割り当てられない ことが あるので、種類を 分ける
+    runs-on: ${{ matrix.runner }}   # Macは 混んでいて 割り当てられない ことが あるので、いちばん 空いている 種類を 使う
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
           - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel }
-          - { name: ipad, device: iPad Pro 13-inch (M5), runner: xcode-27 }
+          - { name: ipad, device: iPad Pro 13-inch (M5), runner: macos-26-intel }
     steps:
       - uses: actions/checkout@v4
       - name: アプリに 入れる ファイルを 作る
