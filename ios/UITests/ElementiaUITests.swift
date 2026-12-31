@@ -9,6 +9,8 @@ final class ElementiaUITests: XCTestCase {
         if let demo { app.launchEnvironment["DEMO_RECORD"] = demo }
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 60))
+        // 組み立て直後の最初の起動だけ、画面が出るまでに1分をこえることがある
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 240))
         return app
     }
 
@@ -45,8 +47,6 @@ final class ElementiaUITests: XCTestCase {
 
     func test1_ParentPageHasPolicyAndExport() {
         let app = launch(["-resetRecord"])
-        // 組み立て直後の最初の起動だけ、画面が出るまでに1分をこえることがある
-        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 240))
         shot("check-home")
         openParent(app)
         shot("check-parent")
@@ -64,17 +64,25 @@ final class ElementiaUITests: XCTestCase {
         shot("check-share")
     }
 
-    /// 練習を始めた記録が、Webの保存場所が消えても控えから戻る
+    /// 画面で変えた内容が、Webの保存場所が消えても控えから戻る。
+    /// 「すべてのステージを選べる」にすると、閉じたステージ（「…あつめると ひらくよ」）が無くなることで見分ける
     func test2_RecordSurvivesLostWebStorage() {
         var app = launch(["-resetRecord"])
-        startFirstSet(app)
+        XCTAssertTrue(button(app, "あつめると").waitForExistence(timeout: 10), "始めから、すべて開いている")
+        openParent(app)
+        let all = text(app, "すべてのステージを選べる")
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        scrollTo(app, all)
+        all.tap()
+        button(app, "ホームへ").tap()
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 20))
+        XCTAssertFalse(button(app, "あつめると").exists, "設定が変わっていない")
         XCUIDevice.shared.press(.home)
         sleep(2)
         app.terminate()
 
         app = launch(["-loseWebStorage"])
-        openParent(app)
-        XCTAssertFalse(text(app, "まだ記録がありません").exists, "控えから戻っていない")
+        XCTAssertFalse(button(app, "あつめると").exists, "控えから戻っていない")
     }
 
     /// ストアにのせる画面写真。見本の記録を入れて、実際の画面をとる
