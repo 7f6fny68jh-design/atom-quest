@@ -72,7 +72,11 @@ final class DrillViewController: UIViewController {
     private func share(name: String, text: String, reply: @escaping (Any?, String?) -> Void) {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent((name as NSString).lastPathComponent)
         do { try Data(text.utf8).write(to: file, options: .atomic) } catch { return reply(nil, "write") }
-        let sheet = UIActivityViewController(activityItems: [file], applicationActivities: nil)
+        present(share: file, reply: reply)
+    }
+
+    private func present(share item: Any, reply: @escaping (Any?, String?) -> Void) {
+        let sheet = UIActivityViewController(activityItems: [item], applicationActivities: nil)
         sheet.popoverPresentationController?.sourceView = view
         sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
         sheet.popoverPresentationController?.permittedArrowDirections = []
@@ -92,6 +96,9 @@ extension DrillViewController: WKScriptMessageHandlerWithReply {
         case "share":
             guard let name = body["name"] as? String, let text = body["text"] as? String else { return replyHandler(nil, "bad") }
             share(name: name, text: text, reply: replyHandler)
+        case "shareText":
+            guard let text = body["text"] as? String, !text.isEmpty else { return replyHandler(nil, "bad") }
+            present(share: text, reply: replyHandler)
         case "haptic":
             let good = body["good"] as? Bool ?? true
             UINotificationFeedbackGenerator().notificationOccurred(good ? .success : .warning)
