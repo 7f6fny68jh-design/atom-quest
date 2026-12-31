@@ -606,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798683851"></script>
+<script src="battle.js?v=1798684197"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2762,7 +2762,7 @@ function kjFor(v){if(v==='gate'||v==='parent')return 6;if(kjNext!=null){const g=
  return homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))}
 function show(v,html){view=v;clearInterval(tick);kjGr=kjFor(v);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
 function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=(S.set.grade>6?1:S.set.grade)&&!mastered(i))cur=i});return cur<0?last:cur}
-function home(){
+function home(){if(window.__swNew){window.__swNew=false;location.reload();return}
  tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
  if(homeGr===null)homeGr=S.set.grade>6?1:Math.min(6,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
@@ -3963,6 +3963,8 @@ home();
 }catch(e){}})();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
+ /* 新しい 版が 入ったら、ホームに いる ときに 読みなおす（練習の とちゅうでは 読みなおさない） */
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;const hb=document.getElementById('homeBtn');if(hb&&hb.hidden)location.reload();else window.__swNew=true})}</script>
 </body>
 </html>
