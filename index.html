@@ -606,7 +606,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798682234"></script>
+<script src="battle.js?v=1798684197"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1456,11 +1456,17 @@ const ADD5={
  dd1:[.08,()=>UPDN(R(12,90),'÷',R(0,1))]
 };
 for(const L of LV){const m=ADD5[L.id];if(!m)continue;const [w,...fs]=m,f=L.f;L.f4=f;L.f=()=>RNG()<w?pick(fs)():f()}
+/* 見積もりの しかたを えらぶ 形（2026-12-31）：足りるか＝切り上げ、こえるか＝切り捨て。まえの f は f5 に のこす */
+let SG=true;
+const ADD6={
+ r1:[.12,()=>{const u=R(0,1),G=pick([500,1000]);for(;;){const v=[0,0,0].map(()=>R(G/10+5,G*.59));if(v.some(x=>x%100<8||x%100>92)||v.reduce((a,b)=>a+(u?Math.ceil(b/100):Math.floor(b/100))*100,0)!==G)continue;return CHO(`${v.join('円、')}円の 品物を 1つずつ 買います。代金が ${G}円${u?'で 足りるか':'以上に なるか'}どうかを、がい数で 確かめます。どのように 見積もると よい？`,['切り上げて 多めに','切り捨てて 少なめに'],u?'切り上げて 多めに':'切り捨てて 少なめに')}}]
+};
+for(const L of LV){const m=ADD6[L.id];if(!m)continue;const [w,...fs]=m,f=L.f;L.f5=f;L.f=()=>RNG()<w?pick(fs)():f()}
 /* xm:1 の 問題（つるかめ算・旅人算 など）は 受験コースだけに 出す。
    old：1=足す前の形 2=2026-12に 足す前の形 3=xm も そのまま 4=学校コースの 出し方 5=大小が 1つだけ（1〜5は 6年を 見なおす 前の 記録用）
-   6・7=6年を 見なおした ときの 形（6は xm も そのまま、7は 学校コースの 出し方。5年から 下は 見なおす 前） 8・9=全学年を 見なおした ときの 形（8は xm も そのまま、9は 学校コースの 出し方。かたよりを 直す前） 10・11=かたよりを 1回 直した ときの 形（10は xm も そのまま、11は 学校コースの 出し方） 12・13=対称の 図を ふやす 前の 形 14=いまの形で xm も そのまま 15=いまの形で 学校コースの 出し方 */
+   6・7=6年を 見なおした ときの 形（6は xm も そのまま、7は 学校コースの 出し方。5年から 下は 見なおす 前） 8・9=全学年を 見なおした ときの 形（8は xm も そのまま、9は 学校コースの 出し方。かたよりを 直す前） 10・11=かたよりを 1回 直した ときの 形（10は xm も そのまま、11は 学校コースの 出し方） 12・13=対称の 図を ふやす 前の 形 14・15=見積もりの しかたを えらぶ 形を 足す 前（14は xm も そのまま、15は 学校コースの 出し方） 16=いまの形で xm も そのまま 17=いまの形で 学校コースの 出し方 */
 let XFL=null;
-function gen(L,seed,old){RNG=mb(seed);XFL=[];BSOFF=old===5;V6=!old||old>5;NV=!old||old>7;BL=!old||old>9;BM=!old||old>11;SF=!old||old>13;let p;try{const f=old===1&&L.f0||old===2&&L.f1||!V6&&L.f2||!NV&&L.f3||!BL&&L.f4||L.f;do p=f();while(p.xm&&(old===4||old===7||old===9||old===11||old===13||old===15||!old&&!exam()))}finally{RNG=Math.random;BSOFF=false;V6=NV=BL=BM=SF=true}
+function gen(L,seed,old){RNG=mb(seed);XFL=[];BSOFF=old===5;V6=!old||old>5;NV=!old||old>7;BL=!old||old>9;BM=!old||old>11;SF=!old||old>13;SG=!old||old>15;let p;try{const f=old===1&&L.f0||old===2&&L.f1||!V6&&L.f2||!NV&&L.f3||!BL&&L.f4||!SG&&L.f5||L.f;do p=f();while(p.xm&&(old===4||old===7||old===9||old===11||old===13||old===15||old===17||!old&&!exam()))}finally{RNG=Math.random;BSOFF=false;V6=NV=BL=BM=SF=SG=true}
  if(XFL&&XFL.length)Object.defineProperty(p,'fl',{value:XFL,enumerable:false,configurable:true});XFL=null;if(p.a.some(x=>x%1))p.dec=true;p.seed=seed;p.lv=L.id;p.txt=(p.q?p.q+' ':'')+p.t;p.k=p.txt+'|'+p.a.join(',')+(p.w&&p.w.cho?p.w.op:'');if(p.q0)p.k0=p.q0+' '+p.t+'|'+p.a.join(',');p.big=!p.q&&!p.fig;return p}
 /* ---------- characters (original designs) ---------- */
 const EL={ほのお:'#ff5a1f',かみなり:'#ffc400',みず:'#1f9bff',こおり:'#38bdf8',かぜ:'#22c55e',だいち:'#b45309',かげ:'#7c3aed'};
@@ -1728,7 +1734,7 @@ const fmt=x=>typeof x==='number'?String(Math.round(x*1e6)/1e6):String(x);
 /* q0＝直す 前の 問題文。まえの 記録は k0 で 見つける */
 /* 問題の 文だけ 直した とき：おなじ seed・答え・数なら、まえの 記録を そのまま つかう（k は 記録の ものに そろえ、正解で 消えるように する） */
 const sameQ=(p,r)=>Array.isArray(r.a)&&p.a.join()===r.a.join()&&(String(r.txt||'').match(/[\d.]+/g)||[]).every(n=>p.txt.includes(n));
-function regen(r){const L=lvById(r.lv);if(r.seed!=null&&L){const p=gen(L,r.seed);if(p.k===r.k||!r.k)return p;const os=[14,15,12,13,10,11,8,9,6,7,3,4,5,L.f1&&2,L.f0&&1].filter(Boolean).map(v=>gen(L,r.seed,v)),o=os.find(x=>x.k===r.k);if(o)return o;const m=[p,...os].find(x=>x.k0===r.k)||[p,...os].find(x=>sameQ(x,r));if(m){m.k=r.k;return m}}
+function regen(r){const L=lvById(r.lv);if(r.seed!=null&&L){const p=gen(L,r.seed);if(p.k===r.k||!r.k)return p;const os=[16,17,14,15,12,13,10,11,8,9,6,7,3,4,5,L.f1&&2,L.f0&&1].filter(Boolean).map(v=>gen(L,r.seed,v)),o=os.find(x=>x.k===r.k);if(o)return o;const m=[p,...os].find(x=>x.k0===r.k)||[p,...os].find(x=>sameQ(x,r));if(m){m.k=r.k;return m}}
  if(r.q!=null&&typeof r.a==='number')return {t:r.q+' = □',a:[r.a],txt:r.q+' = □',k:r.q+' = □|'+r.a,lv:r.lv,big:true};
  return null}
 const unitFirst=i=>i===0||LV[i-1].u!==LV[i].u||LV[i-1].gr!==LV[i].gr;
@@ -1795,7 +1801,7 @@ function foeBox(f,left,big){if(!f)return '';const L=Array.isArray(f)?f:[f],ul=L[
 const grYear=gr=>tests(gr).find(t=>t.year),grClr=gr=>{const t=grYear(gr);return !!(t&&tDone(t))};
 function gSkip(gr){if(!(gr<S.set.grade))return '';const t=grYear(gr);if(!t)return '';
  if(grClr(gr))return `<div class="gskip ok"><b>${gr}ねんせい クリア！</b><p>がくねんまつ テストに ごうかく したよ。にがてな ところが あったら、すきな たんげんで れんしゅう できるよ。</p></div>`;
- return `<div class="gskip"><b>${gr}ねんせいは、がくねんまつ テストに ごうかく すれば クリア！</b><p>${S.set.grade}ねんせいの きみは、${gr}ねんせいの たんげんを ぜんぶ やらなくても いいよ。テストで まちがえた ところは、その たんげんを れんしゅうしてから もう いちど ちょうせん しよう。</p><button class="pri" data-test="${t.id}">テストに ちょうせん</button></div>`}
+ return `<div class="gskip"><b>${gr}ねんせいは、がくねんまつ テストに ごうかく すれば クリア！</b><p>${S.set.grade>6?'ぜんがくねん モードでは、':S.set.grade+'ねんせいの きみは、'}${gr}ねんせいの たんげんを ぜんぶ やらなくても いいよ。テストで まちがえた ところは、その たんげんを れんしゅうしてから もう いちど ちょうせん しよう。</p><button class="pri" data-test="${t.id}">テストに ちょうせん</button></div>`}
 function tCard(t){const done=tDone(t),av=tAvail(t),T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)==='rev').length;
  const mN=t.us.filter(k=>sStages(t,k).every(mastered)).length,f=tFoe(t);
  const st=done?'<b class="tok">ごうかく</b>':!av?(T.grand?'<b class="tgr">とばして すすめるよ</b>':`<b class="tlk">あと ${t.us.length-mN}${t.year?'がっき ぶん':'たんげん'} マスターで ちょうせん</b>`):rv?`<b class="trv">ふくしゅう ${rv}こ</b>`:okN?`<b class="tpr">${okN} / ${t.us.length} ごうかく</b>`:'<b class="tnw">ちょうせん できる！</b>';
@@ -2332,7 +2338,7 @@ const KG={
 '4|角の 大きさ':['角の 大きさは「度（°）」で 表すよ。','一直線は 180°、1回転は 360°。三角じょうぎの 角（30°・45°・60°・90°）を 組み合わせると いろいろな 角が できるよ。','180°より 大きい 角は、一直線の 180°と、それを こえた 部分に 分けて 考えよう。','例：一直線から 65°を ひくと 115°'],
 '4|小数の しくみ':['0.1を 10に 分けた 1つ分が 0.01だよ。0.01が 10こで 0.1、100こで 1に なるよ。','小数点を そろえて、たしたり ひいたり しよう。10倍すると 小数点が 右に 1つ うつるよ。','例：2.35 + 1.4 = 3.75'],
 '4|わり算の 筆算（2）':['2けたで わる ときは、商の 見当を つけるのが こつだよ。','わる数を 切りのいい 数（何十）と 見て 商を たて、大きすぎたら 1 小さく しよう。','わられる数と わる数を 同じ 数で わっても、商は 変わらないよ。600 ÷ 200 は、100の まとまりで 考えると 6 ÷ 2 と 同じだね。','例：192 ÷ 24 → 商を 9と 見当 → 24 × 9 = 216で 大きすぎる → 8に して 24 × 8 = 192'],
-'4|がい数':['がい数は「だいたいの 数」。四捨五入で 求めるよ。','求めたい 位の 1つ下の 数字が 0〜4なら 切りすて、5〜9なら 切り上げ。','答えの 見当を つける（見積もる）ときは、それぞれの 数を がい数に してから 計算するよ。524 + 173 → 500 + 200 = 700','例：3462 を 百の位まで → 3500'],
+'4|がい数':['がい数は「だいたいの 数」。四捨五入で 求めるよ。','求めたい 位の 1つ下の 数字が 0〜4なら 切りすて、5〜9なら 切り上げ。','答えの 見当を つける（見積もる）ときは、それぞれの 数を がい数に してから 計算するよ。524 + 173 → 500 + 200 = 700','お金が 足りるかを 確かめる ときは 切り上げて 多めに、ある 金がくを こえるかを 確かめる ときは 切り捨てて 少なめに 見積もるよ。','例：3462 を 百の位まで → 3500'],
 '4|計算の きまり':['（ ）の 中を 先に、次に × と ÷、最後に + と − を 計算するよ。','25 × 4 = 100 の ように、切りのいい 数を 作ると 計算が 楽に なるよ。','かける数や かけられる数を 分けて 計算しても、答えは 同じ。102 × 5 なら、100 × 5 と 2 × 5 を 合わせるよ。','98 × 5 は、100こ分の 100 × 5 から、多すぎた 2こ分の 2 × 5 を ひくよ。','同じ 数を かけて いる ときは、まとめられるよ。51 × 3 + 49 × 3 = (51 + 49) × 3。','例：8 × (25 − 5) = 8 × 20 = 160'],
 '4|面積':['面積は、1辺 1cmの 正方形（1cm²）が いくつ分かで 表すよ。','長方形の 面積 = たて × 横。正方形の 面積 = 1辺 × 1辺。','例：たて 3cm、横 5cm → 15cm²'],
 '4|小数の かけ算・わり算':['3.6 × 7 は、3.6を 10倍して 36 × 7 = 252。10倍した 分、答えを 10で わって 25.2。だから 小数点が ないものと して 計算し、最後に 小数点を うつよ。','小数 ÷ 整数は、わられる数の 小数点に そろえて 商の 小数点を うつよ。','454 × 8 = 3632 なら、45.4 × 8 は その 10分の1で 363.2だよ。','例：2.4 × 3 = 7.2'],
@@ -2585,7 +2591,8 @@ const KGX={
 '4|がい数':[
  '3462 を 百の位までの がい数に → 約 3500',
  '3462 → 十の位の 6 は 5〜9 → 切り上げ → 3500、3421 → 2 は 0〜4 → 切りすて → 3400',
- '524 + 173 → 500 + 200 = 700'],
+ '524 + 173 → 500 + 200 = 700',
+ '218円と 346円 → 足りるか：300 + 400 = 700、500円を こえるか：200 + 300 = 500'],
 '4|計算の きまり':[
  '8 × (25 − 5) = 8 × 20 = 160、2 + 3 × 4 = 2 + 12 = 14',
  '25 × 7 × 4 = 25 × 4 × 7 = 100 × 7 = 700',
@@ -2754,10 +2761,10 @@ function kjFor(v){if(v==='gate'||v==='parent')return 6;if(kjNext!=null){const g=
  if(D&&['drill','mark','kai','result','reward'].includes(v)){if(D.lv==='test'){const t=D.test&&testById(D.test.id);if(t)return t.gr}else{const L=typeof D.lv==='number'?LV[D.lv]:lvById(D.lv);if(L)return L.gr}}
  return homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))}
 function show(v,html){view=v;clearInterval(tick);kjGr=kjFor(v);app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
-function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=S.set.grade&&!mastered(i))cur=i});return cur<0?last:cur}
-function home(){
+function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=(S.set.grade>6?1:S.set.grade)&&!mastered(i))cur=i});return cur<0?last:cur}
+function home(){if(window.__swNew){window.__swNew=false;location.reload();return}
  tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
- if(homeGr===null)homeGr=Math.min(6,Math.max(1,S.set.grade));
+ if(homeGr===null)homeGr=S.set.grade>6?1:Math.min(6,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
  const shw=[...new Set([...S.party,...Object.keys(S.mon||{}),'Fe','Au','U','Ne','C'])].map(ecBy).filter(c=>c&&NEWART.has(c.s)).slice(0,4);
  const mimg=(c,k)=>`<img class="hxm hxm${k}" src="img/n/${c.s.toLowerCase()}.webp" alt="${esc(c.m)}">`;
@@ -2813,6 +2820,9 @@ let strokes=[],cur=null,penSeen=false,recT=null,inMode=S.set.input,cv,ctx,dpr=1,
 const curP=()=>D.mode==='fix'?D.fq[D.fi]:D.items[D.i];
 /* なおし：まちがえた 問題を もう一度 → おなじ 形で 数の ちがう 類題を 5問 */
 const RUI=()=>{const n=+S.set.rui;return n>=0&&n<=10?n:5};
+/* 向きが 反対の 問題（切り上げと 切り捨て、大きいと 小さい など）を 同じ なかまと みる */
+const KATD=[['切り上げ','切り捨て'],['多め','少なめ'],['で 足りるか','以上に なるか'],['おおき','ちいさ'],['大き','小さ'],['おおい','すくない'],['多い','少ない'],['ながい','みじかい'],['長い','短い'],['たかい','ひくい'],['高い','低い'],['ふえ','へ'],['上が','下が'],['はやい','おそい'],['速い','おそい'],['ひろい','せまい'],['おもい','かるい'],['重い','かるい'],['まえ','うしろ']];
+const kataD=p=>KATD.reduce((t,[a,b])=>t.split(a).join('◇').split(b).join('◇'),kata(p));
 const kataT=p=>p.txt.replace(KATX,'○').replace(/\d+(\.\d+)?/g,m=>m==='0'?'z':m==='1'?'i':'n'+m.replace(/\..*/,'').length+(m.includes('.')?'.'+m.split('.')[1].length:''));
 /* 類題の 数：問題文・図の 数を ぜんぶ とり出す */
 function ruiNum(p){return [...((p.t||'')+' '+(p.q||'')+' '+[...(p.fig||'').matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map(m=>m[1]).join(' ')).matchAll(/\d+(?:\.\d+)?/g)].map(m=>m[0])}
@@ -2833,10 +2843,12 @@ function ruiRelabel(q,p){try{
 }catch(e){}}
 function ruiOf(p){const L=lvById(p.lv);if(!L)return [];const k0=kata(p),t0=kataT(p),ks=new Set([p.k]),out=[];
  /* 数と 文字の あたえ方を かえる：もとの 問題と 同じ 数は、どの 問題にも 出る きまった 数（180度 など）だけに する */
- const pool=[];for(let t=0;t<600&&pool.length<160;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(kata(q)===k0||kataT(q)===t0)pool.push(q)}
+ const pool=[],opp=[],d0=kataD(p);for(let t=0;t<600&&pool.length<160;t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(kata(q)===k0||kataT(q)===t0)pool.push(q);else if(kataD(q)===d0&&!opp.some(x=>x.k===q.k))opp.push(q)}
  const n0=ruiNum(p),C=new Set(n0.filter(x=>pool.length>=6&&pool.filter(q=>kata(q)===k0).every(q=>ruiNum(q).includes(x)))),a0=p.a.join(',')+(p.w&&p.w.cho?'|'+p.w.op:'');
  const fresh=q=>ruiNum(q).every(x=>C.has(x)||!n0.includes(x))&&(q.a.join(',')+(q.w&&q.w.cho?'|'+q.w.op:''))!==a0;
  const take=q=>{if(out.length>=RUI()||ks.has(q.k))return;ks.add(q.k);q.rui=true;out.push(q)};
+ /* 向きが 反対の 問題が ある ときは、半分を 反対の 向きに する（切り捨てばかりに ならないように） */
+ const op=opp.filter(fresh).slice(0,RUI()>>1);op.forEach(take);
  pool.filter(q=>kataT(q)===t0&&fresh(q)).forEach(take);
  pool.filter(q=>kata(q)===k0&&fresh(q)).forEach(take);
  const sh=q=>ruiNum(q).filter(x=>!C.has(x)&&n0.includes(x)).length;
@@ -2844,6 +2856,7 @@ function ruiOf(p){const L=lvById(p.lv);if(!L)return [];const k0=kata(p),t0=kataT
  pool.filter(q=>kata(q)===k0).sort((x,y)=>sh(x)-sh(y)).forEach(take);
  for(let t=0;t<300&&out.length<RUI();t++){const q=gen(L,Math.floor(Math.random()*2147483647));if(kata(q)===k0)take(q)}
  for(let t=0;t<200&&out.length<RUI();t++)take(gen(L,Math.floor(Math.random()*2147483647)));
+ if(op.length){const n=op.length,b=out.splice(0,n),c=out.splice(0);while(b.length||c.length){if(c.length)out.push(c.shift());if(b.length)out.push(b.shift())}}
  out.forEach(q=>ruiRelabel(q,p));return out}
 /* 図を つくった ときの 数を のこす（とき方で つかう） */
 ['dialF','barF','lineF','lineG','flineF','table2F','xyT','bandF','pieF','netF','symLF','lsymF','psymF','psym6F','simF','simQF','mapF','tallyF','picF','propG','ltG','histF','freqF','clockF','angF','raF','areaF','paraF','triSideF','circleF','cubeF','boxLF','boxF','prNF','cong4F','ellF','numTF','rowF','bundF','gridTF','masuF','shadeF','tapesF','cmpF','areaCmpF','arrF','axG','ballsF','band2F','baseAreaF','circ2F','circF','clk3F','congF','congPF','coordF','curveG','cylF','cylNF','dotF','dotsF','extF','fbarF','fracF','fracPickF','gridPF','isoF','landF','line2G','linesF','netPF','nets3F','origF','paraLF','polyF','pondF','posF','prismF','protF','qdF','quadF','rectAreaF','rectLF','routeF','rulerF','semiF','shapesF','shp3F','sorobanF','sqF','symShapeF','tabF','tileF','tri3F','triAngF','triNF','triPrismF'].forEach(n=>{try{const f=eval(n);if(typeof f!=='function')return;const g=function(...a){if(XFL)XFL.push({n,a});return f.apply(this,a)};eval(n+'=g')}catch(e){}});
@@ -3034,6 +3047,8 @@ function Xnum(p,g){const t=(p.t.split('\n')[0]+' '+(p.q||'')).replace(/\u3000/g,
  if((m=t.match(/(\d+(?:\.\d+)?)(億|万|兆)? ?を (\d+)倍(?:した|すると)/))&&A.length===1){const k=+m[3],n=String(k).length-1;L.push(k===10||k===100||k===1000?`${k}倍 すると、くらいが ${n}つ 上がる（${XW(g,'小数点','しょうすうてん')}は 右へ ${n}けた うごく）`:`${m[1]} × ${k}`);L.push(`${m[1]}${m[2]||''} → ${fmt(A[0])}${m[2]&&/□(億|万|兆)/.test(t)?m[2]:''}`);return {L,v:A}}
  if((m=t.match(/(\d+(?:\.\d+)?)(億|万|兆)? ?を \[1\/(\d+)\]に/))&&A.length===1){const k=+m[3],n=String(k).length-1;L.push(`[1/${k}]に すると、くらいが ${n}つ 下がる（${XW(g,'小数点','しょうすうてん')}は 左へ ${n}けた うごく）`);L.push(`${m[1]}${m[2]||''} → ${fmt(A[0])}${m[2]&&/□(億|万|兆)/.test(t)?m[2]:''}`);return {L,v:A}}
  if((m=t.match(/(\d+(?:\.\d+)?) ?の \[1\/(\d+)\]は □/))&&A.length===1){const k=+m[2],n=String(k).length-1;L.push(`[1/${k}]は、くらいが ${n}つ 下がる`);L.push(`${m[1]} → ${fmt(A[0])}`);return {L,v:A}}
+ if(/円の 品物を 1つずつ 買います/.test(t)&&(m=t.match(/切り(上げ|捨て)て 百の位まで|代金が (\d+)円(で 足りる|以上に なる)か/))){const u=m[1]==='上げ'||m[3]==='で 足りる',xs=t.split('円の 品物')[0].match(/\d+/g).map(Number),ys=xs.map(x=>(u?Math.ceil(x/100):Math.floor(x/100))*100),S=ys.reduce((a,b)=>a+b,0);L.push(`百の位までに ${u?'切り上げる':'切り捨てる'}と、${xs.map((x,i)=>`${x} → ${ys[i]}`).join('、')}`,`${ys.join(' + ')} = ${S}`);if(m[1]){L.push(u?`どれも 多めに 見たので、本当の 代金は ${S}円より 安い`:`どれも 少なめに 見たので、本当の 代金は ${S}円より 高い`);return {L,v:[S]}}
+  L.push(u?`多めに 見ても ${S}円だから、かならず ${m[2]}円で 足りる`:`少なめに 見ても ${S}円だから、かならず ${m[2]}円以上に なる`,`だから ${p.w.op} 見積もる`);return {L,v:'ok'}}
  if((m=t.match(/(\d+)を 四捨五入して (.+?)の がい数/))&&A.length===1){const n=m[1],tg=m[2];let k;if(m=tg.match(/上から(\d)けた/))k=n.length-+m[1];else{const P={'十の位':1,'百の位':2,'千の位':3,'一万の位':4,'十万の位':5};const w=Object.keys(P).find(x=>tg.includes(x));if(!w)return null;k=P[w]+(tg.includes('までの')?0:0)}if(k<1)return null;
   const d=+n[n.length-k];L.push(`${tg.replace(/まで$/,'')}までに する ときは、その 1つ 下の くらい（${XplN(g,k-1)}）を 見る`);L.push(`${XplN(g,k-1)}は ${d} → ${d>=5?'5 いじょう なので 切り上げ':'4 いか なので 切り捨て'}`);L.push(`だから ${A[0]}`);return {L,v:A}}
  if((m=t.match(/(\d+)と (\d+)の 最小公倍数/))&&A.length===1){const a=+m[1],b=+m[2],ms=[];for(let x=b;x<=A[0];x+=b)ms.push(x);L.push(`${b} の 倍数：${ms.slice(0,6).join('、')}${ms.length>6?'…':''}`);L.push(`この 中で ${a} で わりきれる いちばん 小さい 数は ${A[0]}`);return {L,v:A}}
@@ -3830,7 +3845,7 @@ function parent(){
  <ul class="nlist">${GR.filter(g=>g<=S.set.grade).flatMap(tests).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>
  <h2>設定</h2>
  <div class="set">
-  <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}</select></label>
+  <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます。「全学年」は1〜6年のすべての単元とテストに取り組めます。中学生の復習などに）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}<option value="7" ${S.set.grade>6?'selected':''}>全学年（1〜6年）</option></select></label>
   <label>コース（受験コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます。つるかめ算・旅人算などの問題は受験コースだけに出ます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>受験コース</option></select></label>
   <label>ステージ合格に必要な☆の数（全問正解か、直しまでできたら☆1つ。多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・受験 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
   <label>直しの前に、まちがえた問題の正しい答えと考え方を1問ずつ見せる<select id="sKai"><option value="1" ${KAI()?'selected':''}>見せる</option><option value="0" ${!KAI()?'selected':''}>見せない（すぐに直しを始める）</option></select></label>
@@ -3948,6 +3963,8 @@ home();
 }catch(e){}})();
 }
 </script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{}));
+ /* 新しい 版が 入ったら、ホームに いる ときに 読みなおす（練習の とちゅうでは 読みなおさない） */
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;const hb=document.getElementById('homeBtn');if(hb&&hb.hidden)location.reload();else window.__swNew=true})}</script>
 </body>
 </html>
