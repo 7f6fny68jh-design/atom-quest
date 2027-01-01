@@ -175,6 +175,26 @@ final class ElementiaUITests: XCTestCase {
         XCTAssertFalse(button(app, "コピーする").isHittable, "共有できず、コピーの形になった")
     }
 
+    /// 「考え方」の動く説明が出て、次の場面へ進み、ホームへもどれる
+    func test7_HintAnimation() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord())
+        let hint = button(app, "考え方")
+        XCTAssertTrue(hint.waitForExistence(timeout: 20))
+        scrollTo(app, hint)
+        hint.tap()
+        let next = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@", "つぎの", "次の")).firstMatch
+        XCTAssertTrue(next.waitForExistence(timeout: 20), "動く説明が出ない")
+        scrollTo(app, next)
+        shot("check-kangae-1")
+        for _ in 0..<2 { next.tap(); sleep(2) }
+        shot("check-kangae-2")
+        app.swipeUp(velocity: .slow)
+        sleep(1)
+        shot("check-kangae-points")
+        button(app, "ホームへ").tap()
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 20))
+    }
+
     private func openTest(_ app: XCUIApplication) {
         let test = button(app, "1学期まつ")
         XCTAssertTrue(test.waitForExistence(timeout: 60))
