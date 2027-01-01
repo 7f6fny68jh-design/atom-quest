@@ -25,26 +25,35 @@ concurrency:
 jobs:
   check:
     if: ${{ !inputs.upload }}
-    runs-on: ${{ matrix.runner }}   # Macは 混んでいて 割り当てられない ことが あるので、種類を 分ける
+    runs-on: ${{ matrix.runner }}   # Macは 混んでいて 割り当てられない ことが あるので、いちばん 空いている 種類を 使う
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel }
-          - { name: ipad, device: iPad Pro 13-inch (M5), runner: xcode-27 }
+          # 1つずつは 遅いので、画面の 写真と 動作の 確認を 分けて 同時に 動かす
+          - { name: iphone-shots, device: iPhone 17 Pro Max, runner: macos-26-intel, pick: '-only-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: iphone, device: iPhone 17 Pro Max, runner: macos-26-intel, pick: '-skip-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: ipad-shots, device: iPad Pro 13-inch (M5), runner: macos-26-intel, pick: '-only-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
+          - { name: ipad, device: iPad Pro 13-inch (M5), runner: macos-26-intel, pick: '-skip-testing:ElementiaUITests/ElementiaUITests/test3_StoreScreenshots' }
     steps:
       - uses: actions/checkout@v4
       - name: アプリに 入れる ファイルを 作る
         run: |
           python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q fonttools brotli
           "$RUNNER_TEMP/venv/bin/python" ios/scripts/prepare_web.py
-          command -v xcodegen >/dev/null || brew install -q xcodegen
-          cd ios && xcodegen generate
+          ios/scripts/xcodegen.sh
+      - name: シミュレーターを 起動して おく
+        run: |   # 用意が できる 前に 確認を 始めると「端末が ない」と 止まるので、出てくるまで 待つ
+          find_id() { xcrun simctl list devices available -j | jq -r --arg n "${{ matrix.device }}" '[.devices[][]|select(.name==$n)][0].udid // empty'; }
+          for i in $(seq 30); do ID="$(find_id)"; [ -n "$ID" ] && break; sleep 10; done
+          [ -n "$ID" ] || { xcrun simctl list runtimes; echo "::error::${{ matrix.device }} が 見つからない"; exit 1; }
+          xcrun simctl bootstatus "$ID" -b | tail -1
+          echo "SIM_ID=$ID" >> "$GITHUB_ENV"
       - name: 組み立てと 動作の 確認
         run: |
           xcodebuild test -project ios/Elementia.xcodeproj -scheme Elementia \
-            -destination "platform=iOS Simulator,name=${{ matrix.device }}" \
+            -destination "platform=iOS Simulator,id=$SIM_ID" ${{ matrix.pick }} \
             -resultBundlePath "$RUNNER_TEMP/r.xcresult" -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee "$RUNNER_TEMP/build.log" | grep -E "error:|warning: .*App/|Test Case|TEST|\*\*" 
           exit "${PIPESTATUS[0]}"
@@ -88,8 +97,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install -q fonttools brotli
           "$RUNNER_TEMP/venv/bin/python" ios/scripts/prepare_web.py
-          command -v xcodegen >/dev/null || brew install -q xcodegen
-          cd ios && xcodegen generate
+          ios/scripts/xcodegen.sh
       - name: 組み立てて 送る
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

@@ -5,10 +5,12 @@ final class ElementiaUITests: XCTestCase {
 
     private func launch(_ args: [String], demo: String? = nil) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = args
+        app.launchArguments = args + ["-calm"]
         if let demo { app.launchEnvironment["DEMO_RECORD"] = demo }
         app.launch()
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 60))
+        // 組み立て直後の最初の起動だけ、画面が出るまでに1分をこえることがある
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 240))
         return app
     }
 
@@ -28,12 +30,17 @@ final class ElementiaUITests: XCTestCase {
     }
 
     private func scrollTo(_ app: XCUIApplication, _ e: XCUIElement) {
-        for _ in 0..<40 where !e.isHittable { app.swipeUp(velocity: .fast) }
+        // 遠いうちは速く、近づいたらゆっくり動かす。通りすぎたら、もどる
+        for _ in 0..<40 where !e.isHittable {
+            let screen = app.frame, y = e.frame.midY
+            if y < screen.midY { app.swipeDown(velocity: .slow) }
+            else { app.swipeUp(velocity: y > screen.maxY + screen.height ? .fast : .slow) }
+        }
         XCTAssertTrue(e.isHittable, "見える所に来ない: \(e)")
     }
 
     private func openParent(_ app: XCUIApplication) {
-        let gate = button(app, "おうちの方へ")
+        let gate = button(app, "おうちの")
         XCTAssertTrue(gate.waitForExistence(timeout: 60))
         scrollTo(app, gate)
         gate.tap()
@@ -45,7 +52,6 @@ final class ElementiaUITests: XCTestCase {
 
     func test1_ParentPageHasPolicyAndExport() {
         let app = launch(["-resetRecord"])
-        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 60))
         shot("check-home")
         openParent(app)
         shot("check-parent")
@@ -63,17 +69,25 @@ final class ElementiaUITests: XCTestCase {
         shot("check-share")
     }
 
-    /// 練習を始めた記録が、Webの保存場所が消えても控えから戻る
+    /// 画面で変えた内容が、Webの保存場所が消えても控えから戻る。
+    /// 「すべてのステージを選べる」にすると、閉じたステージ（「…あつめると ひらくよ」）が無くなることで見分ける
     func test2_RecordSurvivesLostWebStorage() {
         var app = launch(["-resetRecord"])
-        startFirstSet(app)
+        XCTAssertTrue(button(app, "あつめると").waitForExistence(timeout: 10), "始めから、すべて開いている")
+        openParent(app)
+        let all = text(app, "すべてのステージを選べる")
+        XCTAssertTrue(all.waitForExistence(timeout: 10))
+        scrollTo(app, all)
+        all.tap()
+        button(app, "ホームへ").tap()
+        XCTAssertTrue(button(app, "年生").waitForExistence(timeout: 20))
+        XCTAssertFalse(button(app, "あつめると").exists, "設定が変わっていない")
         XCUIDevice.shared.press(.home)
         sleep(2)
         app.terminate()
 
         app = launch(["-loseWebStorage"])
-        openParent(app)
-        XCTAssertFalse(text(app, "まだありません").exists, "控えから戻っていない")
+        XCTAssertFalse(button(app, "あつめると").exists, "控えから戻っていない")
     }
 
     /// ストアにのせる画面写真。見本の記録を入れて、実際の画面をとる
@@ -85,26 +99,82 @@ final class ElementiaUITests: XCTestCase {
             sleep(3)
             return app
         }
+        // 「教育」だけに出すので、学年のタブや保護者のページは写さない
         var app = fresh()
-        shot("store-1-home")
-        startFirstSet(app)
-        shot("store-2-drill")
-        app = fresh()
         let battle = button(app, "をといてこうげき")
         scrollTo(app, battle)
         battle.tap()
         sleep(4)
-        shot("store-3-battle")
+        shot("store-1-battle")
+        app = fresh()
+        startFirstSet(app)
+        shot("store-2-drill")
+        app = fresh()
+        let web = app.webViews.firstMatch, tab = button(app, "3年生")
+        for _ in 0..<12 where tab.exists && tab.frame.maxY > web.frame.minY + 60 {
+            web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+                .press(forDuration: 0.1, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)),
+                       withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        sleep(1)
+        shot("store-3-units")
+        app = fresh()
+        openTest(app)
+        shot("store-4-test")
         app = fresh()
         let monsters = button(app, "モンスター")
         scrollTo(app, monsters)
         monsters.tap()
         sleep(3)
-        shot("store-4-monsters")
-        app = fresh()
+        shot("store-5-monsters")
+    }
+
+    /// テストの途中でメモを開いて書き、閉じても問題がそのまま続く
+    func test4_TestMemo() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord())
+        openTest(app)
+        button(app, "メモ").tap()
+        let close = button(app, "とじる")
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "メモが開かない")
+        let web = app.webViews.firstMatch
+        web.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.3))
+            .press(forDuration: 0.05, thenDragTo: web.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.5)))
+        shot("check-memo")
+        close.tap()
+        XCTAssertTrue(button(app, "こうげき").waitForExistence(timeout: 10))
+        XCTAssertFalse(button(app, "とじる").isHittable, "メモが閉じない")
+    }
+
+    /// 「報告を送る」で、文章を送るiOSの共有画面が開く
+    func test5_ReportOpensShareSheet() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord())
         openParent(app)
+        let send = button(app, "報告を送る")
+        XCTAssertTrue(send.waitForExistence(timeout: 20))
+        scrollTo(app, send)
+        shot("check-report")
+        send.tap()
+        let sheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(sheet.waitForExistence(timeout: 30), "共有画面が開かない")
         sleep(2)
-        shot("store-5-parent")
+        shot("check-report-share")
+        XCTAssertFalse(button(app, "コピーする").isHittable, "共有できず、コピーの形になった")
+    }
+
+    private func openTest(_ app: XCUIApplication) {
+        let test = button(app, "1学期まつ")
+        XCTAssertTrue(test.waitForExistence(timeout: 60))
+        scrollTo(app, test)
+        test.tap()
+        for name in ["ちょうせん", "このなかまで"] {
+            let b = button(app, name)
+            XCTAssertTrue(b.waitForExistence(timeout: 20))
+            sleep(1)
+            scrollTo(app, b)
+            b.tap()
+        }
+        XCTAssertTrue(button(app, "メモ").waitForExistence(timeout: 20))
+        sleep(4)
     }
 
     private func startFirstSet(_ app: XCUIApplication) {
@@ -115,7 +185,7 @@ final class ElementiaUITests: XCTestCase {
         let start = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "かいし", "開始")).firstMatch
         XCTAssertTrue(start.waitForExistence(timeout: 20))
         start.tap()
-        let ok = button(app, "わかった")          // はじめての単元だけ、考え方が先に出る
+        let ok = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "わかった", "分かった")).firstMatch          // はじめての単元だけ、考え方が先に出る
         if ok.waitForExistence(timeout: 5) { shot("check-hint"); scrollTo(app, ok); ok.tap() }
         sleep(2)
         shot("check-drill")
