@@ -101,7 +101,7 @@ final class ElementiaUITests: XCTestCase {
         }
         // 「教育」だけに出すので、学年のタブや保護者のページは写さない
         var app = fresh()
-        let battle = button(app, "をといてこうげき")
+        let battle = button(app, "バトル")
         scrollTo(app, battle)
         battle.tap()
         sleep(4)
