@@ -252,6 +252,10 @@ li[style] .mk *{animation-delay:inherit}
 .hwg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:560px;margin:0 auto}.hwg .w{text-align:center;font-weight:800;font-size:13px;opacity:.8}.hwg .d{display:flex;flex-direction:column;align-items:center;gap:0;min-height:54px;padding:3px 0;border-radius:10px;border:2px solid var(--line);background:#ffffff14;color:inherit;font:inherit}.hwg .d b{font-size:15px}.hwg .d small{font-size:11px;opacity:.85}.hwg .d i{font-style:normal;font-size:11px;font-weight:900;color:#facc15}.hwg .d.ok i{color:#4ade80}.hwg .d.ov{background:#ffc40033}.hwg .d.td{border-color:#facc15}.hwg .d.sel{outline:3px solid #fff}
 .hwed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;font-weight:800}.hwed select{font-size:15px;padding:5px 8px;border-radius:9px}.hwdn{font-size:13px;opacity:.85}
 .rpm{position:fixed;inset:0;z-index:90;background:#070d28cc;display:grid;place-items:center;padding:16px}.rpmi{background:#fff;color:#111827;border-radius:16px;padding:16px;width:min(560px,100%);max-height:90dvh;overflow:auto}.rpmi p{margin:0 0 8px;font-weight:800}.rpmi textarea{width:100%;box-sizing:border-box;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;border:2px solid #e3e8f2;font-family:inherit;background:#fff;color:#111827}.rpms{margin-top:8px!important;font-size:14px}
+.pvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0 8px}.pvb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:#ffffff14;color:inherit;font:inherit;font-weight:900;font-size:16px;cursor:pointer}.pvb small{font-weight:600;font-size:12px;opacity:.8}.pvb.on{background:#ffc400;color:#16235e;border-color:#ffc400}
+.pvt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pvt button{min-height:38px;padding:4px 14px;font-size:15px}.pvh{margin:14px 0 6px;font-size:15px}.pvg .d.has{background:#4ade8033}.pvg .d i{color:#e0e7ff}
+.hwtab{display:flex;gap:6px;margin:6px 0}.hwtab button{flex:1;min-height:38px;border-radius:10px;border:2px solid var(--line);background:#ffffff14;color:inherit;font:inherit;font-weight:800}.hwtab button[aria-selected="true"]{background:#ffc400;color:#16235e;border-color:#ffc400}
+.hwrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.hwrow label{display:flex;flex-direction:column;gap:2px;font-weight:800;font-size:13px}.hwrow select{font-size:15px;padding:5px 8px;border-radius:9px;max-width:60vw}.hwed{flex-direction:column;align-items:stretch;max-width:560px;margin:10px auto}.hwdt{margin:0;font-weight:900;text-align:center}.hwdt .hwdn{margin-left:10px}.hwg .d em{font-style:normal;font-size:10px;font-weight:900;color:#ffc400}.hwu{display:block;font-size:13px!important;margin-top:2px}
 .rpt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}.rpt>span{flex:1 1 220px;font-weight:800}.rpt small{display:block;font-weight:500;opacity:.75;font-size:12px}.rpt select{font-size:15px;padding:6px 8px;border-radius:10px}#rpBox textarea{width:100%;background:#fff;color:#111827;box-sizing:border-box;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;border:2px solid var(--line);font-family:inherit;resize:vertical}
 .set .r:last-child{border:0}
 .set select{font:inherit;font-size:17px;min-height:44px;border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
@@ -614,7 +618,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798768326"></script>
+<script src="battle.js?v=1798769768"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2993,11 +2997,14 @@ let NOTEU=null;
 /* 宿題：おうちの人が 曜日ごとの 回数（1回＝1セット）と、日ごとの 回数を 決める。宿題は 次に 進む ステージを 出す */
 let HWgo=false;
 const hwCfg=()=>{const h=S.hw||(S.hw={});if(!Array.isArray(h.wd))h.wd=[0,0,0,0,0,0,0];if(!h.days||typeof h.days!=='object')h.days={};return h};
-const hwNeed=t=>{const h=S.hw;if(!h)return 0;const k=dkey(t),v=h.days&&h.days[k];return v!=null?v:(h.wd||[])[new Date(t).getDay()]||0};
+const hwNeed=t=>{const h=S.hw;if(!h)return 0;const k=dkey(t),v=h.days&&h.days[k];return v!=null?(typeof v==='object'?v.n||0:v):(h.wd||[])[new Date(t).getDay()]||0};
+/* その日に 出す ステージ：おうちの人が 単元を 選んだ 日は その単元の まだ マスター していない ステージ、ほかは つづき */
+const hwSpec=t=>{const h=S.hw,v=h&&h.days&&h.days[dkey(t)];return v&&typeof v==='object'&&v.gr&&v.u?v:null};
+function hwPick(t){const v=hwSpec(t);if(v){const u=units(v.gr).find(x=>x.n===v.u);if(u&&u.ls.length)return u.ls.find(i=>!mastered(i))??u.ls[u.ls.length-1]}return nextLevel()}
 const hwDone=t=>{const k=dkey(t);return S.hist.filter(h=>h.hw&&dkey(h.d)===k).length};
-function hwStart(){HWgo=true;startSet(nextLevel())}
+function hwStart(){HWgo=true;startSet(hwPick(Date.now()))}
 function hwCard(){const now=Date.now(),need=hwNeed(now),done=hwDone(now);if(!need&&!done)return '';
- const fin=done>=need;return `<div class="hwc${fin?' fin':''}"><div><b>${fin?'きょうの しゅくだい おわり！':'きょうの しゅくだい'}</b><span>${need?`${Math.min(done,need)} / ${need}かい`:`${done}かい`}${fin?' できたよ。よく がんばったね！':''}</span></div>${fin?'':`<button class="pri" data-act="hw">${done?'しゅくだいの つづき':'しゅくだいを はじめる'}</button>`}${done?'<button class="sec" data-act="hwRep">おうちの 人に ほうこくを おくる</button>':''}</div>`}
+ const fin=done>=need;return `<div class="hwc${fin?' fin':''}"><div><b>${fin?'きょうの しゅくだい おわり！':'きょうの しゅくだい'}</b><span>${need?`${Math.min(done,need)} / ${need}かい`:`${done}かい`}${fin?' できたよ。よく がんばったね！':''}</span>${!fin&&hwSpec(now)?`<span class="hwu">${(v=>`${v.gr}ねんせい「${esc(v.u)}」`)(hwSpec(now))}</span>`:''}</div>${fin?'':`<button class="pri" data-act="hw">${done?'しゅくだいの つづき':'しゅくだいを はじめる'}</button>`}${done?'<button class="sec" data-act="hwRep">おうちの 人に ほうこくを おくる</button>':''}</div>`}
 function shareOut(t){const box=()=>{document.querySelector('.rpm')?.remove();const d=document.createElement('div');d.className='rpm';d.innerHTML='<div class="rpmi"><p>この ぶんしょうを コピーして、おうちの 人に おくってね。</p><textarea readonly rows="12"></textarea><div class="acts center"><button class="pri rpc">コピーする</button><button class="sec rpx">とじる</button></div><p class="rpms" role="status"></p></div>';$('#app').append(d);const x=d.querySelector('textarea');x.value=t;
   d.querySelector('.rpx').onclick=()=>d.remove();d.querySelector('.rpc').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{x.focus();x.select();ok=document.execCommand('copy')}catch(e2){}}d.querySelector('.rpms').textContent=ok?'コピーしたよ。ラインや メールに はりつけて おくってね。':'コピーできなかったよ。ぶんしょうを ながおしして えらんでね。'}};
  if(navigator.share){let p;try{p=navigator.share({text:t})}catch(e){box();return}Promise.resolve(p).catch(e=>{if(!e||e.name!=='AbortError')box()})}else box()}
@@ -4044,17 +4051,25 @@ function reportText(days,hw){const day=86400000,now=Date.now(),t0=new Date(now-(
   const ts=H.filter(h=>h.lv==='test');if(ts.length){L.push('','【テスト】');ts.slice().reverse().forEach(h=>L.push(`・${h.tn}：${h.ok} / ${h.n}問（${Math.round(h.ok/h.n*100)}%）`))}
   const nt=H.filter(h=>h.lv==='note');if(nt.length)L.push('',`まちがいノートの直し：${nt.length}回`)}
  L.push('',`まちがいノートに 残っている問題：${revCount()}問`);return L.join('\n')}
-let HWM=0,HWSEL=null;
+let HWM=0,HWSEL=null,HWTAB=null;let PV=null,PVG=null,PVS='u',PVM=0,PVDY=null;
 function hwCal(){const el=$('#hwCal');if(!el)return;const h=hwCfg(),b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+HWM);const y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),tk=dkey(Date.now()),today=new Date();today.setHours(0,0,0,0);
- let c='';for(let i=0;i<b.getDay();i++)c+='<span class="e"></span>';
- for(let d=1;d<=n;d++){const t=+new Date(y,m,d),k=dkey(t),need=hwNeed(t),done=hwDone(t),ov=h.days[k]!=null,past=t<+today;
-  c+=`<button class="d${k===tk?' td':''}${ov?' ov':''}${HWSEL===k?' sel':''}${need&&done>=need?' ok':''}" data-hwk="${k}" data-hwt="${t}"><b>${d}</b><small>${need?need+'回':'—'}</small>${done||(past&&need)?`<i>${done>=need&&need?'✓':done+'/'+need}</i>`:''}</button>`}
- let ed='';if(HWSEL){const t=+el.querySelector(`[data-hwk="${HWSEL}"]`)?.dataset.hwt||0;if(t){const dd=new Date(t),wv=h.wd[dd.getDay()]||0,cur=h.days[HWSEL];
-  ed=`<div class="hwed"><span>${dd.getMonth()+1}/${dd.getDate()}（${'日月火水木金土'[dd.getDay()]}）の宿題</span><select id="hwDay"><option value="" ${cur==null?'selected':''}>曜日のとおり（${wv?wv+'回':'なし'}）</option>${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${cur===v?'selected':''}>${v?v+'回':'休み'}</option>`).join('')}</select><span class="hwdn">できた回数：${hwDone(t)}回</span></div>`}}
- el.innerHTML=`<div class="hwh"><button class="sec" data-hwm="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="sec" data-hwm="1" aria-label="次の月">›</button></div><div class="hwg">${'日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${c}</div>${ed}<p class="note">数字は宿題の回数、✓は宿題ができた日です。色のついた日は、その日だけ回数を変えています。</p>`;
- el.querySelectorAll('[data-hwm]').forEach(x=>x.onclick=()=>{HWM+=+x.dataset.hwm;HWSEL=null;hwCal()});
- el.querySelectorAll('[data-hwk]').forEach(x=>x.onclick=()=>{HWSEL=HWSEL===x.dataset.hwk?null:x.dataset.hwk;hwCal()});
- const sd=$('#hwDay');if(sd)sd.onchange=e=>{const v=e.target.value;if(v==='')delete h.days[HWSEL];else h.days[HWSEL]=+v;save();hwCal()}}
+ let c='',selT=0;for(let i=0;i<b.getDay();i++)c+='<span class="e"></span>';
+ for(let d=1;d<=n;d++){const t=+new Date(y,m,d),k=dkey(t),need=hwNeed(t),done=hwDone(t),ov=h.days[k]!=null,past=t<+today,sp=hwSpec(t);if(k===HWSEL)selT=t;
+  c+=`<button class="d${k===tk?' td':''}${ov?' ov':''}${HWSEL===k?' sel':''}${need&&done>=need?' ok':''}" data-hwk="${k}"><b>${d}</b><small>${need?need+'回':'—'}</small>${sp?'<em>指定</em>':''}${done||(past&&need)?`<i>${done>=need&&need?'✓':done+'/'+need}</i>`:''}</button>`}
+ let ed='';if(selT){const dd=new Date(selT),wv=h.wd[dd.getDay()]||0,cur=h.days[HWSEL],sp=hwSpec(selT),tab=HWTAB||(sp?'pick':'auto');
+  const gSel=sp?sp.gr:(S.set.grade>6?1:S.set.grade),us=units(gSel),uSel=sp&&us.some(u=>u.n===sp.u)?sp.u:(us[0]||{}).n,nSel=hwNeed(selT)||1;
+  ed=`<div class="hwed"><p class="hwdt">${dd.getMonth()+1}/${dd.getDate()}（${'日月火水木金土'[dd.getDay()]}）の宿題<span class="hwdn">できた回数：${hwDone(selT)}回</span></p>
+  <div class="hwtab" role="tablist"><button role="tab" data-hwtab="auto" aria-selected="${tab==='auto'}">つづきから（自動）</button><button role="tab" data-hwtab="pick" aria-selected="${tab==='pick'}">内容を選ぶ</button></div>
+  ${tab==='auto'?`<div class="hwrow"><label>回数<select id="hwDay"><option value="" ${cur==null?'selected':''}>曜日のとおり（${wv?wv+'回':'なし'}）</option>${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${typeof cur==='number'&&cur===v?'selected':''}>${v?v+'回':'休み'}</option>`).join('')}</select></label></div><p class="note">前の日の続きのステージを、自動で出します。</p>`
+  :`<div class="hwrow"><label>回数<select id="hwN">${[1,2,3,4,5].map(v=>`<option value="${v}" ${nSel===v?'selected':''}>${v}回</option>`).join('')}</select></label><label>学年<select id="hwG">${GR.map(g=>`<option value="${g}" ${g===gSel?'selected':''}>${g}年</option>`).join('')}</select></label><label>単元<select id="hwU">${us.map(u=>`<option value="${esc(u.n)}" ${u.n===uSel?'selected':''}>${esc(u.n)}</option>`).join('')}</select></label></div><p class="note">選んだ単元の、まだ☆がそろっていないステージを出します。まだ開いていない単元も選べます。</p>`}</div>`}
+ el.innerHTML=`<div class="hwh"><button class="sec" data-hwm="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="sec" data-hwm="1" aria-label="次の月">›</button></div><div class="hwg">${'日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${c}</div>${ed}<p class="note">数字は宿題の回数、✓は宿題ができた日です。色のついた日は、その日だけ回数や内容を変えています（「指定」は内容を選んだ日）。</p>`;
+ el.querySelectorAll('[data-hwm]').forEach(x=>x.onclick=()=>{HWM+=+x.dataset.hwm;HWSEL=null;HWTAB=null;hwCal()});
+ el.querySelectorAll('[data-hwk]').forEach(x=>x.onclick=()=>{HWSEL=HWSEL===x.dataset.hwk?null:x.dataset.hwk;HWTAB=null;hwCal()});
+ const putPick=()=>{h.days[HWSEL]={n:+$('#hwN').value,gr:+$('#hwG').value,u:$('#hwU').value};save();hwCal()};
+ el.querySelectorAll('[data-hwtab]').forEach(x=>x.onclick=()=>{const t=x.dataset.hwtab;if(t===(HWTAB||(hwSpec(selT)?'pick':'auto')))return;HWTAB=t;
+  if(t==='auto'){const cur=h.days[HWSEL];if(cur&&typeof cur==='object')h.days[HWSEL]=cur.n;save();hwCal()}else{hwCal();putPick()}});
+ const sd=$('#hwDay');if(sd)sd.onchange=e=>{const v=e.target.value;if(v==='')delete h.days[HWSEL];else h.days[HWSEL]=+v;save();hwCal()};
+ const gs=$('#hwG');if(gs){gs.onchange=()=>{const us=units(+gs.value);$('#hwU').innerHTML=us.map(u=>`<option value="${esc(u.n)}">${esc(u.n)}</option>`).join('');putPick()};$('#hwN').onchange=putPick;$('#hwU').onchange=putPick}}
 function parent(){
  const H=S.hist,now=Date.now(),day=86400000,byDay={};
  for(const h of H){const k=dkey(h.d),b=byDay[k]||(byDay[k]={sets:0,n:0,ok:0,sec:0});b.sets++;b.n+=h.n;b.ok+=h.ok;b.sec+=h.sec}
@@ -4062,10 +4077,10 @@ function parent(){
  const wk=days.slice(7).reduce((a,b)=>({sets:a.sets+b.sets,n:a.n+b.n,ok:a.ok+b.ok,sec:a.sec+b.sec}),{sets:0,n:0,ok:0,sec:0});
  let streak=0;for(let i=0;i<400;i++){if(byDay[dkey(now-i*day)])streak++;else if(i>0)break}
  const mx=Math.max(1,...days.map(d=>d.n));
- const rows=LV.map((l,i)=>{const hs=H.filter(h=>h.lv===l.id),s=S.lv[l.id]||{};if(!hs.length&&!s.plays)return null;const n=hs.reduce((a,h)=>a+h.n,0),ok=hs.reduce((a,h)=>a+h.ok,0);
-  return `<tr><td>${l.gr}年</td><td>${esc(l.u)}<small>${esc(l.t)}</small></td><td>${s.pf?`${Math.min(s.pf,pfNeed(l))}/${pfNeed(l)}`:'—'}</td><td>${s.plays||hs.length}</td><td>${n?Math.round(ok/n*100)+'%':'—'}${s.sko?`<small>式は正解・計算ミス ${s.sko}回</small>`:''}</td><td>${s.time?fmtMin(s.time):'—'}<small>目安 ${fmtMin(l.sec*S.set.per)}</small></td></tr>`}).filter(Boolean);
+ const rowsOf=g=>LV.map((l,i)=>{if(g&&l.gr!==g)return null;const hs=H.filter(h=>h.lv===l.id),s=S.lv[l.id]||{};if(!hs.length&&!s.plays)return null;const n=hs.reduce((a,h)=>a+h.n,0),ok=hs.reduce((a,h)=>a+h.ok,0);
+  return `<tr><td>${l.gr}年</td><td>${esc(l.u)}<small>${esc(l.t)}</small></td><td>${s.pf?`${Math.min(s.pf,pfNeed(l))}/${pfNeed(l)}`:'—'}</td><td>${s.plays||hs.length}</td><td>${n?Math.round(ok/n*100)+'%':'—'}${s.sko?`<small>式は正解・計算ミス ${s.sko}回</small>`:''}</td><td>${s.time?fmtMin(s.time):'—'}<small>目安 ${fmtMin(l.sec*S.set.per)}</small></td></tr>`}).filter(Boolean),rows=rowsOf(0);
  const cov=GR.map(g=>{const ls=LV.filter(l=>l.gr===g),us=[...new Set(ls.map(l=>l.u))],done=us.filter(u=>ls.filter(l=>l.u===u).every(l=>((S.lv[l.id]||{}).pf||0)>=pfNeed(l))).length,tried=us.filter(u=>ls.some(l=>(S.lv[l.id]||{}).plays)).length;return `<div class="cov"><b>${g}年</b><span class="cb"><i style="width:${done/us.length*100}%"></i><i class="t" style="width:${(tried-done)/us.length*100}%"></i></span><span>${done} / ${us.length} 単元 マスター</span></div>`}).join('');
- const weak=Object.values(S.rev).sort((a,b)=>(b.miss||0)-(a.miss||0)).slice(0,12);
+ const weakOf=g=>Object.values(S.rev).filter(r=>!g||(lvById(r.lv)||{}).gr===g).sort((a,b)=>(b.miss||0)-(a.miss||0)).slice(0,30);
  show('parent',`<h2>学習の記録</h2>
  <p class="note">最終の記録：${S.upd?(d=>`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date(S.upd)):'まだありません'}　この記録は、このタブレットの中に保存されています。</p>
  <div class="kpis"><div><b>${wk.sets}</b><span>この7日のセット数</span></div><div><b>${wk.n?Math.round(wk.ok/wk.n*100):0}<small>%</small></b><span>この7日の正答率（1回目）</span></div><div><b>${fmtMin(wk.sec)}</b><span>この7日の取り組み時間</span></div><div><b>${streak}<small>日</small></b><span>連続で取り組んだ日数</span></div></div>
@@ -4075,18 +4090,9 @@ function parent(){
  <p class="note">曜日ごとの宿題の回数（1回＝1セット）をまとめて決めます。日ごとに変えたいときは、カレンダーの日を押してください。宿題では、次に進む単元のステージを出します（まちがいノートの問題も混ざります）。子どもはホームの「きょうのしゅくだい」から始め、終わったら「ほうこくをおくる」で報告を送れます。</p>
  <div class="hwwd">${'日月火水木金土'.split('').map((w,k)=>`<label><span>${w}</span><select data-hwd="${k}">${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${(hwCfg().wd[k]||0)===v?'selected':''}>${v?v+'回':'なし'}</option>`).join('')}</select></label>`).join('')}</div>
  <div id="hwCal"></div>
- <h3>この2週間（解いた問題数）</h3>
- <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>
- <h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、受験コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p>
- <h3>単元別の状況</h3>
- ${rows.length?`<div class="scroll"><table class="tbl"><thead><tr><th>学年</th><th>単元・ステージ</th><th>☆</th><th>回数</th><th>正答率</th><th>最速タイム</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p class="note">まだ記録がありません。</p>'}
- <h3>苦手な問題（まちがいノート ${revCount()}問）</h3>
- ${weak.length?`<ul class="nlist">${weak.map(r=>`<li>${revLine(r)}<small>答え ${esc((r.a||[]).map(fmt).join('、'))}・${esc((lvById(r.lv)||{}).u||'')}・まちがい ${r.miss||1}回・次回に出題</small></li>`).join('')}</ul>`:'<p class="note">いまは苦手な問題はありません。</p>'}
- <h3>最近のセット</h3>
- ${H.length?`<ul class="nlist">${H.slice(0,20).map(x=>{const L=lvById(x.lv),d=new Date(x.d);return `<li>${x.ok} / ${x.n}<small>${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}・${L?esc(L.u+' '+L.t):x.tn?esc(x.tn):'まちがいノート'}・${fmtMin(x.sec)}</small></li>`}).join('')}</ul>`:'<p class="note">まだ記録がありません。</p>'}
+ <div class="pvs">${[['bars','といた問題数','この2週間のグラフ'],['cov','学年ごとの単元の進み具合','学年別・単元別の状況・苦手な問題'],['rec','最近のセット','カレンダーで日ごとに見る'],['tst','中間・期末テスト','学年ごとのテストの状況']].map(([k,t,d])=>`<button class="pvb" data-pv="${k}" aria-expanded="false">${t}<small>${d}</small></button>`).join('')}</div>
+ <div id="pvBody"></div>
  <p class="note">げんそカード：${ecGot()} / ${EC.length} 枚</p>
- <h3>中間・期末テスト</h3>
- <ul class="nlist">${GR.filter(g=>g<=S.set.grade).flatMap(tests).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>
  <h2>設定</h2>
  <div class="set">
   <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます。「全学年」は1〜6年のすべての単元とテストに取り組めます。中学生の復習などに）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}<option value="7" ${S.set.grade>6?'selected':''}>全学年（1〜6年）</option></select></label>
@@ -4106,6 +4112,21 @@ function parent(){
  </div>
  <p class="note">構成：学習指導要領の内容に沿って、学年ごとに一般的な教科書の順で単元を並べています（教科書会社によって順番は少し異なります）。各単元のステージは、1セット9割以上正解で合格（★）、★3つで次のステージが開きます。まちがえた問題は次のセットに混ぜて出題し、別のセットで2回続けて正解すると「まちがいノート」から卒業します。タッチペンを使うと、ペン以外のタッチ（手のひらなど）は無視します。</p>
  <p class="note">保存先：${dbDoc?'このClaudeアカウント（同じアカウントでログインすれば、保護者のスマホなど別の端末からも記録を確認できます）':'この端末のブラウザ'}</p>`);
+ /* 保護者ページ：項目を ボタンに して、押すと 中身を 出す */
+ const pvRec=()=>{const b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+PVM);const y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),tk=dkey(Date.now());
+  let c='';for(let i=0;i<b.getDay();i++)c+='<span class="e"></span>';
+  for(let d=1;d<=n;d++){const t=+new Date(y,m,d),k=dkey(t),v=byDay[k];c+=`<button class="d${k===tk?' td':''}${PVDY===k?' sel':''}${v?' has':''}" data-pvd="${k}"><b>${d}</b><small>${v?v.sets+'セット':''}</small>${v?`<i>${v.n}問</i>`:''}</button>`}
+  let det='';if(PVDY){const L2=H.filter(h=>dkey(h.d)===PVDY).sort((a,b)=>a.d-b.d),v=byDay[PVDY],d0=L2[0]?new Date(L2[0].d):null;
+   det=L2.length?`<h4 class="pvh">${d0.getMonth()+1}/${d0.getDate()}（${'日月火水木金土'[d0.getDay()]}）　${v.sets}セット・${v.n}問・正答率 ${v.n?Math.round(v.ok/v.n*100):0}%・${fmtMin(v.sec)}</h4><ul class="nlist">${L2.map(x=>{const L=lvById(x.lv),d=new Date(x.d);return `<li>${x.ok} / ${x.n}${x.hw?' <em class="tier core">宿題</em>':''}<small>${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}・${L?esc(L.gr+'年 '+L.u+'「'+L.t+'」'):x.tn?esc(x.tn):'まちがいノート'}・${fmtMin(x.sec)}</small></li>`}).join('')}</ul>`:'<p class="note">この日は取り組んでいません。</p>'}
+  return `<h3>最近のセット</h3><div class="hwh"><button class="sec" data-pvm="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="sec" data-pvm="1" aria-label="次の月">›</button></div><div class="hwg pvg">${'日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${c}</div><p class="note">日付を押すと、その日のセットをくわしく表示します。</p>${det}`};
+ const pvCov=()=>{const g=PVG;let x=`<h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、受験コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p><div class="pvt">${GR.map(k=>`<button class="${k===g?'pri':'sec'}" data-pvg="${k}">${k}年</button>`).join('')}</div>`;
+  if(g){const RW=rowsOf(g),WK=weakOf(g);x+=`<div class="pvt">${[['u','単元別の状況'],['w','苦手な問題']].map(([k,t])=>`<button class="${PVS===k?'pri':'sec'}" data-pvs="${k}">${g}年 ${t}</button>`).join('')}</div>`;
+   x+=PVS==='u'?`<h4 class="pvh">${g}年 単元別の状況</h4> ${RW.length?`<div class="scroll"><table class="tbl"><thead><tr><th>学年</th><th>単元・ステージ</th><th>☆</th><th>回数</th><th>正答率</th><th>最速タイム</th></tr></thead><tbody>${RW.join('')}</tbody></table></div>`:'<p class="note">この学年の記録は、まだありません。</p>'}`:`<h4 class="pvh">${g}年 苦手な問題（まちがいノート ${WK.length}問）</h4> ${WK.length?`<ul class="nlist">${WK.map(r=>`<li>${revLine(r)}<small>答え ${esc((r.a||[]).map(fmt).join('、'))}・${esc((lvById(r.lv)||{}).u||'')}・まちがい ${r.miss||1}回・次回に出題</small></li>`).join('')}</ul>`:'<p class="note">この学年の苦手な問題は、いまはありません。</p>'}`}else x+='<p class="note">学年を押すと、単元別の状況と苦手な問題を見られます。</p>';return x};
+ const PVF={bars:()=>`<h3>この2週間（解いた問題数）</h3> <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>`,cov:pvCov,rec:pvRec,tst:()=>`<h3>中間・期末テスト</h3> ${GR.filter(g=>g<=S.set.grade&&tests(g).length).map(g=>`<h4 class="pvh">${g}年</h4><ul class="nlist">${tests(g).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>`).join('')||'<p class="note">まだ受けられるテストはありません。</p>'}`};
+ const pvDraw=()=>{document.querySelectorAll('[data-pv]').forEach(b=>{const on=b.dataset.pv===PV;b.classList.toggle('on',on);b.setAttribute('aria-expanded',on)});$('#pvBody').innerHTML=PV&&PVF[PV]?PVF[PV]():''};
+ document.querySelectorAll('[data-pv]').forEach(b=>b.onclick=()=>{PV=PV===b.dataset.pv?null:b.dataset.pv;pvDraw();if(PV)$('#pvBody').scrollIntoView({behavior:'smooth',block:'nearest'})});
+ $('#pvBody').onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.pvg){PVG=+t.dataset.pvg===PVG?null:+t.dataset.pvg;pvDraw()}else if(t.dataset.pvs){PVS=t.dataset.pvs;pvDraw()}else if(t.dataset.pvm){PVM+=+t.dataset.pvm;PVDY=null;pvDraw()}else if(t.dataset.pvd){PVDY=PVDY===t.dataset.pvd?null:t.dataset.pvd;pvDraw()}};
+ pvDraw();
  $('#sGr').onchange=e=>{S.set.grade=+e.target.value;homeGr=null;save()};
  $('#sCo').onchange=e=>{S.set.course=e.target.value;save()};
  $('#sRep').onchange=e=>{S.set.rep=+e.target.value;save()};
