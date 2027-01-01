@@ -78,7 +78,7 @@ h3{font-size:19px;margin:24px 0 10px;font-weight:900}
 .future{background:var(--card);border:3px dashed var(--line);border-radius:16px;padding:6px 22px}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:22px}
 .more button{display:flex;align-items:center;gap:12px;text-align:left;padding:14px 18px;min-height:76px;border:2px solid var(--line);font-size:19px}
-.more button svg{width:50px;height:50px;flex:none}.more button{font-size:17px;padding:14px;gap:10px}.more button>span{min-width:0}.more button .mic{width:60px;height:60px;flex:none;border-radius:16px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.more button svg{width:50px;height:50px;flex:none}.more button{font-size:17px;padding:14px;gap:10px}.more button>span{min-width:0}.more .nw{white-space:nowrap;font-weight:inherit}.more button .mic{width:60px;height:60px;flex:none;border-radius:16px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
 .more small{display:block;font-size:14px;color:var(--sub);font-weight:500}
 .badge{background:var(--red);color:#fff;border-radius:99px;padding:0 9px;font-size:15px;margin-left:6px}
 .dtop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -618,7 +618,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798771795"></script>
+<script src="battle.js?v=1798771935"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2981,12 +2981,14 @@ function home(){if(window.__swNew){window.__swNew=false;location.reload();return
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
  `<div class="units">${gSkip(homeGr)}${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-sg="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l))+(bPhase(i)?`<small class="sbk">バトルでも OK</small>`:''):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ☆を ${i>0?pfNeed(LV[i-1]):PF}こ あつめると ひらくよ`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
  <div class="more">
-  <button data-act="note">${icImg('note')}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>まちがえた もんだいの いちらん</small></span></button>
-  <button data-act="zukan">${icImg('card')}<span>モンスター ずかん<small>なかま ${got} / ${EC.length}・パーティ ${S.party.length}びき</small></span></button>
-  ${battle&&S.set.battle!==false?`<button data-act="battle">${icImg('battle')}<span>バトル<small>ステージ ${((S.bt||{}).st||0)+1}・もんだいを といて こうげき！</small></span></button>`:''}
-  <button data-act="gate">${icImg('gear')}<span>おうちのかたへ<small>がくしゅうの きろく・せってい</small></span></button>
+  <button data-act="note">${icImg('note')}<span>まちがいノート${rc?`<span class="badge">${rc}</span>`:''}<small>${nwp('まちがえた もんだいの いちらん')}</small></span></button>
+  <button data-act="zukan">${icImg('card')}<span><b class="nw">モンスター</b> <b class="nw">ずかん</b><small>${nwp(`なかま ${got}\u00a0/\u00a0${EC.length}・パーティ ${S.party.length}びき`)}</small></span></button>
+  ${battle&&S.set.battle!==false?`<button data-act="battle">${icImg('battle')}<span>バトル<small>${nwp(`ステージ ${((S.bt||{}).st||0)+1}・もんだいを といて こうげき！`)}</small></span></button>`:''}
+  <button data-act="gate">${icImg('gear')}<span>おうちのかたへ<small>${nwp('がくしゅうの きろく・せってい')}</small></span></button>
  </div>`);
 }
+/* ことばの とちゅうで 行が かわらないように、ことばの まとまりごとに 包む */
+const nwp=t=>t.split(' ').filter(Boolean).map(w=>w.split(/(?<=・)/).map(x=>`<b class="nw">${x}</b>`).join('<wbr>')).join(' ');
 const icImg=k=>`<img class="mic" src="img/ic-${k}.webp" alt="" width="96" height="96" decoding="async">`;
 const ICON={note:`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height="48" rx="4" fill="#fff" stroke="#111827" stroke-width="3"/><path d="M18 20h24M18 30h24M18 40h14" stroke="#cbd5e1" stroke-width="3"/><path d="M20 26l6 7 14-16" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/></svg>`,
  card:`<svg viewBox="0 0 60 60"><rect x="12" y="6" width="34" height="46" rx="4" fill="#1f3fd6" stroke="#111827" stroke-width="3" transform="rotate(-10 29 29)"/><rect x="16" y="8" width="34" height="46" rx="4" fill="#ffc400" stroke="#111827" stroke-width="3"/><path d="M35 18L27 31H33L30 44L40 28H34Z" fill="#111827"/></svg>`,
