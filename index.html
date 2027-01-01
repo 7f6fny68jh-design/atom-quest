@@ -618,7 +618,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798777662"></script>
+<script src="battle.js?v=1798777854"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -1478,7 +1478,7 @@ for(const L of LV){const m=ADD6[L.id];if(!m)continue;const [w,...fs]=m,f=L.f;L.f
    old：1=足す前の形 2=2026-12に 足す前の形 3=xm も そのまま 4=学校コースの 出し方 5=大小が 1つだけ（1〜5は 6年を 見なおす 前の 記録用）
    6・7=6年を 見なおした ときの 形（6は xm も そのまま、7は 学校コースの 出し方。5年から 下は 見なおす 前） 8・9=全学年を 見なおした ときの 形（8は xm も そのまま、9は 学校コースの 出し方。かたよりを 直す前） 10・11=かたよりを 1回 直した ときの 形（10は xm も そのまま、11は 学校コースの 出し方） 12・13=対称の 図を ふやす 前の 形 14・15=見積もりの しかたを えらぶ 形を 足す 前（14は xm も そのまま、15は 学校コースの 出し方） 16=いまの形で xm も そのまま 17=いまの形で 学校コースの 出し方 */
 let XFL=null;
-function gen(L,seed,old){RNG=mb(seed);XFL=[];BSOFF=old===5;V6=!old||old>5;NV=!old||old>7;BL=!old||old>9;BM=!old||old>11;SF=!old||old>13;SG=!old||old>15;let p;try{const f=old===1&&L.f0||old===2&&L.f1||!V6&&L.f2||!NV&&L.f3||!BL&&L.f4||!SG&&L.f5||L.f;do p=f();while(p.xm&&(old===4||old===7||old===9||old===11||old===13||old===15||old===17||!old&&!exam()))}finally{RNG=Math.random;BSOFF=false;V6=NV=BL=BM=SF=SG=true}
+function gen(L,seed,old){RNG=mb(seed);XFL=[];BSOFF=old===5;V6=!old||old>5;NV=!old||old>7;BL=!old||old>9;BM=!old||old>11;SF=!old||old>13;SG=!old||old>15;let p;try{const f=old===1&&L.f0||old===2&&L.f1||!V6&&L.f2||!NV&&L.f3||!BL&&L.f4||!SG&&L.f5||L.f;do p=f();while(p.xm&&(old===4||old===7||old===9||old===11||old===13||old===15||old===17||!old&&!xmOn()))}finally{RNG=Math.random;BSOFF=false;V6=NV=BL=BM=SF=SG=true}
  if(XFL&&XFL.length)Object.defineProperty(p,'fl',{value:XFL,enumerable:false,configurable:true});XFL=null;if(p.a.some(x=>x%1))p.dec=true;p.seed=seed;p.lv=L.id;p.txt=(p.q?p.q+' ':'')+p.t;p.k=p.txt+'|'+p.a.join(',')+(p.w&&p.w.cho?p.w.op:'');if(p.q0)p.k0=p.q0+' '+p.t+'|'+p.a.join(',');p.big=!p.q&&!p.fig;return p}
 /* ---------- characters (original designs) ---------- */
 const EL={ほのお:'#ff5a1f',かみなり:'#ffc400',みず:'#1f9bff',こおり:'#38bdf8',かぜ:'#22c55e',だいち:'#b45309',かげ:'#7c3aed'};
@@ -1763,7 +1763,8 @@ const CORE_U=new Set(['いくつと いくつ','たしざん（1）','ひきざ�
 const LIGHT_U=new Set(['なんばんめ','かたち','とけい（1）','とけい（2）','かさの たんい','はこの かたち','ひょうと グラフ','じこくと じかん','ぼうグラフ']);
 const EXAM_OFF=new Set(['1|くらべかた','1|かずしらべ','3|そろばん','4|そろばん','1|なんばんめ','1|かたち','1|とけい（1）','1|とけい（2）','2|ひょうと グラフ','2|ながさの たんい','2|かさの たんい','2|じこくと じかん','2|ながい ものの ながさ','2|はこの かたち','3|じこくと じかん','3|おもさ','4|大きい数','4|がい数']);
 const vis=l=>!exam()||!EXAM_OFF.has(l.gr+'|'+l.u);
-const exam=()=>S.set.course==='exam',tierOf=l=>!exam()?'mid':CORE_U.has(l.u)?'core':LIGHT_U.has(l.u)?'light':'mid';
+/* exam＝高校入試必須コース と 中学受験準備コース（単元の 重みは 同じ）。xmOn＝つるかめ算・旅人算 などを 出すのは 中学受験準備コース だけ */
+const exam=()=>S.set.course==='exam'||S.set.course==='jhs',xmOn=()=>S.set.course==='jhs',tierOf=l=>!exam()?'mid':CORE_U.has(l.u)?'core':LIGHT_U.has(l.u)?'light':'mid';
 const pfNeed=l=>S.set.rep>0?S.set.rep:({core:8,mid:5,light:1})[tierOf(l)];
 const pfOf=i=>((S.lv[LV[i].id]||{}).pf||0),mastered=i=>pfOf(i)>=pfNeed(LV[i]);
 /* ☆が 3こ そろったら、4こめからは ふつうの 練習（全問正解か なおしが できたら 1こ）でも バトル（1回 かつと 1こ）でも あつめられる */
@@ -4104,8 +4105,8 @@ function parent(){
  <h2>設定</h2>
  <div class="set">
   <label>学年（下の学年はすべて開き、今の学年は単元ごとに順番に開きます。「全学年」は1〜6年のすべての単元とテストに取り組めます。中学生の復習などに）<select id="sGr">${GR.map(v=>`<option value="${v}" ${S.set.grade==v?'selected':''}>${v}年生</option>`).join('')}<option value="7" ${S.set.grade>6?'selected':''}>全学年（1〜6年）</option></select></label>
-  <label>コース（高校入試必須コースは計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます。つるかめ算・旅人算などの問題は高校入試必須コースだけに出ます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${exam()?'selected':''}>高校入試必須コース</option></select></label>
-  <label>ステージ合格に必要な☆の数（全問正解か、直しまでできたら☆1つ。多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・高校入試必須 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
+  <label>コース（高校入試必須コースと中学受験準備コースは、計算・数・式の単元を多めに練習し、時計・グラフなどは1回合格で次へ進みます。中学受験準備コースでは、つるかめ算・旅人算などの問題も出ます）<select id="sCo"><option value="school" ${!exam()?'selected':''}>学校準拠コース</option><option value="exam" ${S.set.course==='exam'?'selected':''}>高校入試必須コース</option><option value="jhs" ${xmOn()?'selected':''}>中学受験準備コース</option></select></label>
+  <label>ステージ合格に必要な☆の数（全問正解か、直しまでできたら☆1つ。多いほど同じテーマをくり返します）<select id="sRep"><option value="0" ${!S.set.rep?'selected':''}>コースに合わせる（学校準拠 5回・ほかのコース 1〜8回）</option>${[1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
   <label>直しの前に、まちがえた問題の正しい答えと考え方を1問ずつ見せる<select id="sKai"><option value="1" ${KAI()?'selected':''}>見せる</option><option value="0" ${!KAI()?'selected':''}>見せない（すぐに直しを始める）</option></select></label>
   <label>直しで、まちがえた1問のあとに出す類題（同じ形で数をかえた問題）の数<select id="sRui">${[0,1,2,3,4,5,6,8,10].map(v=>`<option value="${v}" ${S.set.rui==v?'selected':''}>${v?v+'問':'出さない（まちがえた問題だけ）'}</option>`).join('')}</select></label>
   <label>テストで9割に届かなかった項目の復習回数（その単元で9割以上のセットを何回やったら再テストできるか）<select id="sTrep">${[1,2,3,4,5].map(v=>`<option value="${v}" ${S.set.trep==v?'selected':''}>${v}回</option>`).join('')}</select></label>
@@ -4127,7 +4128,7 @@ function parent(){
   let det='';if(PVDY){const L2=H.filter(h=>dkey(h.d)===PVDY).sort((a,b)=>a.d-b.d),v=byDay[PVDY],d0=L2[0]?new Date(L2[0].d):null;
    det=L2.length?`<h4 class="pvh">${d0.getMonth()+1}/${d0.getDate()}（${'日月火水木金土'[d0.getDay()]}）　${v.sets}セット・${v.n}問・正答率 ${v.n?Math.round(v.ok/v.n*100):0}%・${fmtMin(v.sec)}</h4><ul class="nlist">${L2.map(x=>{const L=lvById(x.lv),d=new Date(x.d);return `<li>${x.ok} / ${x.n}${x.hw?' <em class="tier core">宿題</em>':''}<small>${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}・${L?esc(L.gr+'年 '+L.u+'「'+L.t+'」'):x.tn?esc(x.tn):'まちがいノート'}・${fmtMin(x.sec)}</small></li>`}).join('')}</ul>`:'<p class="note">この日は取り組んでいません。</p>'}
   return `<h3>最近のセット</h3><div class="hwh"><button class="sec" data-pvm="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="sec" data-pvm="1" aria-label="次の月">›</button></div><div class="hwg pvg">${'日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${c}</div><p class="note">日付を押すと、その日のセットをくわしく表示します。</p>${det}`};
- const pvCov=()=>{const g=PVG;let x=`<h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、高校入試必須コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p><div class="pvt">${GR.map(k=>`<button class="${k===g?'pri':'sec'}" data-pvg="${k}">${k}年</button>`).join('')}</div>`;
+ const pvCov=()=>{const g=PVG;let x=`<h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、高校入試必須コースと中学受験準備コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p><div class="pvt">${GR.map(k=>`<button class="${k===g?'pri':'sec'}" data-pvg="${k}">${k}年</button>`).join('')}</div>`;
   if(g){const RW=rowsOf(g),WK=weakOf(g);x+=`<div class="pvt">${[['u','単元別の状況'],['w','苦手な問題']].map(([k,t])=>`<button class="${PVS===k?'pri':'sec'}" data-pvs="${k}">${g}年 ${t}</button>`).join('')}</div>`;
    x+=PVS==='u'?`<h4 class="pvh">${g}年 単元別の状況</h4> ${RW.length?`<div class="scroll"><table class="tbl"><thead><tr><th>学年</th><th>単元・ステージ</th><th>☆</th><th>回数</th><th>正答率</th><th>最速タイム</th></tr></thead><tbody>${RW.join('')}</tbody></table></div>`:'<p class="note">この学年の記録は、まだありません。</p>'}`:`<h4 class="pvh">${g}年 苦手な問題（まちがいノート ${WK.length}問）</h4> ${WK.length?`<ul class="nlist">${WK.map(r=>`<li>${revLine(r)}<small>答え ${esc((r.a||[]).map(fmt).join('、'))}・${esc((lvById(r.lv)||{}).u||'')}・まちがい ${r.miss||1}回・次回に出題</small></li>`).join('')}</ul>`:'<p class="note">この学年の苦手な問題は、いまはありません。</p>'}`}else x+='<p class="note">学年を押すと、単元別の状況と苦手な問題を見られます。</p>';return x};
  const PVF={bars:()=>`<h3>この2週間（解いた問題数）</h3> <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>`,cov:pvCov,rec:pvRec,tst:()=>`<h3>中間・期末テスト</h3> ${GR.filter(g=>g<=S.set.grade&&tests(g).length).map(g=>`<h4 class="pvh">${g}年</h4><ul class="nlist">${tests(g).map(t=>{const T=S.tst[t.id]||{},okN=t.us.filter(u=>secSt(t,u)==='ok').length,rv=t.us.filter(u=>secSt(t,u)!=='ok'&&secSt(t,u)!=='todo');return `<li>${t.gr}年 ${t.kind}<small>${T.pass?'合格':T.grand?'記録があるため、受けなくても先へ進めます':tAvail(t)?`${okN} / ${t.us.length} 項目 合格`:'まだ受けられません（範囲の単元をすべてマスター後）'}${rv.length?`・復習中：${rv.map(esc).join('、')}`:''}</small></li>`}).join('')}</ul>`).join('')||'<p class="note">まだ受けられるテストはありません。</p>'}`};
