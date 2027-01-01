@@ -245,6 +245,13 @@ li[style] .mk *{animation-delay:inherit}
 .card.big .cn{font-size:24px}.card.big .cs{font-size:14px}.card.big .ca{min-height:230px}
 .set{background:var(--card);border-radius:16px;padding:6px 18px;border:2px solid var(--line)}
 .set label,.set .r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hwc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px auto 12px;max-width:760px;padding:12px 16px;border-radius:16px;background:linear-gradient(135deg,#fff7d6,#ffe08a);color:#3b2a00;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}.hwc>div{flex:1 1 200px}.hwc b{display:block;font-size:18px;font-weight:900}.hwc span{font-weight:800;font-size:15px}.hwc.fin{background:linear-gradient(135deg,#dcfce7,#86efac);color:#064e3b}
+.hwm{font-weight:900}
+.hwwd{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.hwwd label{display:flex;flex-direction:column;align-items:center;gap:2px;font-weight:800}.hwwd select{font-size:15px;padding:4px 6px;border-radius:9px}
+.hwh{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0}.hwh button{min-height:36px;padding:2px 14px;font-size:20px}.hwh b{font-size:17px}
+.hwg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:560px;margin:0 auto}.hwg .w{text-align:center;font-weight:800;font-size:13px;opacity:.8}.hwg .d{display:flex;flex-direction:column;align-items:center;gap:0;min-height:54px;padding:3px 0;border-radius:10px;border:2px solid var(--line);background:#ffffff14;color:inherit;font:inherit}.hwg .d b{font-size:15px}.hwg .d small{font-size:11px;opacity:.85}.hwg .d i{font-style:normal;font-size:11px;font-weight:900;color:#facc15}.hwg .d.ok i{color:#4ade80}.hwg .d.ov{background:#ffc40033}.hwg .d.td{border-color:#facc15}.hwg .d.sel{outline:3px solid #fff}
+.hwed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0;font-weight:800}.hwed select{font-size:15px;padding:5px 8px;border-radius:9px}.hwdn{font-size:13px;opacity:.85}
+.rpm{position:fixed;inset:0;z-index:90;background:#070d28cc;display:grid;place-items:center;padding:16px}.rpmi{background:#fff;color:#111827;border-radius:16px;padding:16px;width:min(560px,100%);max-height:90dvh;overflow:auto}.rpmi p{margin:0 0 8px;font-weight:800}.rpmi textarea{width:100%;box-sizing:border-box;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;border:2px solid #e3e8f2;font-family:inherit;background:#fff;color:#111827}.rpms{margin-top:8px!important;font-size:14px}
 .rpt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px;padding:12px 14px;border:2px solid var(--line);border-radius:14px}.rpt>span{flex:1 1 220px;font-weight:800}.rpt small{display:block;font-weight:500;opacity:.75;font-size:12px}.rpt select{font-size:15px;padding:6px 8px;border-radius:10px}#rpBox textarea{width:100%;background:#fff;color:#111827;box-sizing:border-box;font-size:14px;line-height:1.5;padding:10px;border-radius:10px;border:2px solid var(--line);font-family:inherit;resize:vertical}
 .set .r:last-child{border:0}
 .set select{font:inherit;font-size:17px;min-height:44px;border-radius:10px;padding:4px 10px;background:var(--bg);color:var(--ink);border:2px solid var(--line)}
@@ -607,7 +614,7 @@ rt{font-size:max(9px,.48em);font-weight:700;letter-spacing:0;line-height:1;opaci
 <body>
 <header><div class="in"><div class="ttlw"><p class="brand">N-z Lab</p><h1 class="hwm"><small>算数ドリル</small>エレメンティア</h1></div><button id="homeBtn" hidden>ホームへ</button></div></header>
 <main id="app"><p>よみこみちゅう…</p></main>
-<script src="battle.js?v=1798688422"></script>
+<script src="battle.js?v=1798768326"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -2951,7 +2958,7 @@ function kjFor(v){if(v==='gate'||v==='parent')return 6;if(kjNext!=null){const g=
  return homeGr&&homeGr<9?homeGr:Math.min(6,Math.max(1,S.set.grade||1))}
 function show(v,html){view=v;clearInterval(tick);kjGr=kjFor(v);{const h=$('.hwm small');if(h)h.textContent=kjGr<2?'さんすうドリル':'算数ドリル'}app.innerHTML=html;homeBtn.hidden=v==='home';window.scrollTo(0,0)}
 function nextLevel(){let cur=-1,last=0;LV.forEach((l,i)=>{if(!vis(l)||!unlocked(i))return;last=i;if(cur<0&&l.gr>=(S.set.grade>6?1:S.set.grade)&&!mastered(i))cur=i});return cur<0?last:cur}
-function home(){if(window.__swNew){window.__swNew=false;location.reload();return}
+function home(){if(window.__swNew){window.__swNew=false;location.reload();return}HWgo=false;
  tMigrate();const cur=nextLevel(),L=LV[cur],rc=revCount(),got=ecGot(),nt=nextTest();
  if(homeGr===null)homeGr=S.set.grade>6?1:Math.min(6,Math.max(1,S.set.grade));
  const hc=ecBy(S.party[0]||'');
@@ -2965,6 +2972,7 @@ function home(){if(window.__swNew){window.__swNew=false;location.reload();return
  <div class="hxt">
   <h2 class="wm" aria-label="算数ドリル エレメンティア"><span class="wr" data-nokj>${homeGr===1?'さんすうドリル':'算数ドリル'}</span><img class="lgo" src="img/logo.webp" alt="エレメンティア" width="1040" height="389" decoding="async"></h2>
  </div></section>
+ ${hwCard()}
  <div class="tabs" role="tablist">${GR.map(g=>`<button role="tab" aria-selected="${g===homeGr}" data-gr="${g}">${g}ねんせい${g<S.set.grade&&grClr(g)?'<i class="gcl">クリア</i>':''}</button>`).join('')}<button role="tab" aria-selected="${homeGr===9}" data-gr="9">これから</button></div>
  ${homeGr===9?`<div class="future"><p>これから ふえる ミッション（じゅんびちゅう）</p><ul>${FUTURE.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:
  `<div class="units">${gSkip(homeGr)}${(()=>{const TS=tests(homeGr),RU=revUnits(homeGr);return units(homeGr).map((u,k)=>`<section class="unit"><h3><span>${k+1}</span>${esc(u.n)}${RU.has(u.n)?'<em class="tier rv">ふくしゅう</em>':''}${KG[homeGr+'|'+u.n]?`<button class="kgb" data-kg="${esc(homeGr+'|'+u.n)}">かんがえかた</button>`:''}${(t=>t==='core'?'<em class="tier core">とっくん</em>':t==='light'?'<em class="tier light">かるめ</em>':'')(tierOf(LV[u.ls[0]]))}</h3>${u.ls.map(i=>{const l=LV[i],s=S.lv[l.id]||{},ok=unlocked(i);return `<button class="lv${ok?'':' lock'}" style="--c:${G[l.g]}" ${ok?`data-sg="${i}"`:'disabled'}><span class="t">${esc(l.t)}</span><span class="ex">${lineHTML(l.ex,()=>'□')}</span><span class="st">${ok?pfH(s.pf||0,pfNeed(l))+(bPhase(i)?`<small class="sbk">バトルでも OK</small>`:''):`<small>${l.gr>S.set.grade?'がくねんを あげると ひらくよ':`まえの テーマで ☆を ${i>0?pfNeed(LV[i-1]):PF}こ あつめると ひらくよ`}</small>`}</span></button>`}).join('')}</section>${TS.filter(t=>t.after===k).map(tCard).join('')}`).join('')})()}</div>`}
@@ -2982,6 +2990,17 @@ const ICON={note:`<svg viewBox="0 0 60 60"><rect x="10" y="6" width="40" height=
 
 /* ---------- drill ---------- */
 let NOTEU=null;
+/* 宿題：おうちの人が 曜日ごとの 回数（1回＝1セット）と、日ごとの 回数を 決める。宿題は 次に 進む ステージを 出す */
+let HWgo=false;
+const hwCfg=()=>{const h=S.hw||(S.hw={});if(!Array.isArray(h.wd))h.wd=[0,0,0,0,0,0,0];if(!h.days||typeof h.days!=='object')h.days={};return h};
+const hwNeed=t=>{const h=S.hw;if(!h)return 0;const k=dkey(t),v=h.days&&h.days[k];return v!=null?v:(h.wd||[])[new Date(t).getDay()]||0};
+const hwDone=t=>{const k=dkey(t);return S.hist.filter(h=>h.hw&&dkey(h.d)===k).length};
+function hwStart(){HWgo=true;startSet(nextLevel())}
+function hwCard(){const now=Date.now(),need=hwNeed(now),done=hwDone(now);if(!need&&!done)return '';
+ const fin=done>=need;return `<div class="hwc${fin?' fin':''}"><div><b>${fin?'きょうの しゅくだい おわり！':'きょうの しゅくだい'}</b><span>${need?`${Math.min(done,need)} / ${need}かい`:`${done}かい`}${fin?' できたよ。よく がんばったね！':''}</span></div>${fin?'':`<button class="pri" data-act="hw">${done?'しゅくだいの つづき':'しゅくだいを はじめる'}</button>`}${done?'<button class="sec" data-act="hwRep">おうちの 人に ほうこくを おくる</button>':''}</div>`}
+function shareOut(t){const box=()=>{document.querySelector('.rpm')?.remove();const d=document.createElement('div');d.className='rpm';d.innerHTML='<div class="rpmi"><p>この ぶんしょうを コピーして、おうちの 人に おくってね。</p><textarea readonly rows="12"></textarea><div class="acts center"><button class="pri rpc">コピーする</button><button class="sec rpx">とじる</button></div><p class="rpms" role="status"></p></div>';$('#app').append(d);const x=d.querySelector('textarea');x.value=t;
+  d.querySelector('.rpx').onclick=()=>d.remove();d.querySelector('.rpc').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{x.focus();x.select();ok=document.execCommand('copy')}catch(e2){}}d.querySelector('.rpms').textContent=ok?'コピーしたよ。ラインや メールに はりつけて おくってね。':'コピーできなかったよ。ぶんしょうを ながおしして えらんでね。'}};
+ if(navigator.share){let p;try{p=navigator.share({text:t})}catch(e){box();return}Promise.resolve(p).catch(e=>{if(!e||e.name!=='AbortError')box()})}else box()}
 function startSet(i){
  if(typeof i==='number'){const L=LV[i],k=kgKey(L);S.kg=S.kg||{};if(KG[k]&&!S.kg[k]){S.kg[k]=1;save();if(!LV.some(l=>l.gr===L.gr&&l.u===L.u&&((S.lv[l.id]||{}).plays||0)>0)){kangae(k,i);return}}}
  S.sid++;const per=S.set.per;let items=[];const keys=new Set();
@@ -2995,7 +3014,7 @@ function startSet(i){
   let miss=0;while(items.length<per){let best=null,bs=1e9,p;for(let t=0;t<12;t++){p=mk();if(keys.has(p.k))continue;const k=kata(p),c=(cnt[k]||0)/(share[k]||1);if(c<bs){best=p;bs=c}}
    if(!best){if(++miss<20)continue;best=p}keys.add(best.k);const k=kata(best);cnt[k]=(cnt[k]||0)+1;items.push(best)}}
  items=spread(items);save();
- D={lv:i,items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0};drill();
+ D={lv:i,items,i:0,mode:'first',t0:Date.now(),fix:[],fi:0,tries:0,hw:HWgo&&typeof i==='number'};HWgo=false;drill();
 }
 /* もんだいの 形：かずの ちがいを のぞいた 文 */
 const KATX=new RegExp([...FR,...SP,'(?:正|長)方形','正[三五六]角形','二等辺三角形','平行四辺形','ひし形','[三四五六七八]角柱','いえ','学校','えき','公園','どうわ','でんき','ずかん','しぜん'].sort((a,b)=>b.length-a.length).join('|'),'g');
@@ -3938,7 +3957,7 @@ function mark(){
   D.pfUp=false;if(ok===n)pfAdd();
   D.toBattle=bPhase(D.lv)
   if(ok>=need)for(const t of tests(L.gr)){const key=secOfU(t,L.u);if(!key||secSt(t,key)==='ok'||!rvUs(t,key).includes(L.u))continue;const sc=((S.tst[t.id]||{}).sec||{})[key];if(sc&&!sc.ok&&(sc.rv||0)<S.set.trep){sc.rv=(sc.rv||0)+1;D.rvMsg=`${t.kind}の ふくしゅう ${sc.rv} / ${S.set.trep}かい${sc.rv>=S.set.trep?'・もういちど ちょうせん できるよ！':''}`}}}
- D.xp=gainXP(ok,n);if(D.lv==='test')testFoeAfter(ok,need);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec});S.hist=S.hist.slice(0,600);save();
+ D.xp=gainXP(ok,n);if(D.lv==='test')testFoeAfter(ok,need);S.hist.unshift(D.lv==='test'?{d:Date.now(),lv:'test',tn:D.test.kind+' '+D.test.u,ok,n,sec}:{d:Date.now(),lv:D.lv==='note'?'note':LV[D.lv].id,ok,n,sec,...(D.hw?{hw:1,t0:D.t0}:{})});S.hist=S.hist.slice(0,600);save();
  const L=D.lv==='note'||D.lv==='test'?null:LV[D.lv],goal=L?L.sec*n:0,mm=s=>`${Math.floor(s/60)}ふん${s%60}びょう`;
  const okS=`<svg class="mk" viewBox="0 0 60 60"><ellipse cx="30" cy="30" rx="26" ry="23" pathLength="1"/></svg>`,ngS=`<svg class="mk" viewBox="0 0 60 60"><path d="M12 30L24 46L50 10" pathLength="1"/></svg>`;
  const wide=its.some(it=>!it.big||it.a.length>1);
@@ -3965,6 +3984,7 @@ function result(){
  ${L?`<p class="bigst">${pfH(s.pf||0,pfNeed(L))}</p>`:''}${L&&D.pfUp?`<p class="msg pfm">${D.pfUp?(D.byFix?'なおしも ぜんぶ できたね！ ☆が 1こ ふえたよ！':'ぜんもん せいかい！ ☆が 1こ ふえたよ！'):''}</p>`:''}
  ${D.newClear?'<p class="msg">テーマ マスター！ つぎの テーマが ひらいたよ</p>':''}${D.toBattle?`<p class="msg tob">☆が ${BPF}こ いじょう そろったね！ ここからは ふつうの 練習でも バトルでも ☆が あつまるよ</p>`:''}${D.rvMsg?`<p class="msg">${D.rvMsg}</p>`:''}
  <p>${D.lv==='note'?`まちがいノートは のこり ${revCount()}もん`:(s.pf||0)>=pfNeed(L)?'この テーマは マスター ずみ！':D.toBattle?`のこり ☆${pfNeed(L)-(s.pf||0)}こ で マスター`:`あと ☆${pfNeed(L)-(s.pf||0)}こで つぎの テーマ`}</p>
+ ${D.hw?(()=>{const need=hwNeed(Date.now()),done=hwDone(Date.now());return `<p class="msg hwm">しゅくだい ${Math.min(done,need)} / ${need}かい${done>=need?' おわり！ よく がんばったね！':''}</p><div class="acts center">${done<need?'<button class="pri" data-act="hw">つぎの しゅくだい</button>':''}<button class="${done<need?'sec':'pri'}" data-act="hwRep">おうちの 人に ほうこくを おくる</button></div>`})():''}
  <div class="acts center">${D.lv==='note'?(revCount()?'<button class="pri" data-act="noteGo">もう 1かい</button>':''):(D.toBattle?`<button class="pri" data-go="${D.lv}">${lbN()}</button><button class="pri bt" data-sb="${D.lv}">${lbB()}</button>`:`<button class="pri" data-sg="${nx}">${nx!==D.lv?'つぎの テーマへ':'もう 1かい'}</button>`)}<button class="sec" data-act="home">ホームへ</button></div></div>`);
 }
 function reward(k){
@@ -4007,11 +4027,16 @@ const dkey=t=>{const d=new Date(t);return `${d.getFullYear()}-${d.getMonth()+1}-
 const fmtMin=s=>s<60?`${s}秒`:`${Math.floor(s/60)}分${s%60?String(s%60).padStart(2,'0')+'秒':''}`;
 let bDone=false;
 /* 保護者への 報告：学習の 記録（日付・単元・点数・時間）だけを 文章に する。名前などは 入れない */
-function reportText(days){const day=86400000,now=Date.now(),t0=new Date(now-(days-1)*day);t0.setHours(0,0,0,0);
+function reportText(days,hw){const day=86400000,now=Date.now(),t0=new Date(now-(days-1)*day);t0.setHours(0,0,0,0);
  const H=S.hist.filter(h=>h.d>=+t0),md=d=>`${d.getMonth()+1}/${d.getDate()}（${'日月火水木金土'[d.getDay()]}）`;
  const n=H.reduce((a,h)=>a+h.n,0),ok=H.reduce((a,h)=>a+h.ok,0),sec=H.reduce((a,h)=>a+h.sec,0);
  const by={};let streak=0;for(const h of S.hist)by[dkey(h.d)]=1;for(let i=0;i<400;i++){if(by[dkey(now-i*day)])streak++;else if(i>0)break}
- const L=['算数ドリル～エレメンティア～ 学習の報告',days===1?`${md(new Date(now))}の記録`:`${md(t0)}〜${md(new Date(now))}（${days}日間）の記録`,''];
+ const L=[hw?'算数ドリル～エレメンティア～ 宿題の報告':'算数ドリル～エレメンティア～ 学習の報告',days===1?`${md(new Date(now))}の記録`:`${md(t0)}〜${md(new Date(now))}（${days}日間）の記録`,''];
+ if(hw){const W=H.filter(h=>h.hw).sort((a,b)=>a.d-b.d),need=hwNeed(now),hm=t=>{const d=new Date(t);return `${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+  L.push(need?`宿題：${need}回のうち ${W.length}回 できました${W.length>=need?'（宿題 完了）':''}`:`宿題：${W.length}回`);
+  if(W.length){const a=W[0].t0||W[0].d-W[0].sec*1000,b=W[W.length-1].d,wn=W.reduce((x,h)=>x+h.n,0),wo=W.reduce((x,h)=>x+h.ok,0);
+   L.push(`始めた時刻：${hm(a)}　終わった時刻：${hm(b)}`,`経過時間：${fmtMin(Math.max(0,Math.round((b-a)/1000)))}（始めてから終わるまで）`,`宿題の正答率（1回目）：${wn?Math.round(wo/wn*100):0}%`)}
+  L.push('','【きょう全体】')}
  if(!H.length){L.push('この期間は まだ 取り組んでいません。')}else{
   L.push(`取り組んだセット：${H.length}セット（${n}問）`,`正答率（1回目）：${n?Math.round(ok/n*100):0}%`,`取り組み時間：${fmtMin(sec)}`);if(days>1)L.push(`取り組んだ日：${new Set(H.map(h=>dkey(h.d))).size}日`);L.push(`連続で取り組んだ日数：${streak}日`);
   const us={};for(const h of H){if(h.lv==='test'||h.lv==='note')continue;const l=lvById(h.lv);if(!l)continue;const k=l.gr+'年 '+l.u,u=us[k]||(us[k]={n:0,ok:0,c:0});u.n+=h.n;u.ok+=h.ok;u.c++}
@@ -4019,6 +4044,17 @@ function reportText(days){const day=86400000,now=Date.now(),t0=new Date(now-(day
   const ts=H.filter(h=>h.lv==='test');if(ts.length){L.push('','【テスト】');ts.slice().reverse().forEach(h=>L.push(`・${h.tn}：${h.ok} / ${h.n}問（${Math.round(h.ok/h.n*100)}%）`))}
   const nt=H.filter(h=>h.lv==='note');if(nt.length)L.push('',`まちがいノートの直し：${nt.length}回`)}
  L.push('',`まちがいノートに 残っている問題：${revCount()}問`);return L.join('\n')}
+let HWM=0,HWSEL=null;
+function hwCal(){const el=$('#hwCal');if(!el)return;const h=hwCfg(),b=new Date();b.setDate(1);b.setHours(0,0,0,0);b.setMonth(b.getMonth()+HWM);const y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),tk=dkey(Date.now()),today=new Date();today.setHours(0,0,0,0);
+ let c='';for(let i=0;i<b.getDay();i++)c+='<span class="e"></span>';
+ for(let d=1;d<=n;d++){const t=+new Date(y,m,d),k=dkey(t),need=hwNeed(t),done=hwDone(t),ov=h.days[k]!=null,past=t<+today;
+  c+=`<button class="d${k===tk?' td':''}${ov?' ov':''}${HWSEL===k?' sel':''}${need&&done>=need?' ok':''}" data-hwk="${k}" data-hwt="${t}"><b>${d}</b><small>${need?need+'回':'—'}</small>${done||(past&&need)?`<i>${done>=need&&need?'✓':done+'/'+need}</i>`:''}</button>`}
+ let ed='';if(HWSEL){const t=+el.querySelector(`[data-hwk="${HWSEL}"]`)?.dataset.hwt||0;if(t){const dd=new Date(t),wv=h.wd[dd.getDay()]||0,cur=h.days[HWSEL];
+  ed=`<div class="hwed"><span>${dd.getMonth()+1}/${dd.getDate()}（${'日月火水木金土'[dd.getDay()]}）の宿題</span><select id="hwDay"><option value="" ${cur==null?'selected':''}>曜日のとおり（${wv?wv+'回':'なし'}）</option>${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${cur===v?'selected':''}>${v?v+'回':'休み'}</option>`).join('')}</select><span class="hwdn">できた回数：${hwDone(t)}回</span></div>`}}
+ el.innerHTML=`<div class="hwh"><button class="sec" data-hwm="-1" aria-label="前の月">‹</button><b>${y}年${m+1}月</b><button class="sec" data-hwm="1" aria-label="次の月">›</button></div><div class="hwg">${'日月火水木金土'.split('').map(w=>`<span class="w">${w}</span>`).join('')}${c}</div>${ed}<p class="note">数字は宿題の回数、✓は宿題ができた日です。色のついた日は、その日だけ回数を変えています。</p>`;
+ el.querySelectorAll('[data-hwm]').forEach(x=>x.onclick=()=>{HWM+=+x.dataset.hwm;HWSEL=null;hwCal()});
+ el.querySelectorAll('[data-hwk]').forEach(x=>x.onclick=()=>{HWSEL=HWSEL===x.dataset.hwk?null:x.dataset.hwk;hwCal()});
+ const sd=$('#hwDay');if(sd)sd.onchange=e=>{const v=e.target.value;if(v==='')delete h.days[HWSEL];else h.days[HWSEL]=+v;save();hwCal()}}
 function parent(){
  const H=S.hist,now=Date.now(),day=86400000,byDay={};
  for(const h of H){const k=dkey(h.d),b=byDay[k]||(byDay[k]={sets:0,n:0,ok:0,sec:0});b.sets++;b.n+=h.n;b.ok+=h.ok;b.sec+=h.sec}
@@ -4035,6 +4071,10 @@ function parent(){
  <div class="kpis"><div><b>${wk.sets}</b><span>この7日のセット数</span></div><div><b>${wk.n?Math.round(wk.ok/wk.n*100):0}<small>%</small></b><span>この7日の正答率（1回目）</span></div><div><b>${fmtMin(wk.sec)}</b><span>この7日の取り組み時間</span></div><div><b>${streak}<small>日</small></b><span>連続で取り組んだ日数</span></div></div>
  <div class="r rpt"><span>報告を送る<small>学習の記録（日付・単元・点数・時間）だけを文章にして、ラインやメールなどで送れます</small></span><select id="rpD" aria-label="報告の期間"><option value="1">きょう</option><option value="7">この7日間</option></select><button class="pri" id="rpGo">報告を送る</button></div>
  <div id="rpBox" hidden><p class="note">下の文章をコピーして、ラインやメールに貼りつけて送ってください。</p><textarea id="rpTx" readonly rows="10"></textarea><div class="acts"><button class="pri" id="rpCp">コピーする</button><button class="sec" id="rpX">とじる</button></div><p class="note" id="rpMsg" role="status"></p></div>
+ <h3>宿題カレンダー</h3>
+ <p class="note">曜日ごとの宿題の回数（1回＝1セット）をまとめて決めます。日ごとに変えたいときは、カレンダーの日を押してください。宿題では、次に進む単元のステージを出します（まちがいノートの問題も混ざります）。子どもはホームの「きょうのしゅくだい」から始め、終わったら「ほうこくをおくる」で報告を送れます。</p>
+ <div class="hwwd">${'日月火水木金土'.split('').map((w,k)=>`<label><span>${w}</span><select data-hwd="${k}">${[0,1,2,3,4,5].map(v=>`<option value="${v}" ${(hwCfg().wd[k]||0)===v?'selected':''}>${v?v+'回':'なし'}</option>`).join('')}</select></label>`).join('')}</div>
+ <div id="hwCal"></div>
  <h3>この2週間（解いた問題数）</h3>
  <div class="bars">${days.map(d=>`<div class="bar"><span class="v">${d.n||''}</span><i style="height:${d.n/mx*100}%"></i><span class="l">${d.lab}<br>${d.w}</span></div>`).join('')}</div>
  <h3>学年ごとの単元の進み具合</h3><div class="covs">${cov}</div><p class="note">濃い色＝全ステージで集めた☆の数（学校準拠は5回、受験コースは重点8回・かるめ1回）を達成した単元、薄い色＝取り組み中の単元。</p>
@@ -4077,6 +4117,7 @@ function parent(){
  $('#sIn').onchange=e=>{S.set.input=e.target.value;inMode=e.target.value;save()};
  const bMsg=(t,ok)=>{$('#bRow').hidden=false;$('#bMsg').textContent=t;$('#bOk').hidden=!ok};let bPend=null;
  if(bDone){bMsg('もどしました。');bDone=false}
+ document.querySelectorAll('[data-hwd]').forEach(x=>x.onchange=()=>{hwCfg().wd[+x.dataset.hwd]=+x.value;save();hwCal()});HWSEL=null;hwCal();
  const rpShow=t=>{$('#rpBox').hidden=false;$('#rpTx').value=t;$('#rpMsg').textContent='';$('#rpTx').scrollIntoView({block:'center'})};
  $('#rpGo').onclick=()=>{const t=reportText(+$('#rpD').value);if(navigator.share){let p;try{p=navigator.share({text:t})}catch(e){rpShow(t);return}Promise.resolve(p).catch(e=>{if(!e||e.name!=='AbortError')rpShow(t)})}else rpShow(t)};
  $('#rpX').onclick=()=>{$('#rpBox').hidden=true};
@@ -4090,7 +4131,7 @@ function parent(){
   if(!j||j.v!==1||typeof j!=='object'){bPend=null;bMsg('このファイルは読みこめません。書き出したファイルを選んでください。');return}
   bPend=j;bMsg(`なかま ${Object.keys(j.mon||{}).length}ひき・学習 ${(j.hist||[]).length}セットの記録です。今の記録は消えて、この記録に置きかわります。`,true)};
  $('#bOk').onclick=()=>{if(!bPend)return;S=norm(JSON.parse(JSON.stringify(bPend)));inMode=S.set.input;homeGr=null;bPend=null;save();bDone=true;parent()};
- let armed=false;$('#sReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='本当に消す（もう一度押す）';e.target.style.color='var(--red)';return}const keep=S.set;S=norm({set:keep});save();home()};
+ let armed=false;$('#sReset').onclick=e=>{if(!armed){armed=true;e.target.textContent='本当に消す（もう一度押す）';e.target.style.color='var(--red)';return}const keep=S.set;S=norm({set:keep,hw:S.hw});save();home()};
 }
 
 /* ---------- battle (battle.js) ---------- */
@@ -4140,6 +4181,8 @@ app.addEventListener('click',e=>{
  else if(a==='tgo'&&TP&&TP.sel.length){S.tparty=TP.sel.slice();save();startTest(TP.tid,TP.u)}
  else if(a==='battle'){if(battle&&S.set.battle!==false)battle.open()}
  else if(a==='gate')gate();
+ else if(a==='hw')hwStart();
+ else if(a==='hwRep')shareOut(reportText(1,true));
  else if(a==='home')home();
 });
 document.addEventListener('keydown',e=>{
