@@ -161,6 +161,20 @@ final class ElementiaUITests: XCTestCase {
         XCTAssertFalse(button(app, "コピーする").isHittable, "共有できず、コピーの形になった")
     }
 
+    /// 宿題が終わった日は、ホームの報告ボタンからもiOSの共有画面が開く
+    func test6_HomeworkReportOpensShareSheet() throws {
+        let app = launch(["-resetRecord"], demo: try demoRecord(homeworkDone: true))
+        let send = app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS %@ OR label CONTAINS %@", "ほうこく", "報告")).firstMatch
+        XCTAssertTrue(send.waitForExistence(timeout: 20), "宿題の報告ボタンがない")
+        scrollTo(app, send)
+        shot("check-homework")
+        send.tap()
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 30), "共有画面が開かない")
+        sleep(2)
+        shot("check-homework-share")
+        XCTAssertFalse(button(app, "コピーする").isHittable, "共有できず、コピーの形になった")
+    }
+
     private func openTest(_ app: XCUIApplication) {
         let test = button(app, "1学期まつ")
         XCTAssertTrue(test.waitForExistence(timeout: 60))
@@ -192,7 +206,7 @@ final class ElementiaUITests: XCTestCase {
     }
 
     /// demo.json の日付は「何ミリ秒前か」で書いてあるので、今の時刻を足す
-    private func demoRecord() throws -> String {
+    private func demoRecord(homeworkDone: Bool = false) throws -> String {
         let url = Bundle(for: Self.self).url(forResource: "demo", withExtension: "json")!
         var j = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as! [String: Any]
         let now = (Date().timeIntervalSince1970 * 1000).rounded()
@@ -201,6 +215,12 @@ final class ElementiaUITests: XCTestCase {
             var h = h
             h["d"] = now + (h["d"] as! Double)
             return h
+        }
+        if homeworkDone {   // 毎日1回の宿題を、ついさっき終えたことにする
+            j["hw"] = ["wd": [Int](repeating: 1, count: 7), "days": [String: Int]()] as [String: Any]
+            var h = (j["hist"] as! [[String: Any]])[0]
+            h["d"] = now - 1000; h["t0"] = now - 2000; h["hw"] = 1
+            j["hist"] = [h] + (j["hist"] as! [[String: Any]])
         }
         return String(data: try JSONSerialization.data(withJSONObject: j), encoding: .utf8)!
     }
